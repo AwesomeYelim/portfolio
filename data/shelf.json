@@ -1,0 +1,812 @@
+{
+  "_note": "책장(bookshelf) 데이터. 개인 프로젝트만 싣는다.",
+  "shelves": [
+    {
+      "label": "2021",
+      "books": [
+        {
+          "id": "holo",
+          "title": "HOLO",
+          "year": 2021,
+          "period": "2021.05",
+          "era": "ui",
+          "stack": [
+            "HTML",
+            "CSS"
+          ],
+          "summary": {
+            "ko": "혼자 떠나는 여행을 주제로 한 여행 브랜드 HOLO 를 기획하고 웹페이지로 구현한 3인 팀 프로젝트.",
+            "en": "A three-person team project that planned a solo-travel brand, HOLO, and built its web pages."
+          },
+          "points": {
+            "ko": [
+              "브랜딩 전반과 UI 디자인 담당",
+              "sub 페이지(스토리보드) 제작"
+            ],
+            "en": [
+              "Led the overall branding and UI design.",
+              "Built the sub page (storyboard)."
+            ]
+          },
+          "links": {
+            "code": "https://github.com/AwesomeYelim/toy_project_assignment/tree/main/css_as/HOLO"
+          }
+        },
+        {
+          "id": "shakeshack",
+          "title": "SHAKESHACK",
+          "year": 2021,
+          "period": "2021.08",
+          "era": "ui",
+          "stack": [
+            "TypeScript",
+            "CSS"
+          ],
+          "summary": {
+            "ko": "쉐이크쉑 웹사이트를 반응형으로 다시 구성한 2인 팀 리뉴얼 프로젝트.",
+            "en": "A two-person team project that redesigned the Shake Shack website as a responsive site."
+          },
+          "points": {
+            "ko": [
+              "전반적인 UI/UX 디자인 담당",
+              "Location, Food & Drink, Delivery 페이지 제작",
+              "브랜드 스토리와 매장 위치 정보를 동적 화면으로 재구성",
+              "5주년 이벤트 페이지 추가 제작"
+            ],
+            "en": [
+              "Owned the overall UI/UX design.",
+              "Built the Location, Food & Drink and Delivery pages.",
+              "Reworked the brand story and store locations into animated pages.",
+              "Added a 5th-anniversary event page."
+            ]
+          },
+          "links": {
+            "live": "https://awesomeyelim.github.io/toy_project_assignment/typescript/SHAKESHACK/",
+            "code": "https://github.com/AwesomeYelim/toy_project_assignment/tree/main/typescript/SHAKESHACK"
+          }
+        },
+        {
+          "id": "crowcanyon",
+          "title": "CROWCANYON",
+          "year": 2021,
+          "period": "2021.09",
+          "era": "ui",
+          "stack": [
+            "TypeScript",
+            "CSS"
+          ],
+          "summary": {
+            "ko": "크로우캐니언 랜딩 페이지를 반응형으로 제작.",
+            "en": "A responsive landing page for Crow Canyon."
+          },
+          "points": {
+            "ko": [
+              "스크롤 이벤트 구현",
+              "클릭 시 해당 위치로 스크롤 이동"
+            ],
+            "en": [
+              "Scroll-driven events.",
+              "Click to scroll to a section."
+            ]
+          },
+          "links": {
+            "live": "https://awesomeyelim.github.io/toy_project_assignment/typescript/CROWCANYON/",
+            "code": "https://github.com/AwesomeYelim/toy_project_assignment/tree/main/typescript/CROWCANYON"
+          },
+          "preview": {
+            "type": "video",
+            "src": "https://cdn.jsdelivr.net/gh/AwesomeYelim/toy_project_assignment@main/about_me/PORTFOLIO/video/crow.mp4"
+          }
+        },
+        {
+          "id": "gentlemonster",
+          "title": "GENTLEMONSTER",
+          "year": 2021,
+          "period": "2021.09",
+          "era": "ui",
+          "stack": [
+            "TypeScript",
+            "CSS"
+          ],
+          "summary": {
+            "ko": "젠틀몬스터 시즌 이벤트 페이지와 메인 페이지를 반응형으로 제작.",
+            "en": "A responsive seasonal event page and main page for Gentle Monster."
+          },
+          "points": {
+            "ko": [
+              "스크롤 이벤트와 perspective 를 이용한 화면 전환",
+              "타이핑 효과",
+              "클릭 시 스크롤 이동",
+              "여러 CSS 애니메이션 구현"
+            ],
+            "en": [
+              "Scroll events combined with CSS perspective.",
+              "A typing effect.",
+              "Click to scroll to a section.",
+              "Several CSS animations."
+            ]
+          },
+          "links": {
+            "live": "https://awesomeyelim.github.io/toy_project_assignment/typescript/GENTLEMONSTER/",
+            "code": "https://github.com/AwesomeYelim/toy_project_assignment/tree/main/typescript/GENTLEMONSTER"
+          },
+          "preview": {
+            "type": "video",
+            "src": "https://cdn.jsdelivr.net/gh/AwesomeYelim/toy_project_assignment@main/about_me/PORTFOLIO/video/gentle.mp4"
+          }
+        },
+        {
+          "id": "lush",
+          "title": "LUSH",
+          "year": 2021,
+          "period": "2021.09",
+          "era": "ui",
+          "stack": [
+            "HTML",
+            "CSS",
+            "SVG"
+          ],
+          "summary": {
+            "ko": "LUSH 메인 페이지를 반응형으로 제작.",
+            "en": "A responsive main page for LUSH."
+          },
+          "points": {
+            "ko": [
+              "CSS 애니메이션 구현",
+              "SVG 애니메이션 구현"
+            ],
+            "en": [
+              "CSS animations.",
+              "SVG animations."
+            ]
+          },
+          "links": {
+            "live": "https://awesomeyelim.github.io/toy_project_assignment/css_as/LUSH/",
+            "code": "https://github.com/AwesomeYelim/toy_project_assignment/tree/main/css_as/LUSH"
+          },
+          "preview": {
+            "type": "video",
+            "src": "https://cdn.jsdelivr.net/gh/AwesomeYelim/toy_project_assignment@main/about_me/PORTFOLIO/video/rush.mp4"
+          }
+        },
+        {
+          "id": "toeatlist",
+          "title": "TOEATLIST",
+          "year": 2021,
+          "period": "2021.11",
+          "era": "ui",
+          "stack": [
+            "TypeScript",
+            "OpenWeather API",
+            "localStorage"
+          ],
+          "summary": {
+            "ko": "바닐라 JS 챌린지 졸업 과제로 만든 먹을 것 목록(To eat list) 페이지.",
+            "en": "A to-eat list page built as the final project of a vanilla JS challenge."
+          },
+          "points": {
+            "ko": [
+              "날씨·지역·기온 API 연결",
+              "localStorage 로 목록 저장",
+              "현재 시각 표시",
+              "배경 이미지 무작위 변경"
+            ],
+            "en": [
+              "Shows weather, location and temperature from a weather API.",
+              "Saves the list in localStorage.",
+              "Shows the current time.",
+              "Picks a random background image."
+            ]
+          },
+          "links": {
+            "code": "https://github.com/AwesomeYelim/toy_project_assignment/tree/main/Toeatlist"
+          }
+        },
+        {
+          "id": "squidgame",
+          "title": "SQUIDGAME",
+          "year": 2021,
+          "period": "2021.12",
+          "era": "ui",
+          "stack": [
+            "TypeScript",
+            "Three.js",
+            "GSAP"
+          ],
+          "summary": {
+            "ko": "인형이 앞을 보는 동안 움직이면 지는 규칙을 three.js 로 구현한 미니 게임.",
+            "en": "A three.js mini game where you lose if you move while the doll is facing you."
+          },
+          "points": {
+            "ko": [
+              "GLTF 인형 모델이 무작위 간격으로 앞뒤를 돌아보는 동작(GSAP)",
+              "방향키 ↑ 로 이동, 10초 제한 시간과 진행 바",
+              "승리·패배·시간 초과 판정"
+            ],
+            "en": [
+              "A GLTF doll turns back and forth at random intervals (GSAP).",
+              "Move with the up arrow key against a 10-second timer and progress bar.",
+              "Win, lose and time-out checks."
+            ]
+          },
+          "links": {
+            "live": "https://awesomeyelim.github.io/toy_project_assignment/three.js/Squidgame/",
+            "code": "https://github.com/AwesomeYelim/toy_project_assignment/tree/main/three.js/Squidgame"
+          },
+          "preview": {
+            "type": "video",
+            "src": "https://cdn.jsdelivr.net/gh/AwesomeYelim/toy_project_assignment@main/about_me/PORTFOLIO/video/squid.mp4"
+          }
+        },
+        {
+          "id": "legogame",
+          "title": "LEGOGAME",
+          "year": 2021,
+          "period": "2021.12",
+          "era": "ui",
+          "stack": [
+            "TypeScript",
+            "Three.js",
+            "GSAP"
+          ],
+          "summary": {
+            "ko": "같은 규칙의 three.js 미니 게임을 레고 모델로 바꾼 버전.",
+            "en": "A version of the same three.js mini game using a LEGO model."
+          },
+          "points": {
+            "ko": [
+              "GLTF 레고 모델과 GSAP 회전 동작",
+              "방향키 ← 로 이동, 10초 제한 시간"
+            ],
+            "en": [
+              "A GLTF LEGO model animated with GSAP.",
+              "Move with the left arrow key against a 10-second timer."
+            ]
+          },
+          "links": {
+            "live": "https://awesomeyelim.github.io/toy_project_assignment/three.js/LEGOGAME/",
+            "code": "https://github.com/AwesomeYelim/toy_project_assignment/tree/main/three.js/LEGOGAME"
+          },
+          "preview": {
+            "type": "video",
+            "src": "https://cdn.jsdelivr.net/gh/AwesomeYelim/toy_project_assignment@main/about_me/PORTFOLIO/video/lego.mp4"
+          }
+        },
+        {
+          "id": "dinosaur",
+          "title": "DINOSAUR",
+          "year": 2021,
+          "period": "2021.12",
+          "era": "ui",
+          "stack": [
+            "TypeScript",
+            "ScrollMagic",
+            "GSAP"
+          ],
+          "summary": {
+            "ko": "공룡 정보를 전달하는 반응형 랜딩 페이지.",
+            "en": "A responsive landing page about dinosaurs."
+          },
+          "points": {
+            "ko": [
+              "ScrollMagic 과 GSAP(TweenMax)으로 스크롤 애니메이션 구현"
+            ],
+            "en": [
+              "Scroll animations with ScrollMagic and GSAP (TweenMax)."
+            ]
+          },
+          "links": {
+            "live": "https://awesomeyelim.github.io/toy_project_assignment/else_library/DINOSAUR/",
+            "code": "https://github.com/AwesomeYelim/toy_project_assignment/tree/main/else_library/DINOSAUR"
+          },
+          "preview": {
+            "type": "video",
+            "src": "https://cdn.jsdelivr.net/gh/AwesomeYelim/toy_project_assignment@main/about_me/PORTFOLIO/video/dinosaur.mp4"
+          }
+        }
+      ]
+    },
+    {
+      "label": "2022",
+      "books": [
+        {
+          "id": "bananamarket",
+          "title": "BANANAMARKET",
+          "year": 2022,
+          "period": "2022.01",
+          "era": "ui",
+          "stack": [
+            "HTML",
+            "CSS",
+            "JavaScript"
+          ],
+          "summary": {
+            "ko": "상품 홍보와 일상 공유를 함께 하는 SNS 바나나마켓을 만든 5인 팀 프로젝트.",
+            "en": "A five-person team project building Banana Market, a social network for promoting products and sharing posts."
+          },
+          "points": {
+            "ko": [
+              "전반적인 UI/UX 정리와 프로젝트 로고·컨셉 기획",
+              "채팅 페이지와 전체 모달창 마크업 및 기능 구현",
+              "포스팅 마크업과 댓글·좋아요 기능 구현",
+              "검색 기능 API 연결",
+              "프로젝트 전체 CSS 최적화"
+            ],
+            "en": [
+              "Tidied the overall UI/UX and planned the logo and concept.",
+              "Built the chat page and all modal dialogs.",
+              "Built post markup with comments and likes.",
+              "Connected the search feature to the API.",
+              "Optimized the project-wide CSS."
+            ]
+          },
+          "links": {
+            "live": "https://scato3.github.io/BANANAMARKET/",
+            "code": "https://github.com/AwesomeYelim/BANANAMARKET"
+          }
+        }
+      ]
+    },
+    {
+      "label": "2023",
+      "books": [
+        {
+          "id": "hongyelim",
+          "title": "HONGYELIM BLOG",
+          "year": 2023,
+          "period": "2023.07 –",
+          "era": "ui",
+          "stack": [
+            "Next.js",
+            "TypeScript",
+            "React",
+            "SCSS",
+            "React Query",
+            "Zustand",
+            "NextAuth",
+            "Firebase"
+          ],
+          "summary": {
+            "ko": "Next.js(App Router)와 Firebase 로 만든 개인 개발 블로그. 기획·프런트·백엔드를 혼자 맡음.",
+            "en": "A personal dev blog built with Next.js (App Router) and Firebase, planned and built solo."
+          },
+          "points": {
+            "ko": [
+              "마크다운 글을 태그·아카이브(연·월)로 모아 보기",
+              "GitHub·Google 로그인 후 좋아요·댓글, 답글이 달리면 메일 알림",
+              "코드 하이라이트와 제목 기반 목차가 있는 글 상세",
+              "다크 모드, sitemap·robots 생성, Vercel 배포"
+            ],
+            "en": [
+              "Markdown posts grouped by tag and by year/month archive.",
+              "Likes and comments after GitHub/Google sign-in, with email alerts on replies.",
+              "Post pages with code highlighting and a heading-based table of contents.",
+              "Dark mode, sitemap and robots generation, deployed on Vercel."
+            ]
+          },
+          "links": {
+            "live": "https://hongyelim.vercel.app",
+            "code": "https://github.com/AwesomeYelim/hongyelim"
+          }
+        },
+        {
+          "id": "powersearchengine",
+          "title": "POWERSEARCHENGINE",
+          "year": 2023,
+          "period": "2023.06 – 2023.08",
+          "era": "ui",
+          "stack": [
+            "React",
+            "TypeScript",
+            "axios",
+            "Sass",
+            "styled-components"
+          ],
+          "summary": {
+            "ko": "중고장터 통합 검색 웹앱. 번개장터·당근·중고나라 매물을 검색어 하나로 한 번에 찾음.",
+            "en": "A unified second-hand marketplace search across Bunjang, Daangn and Joonggonara."
+          },
+          "points": {
+            "ko": [
+              "여러 마켓 결과를 하나로 합쳐 최신순 정렬, 한 곳이 실패해도 나머지 결과 표시",
+              "가격·지역·경과 시간을 보여 주는 결과 카드와 무한 스크롤",
+              "CORS 로 막힌 당근마켓은 블로그 서버의 프록시 API 를 거쳐 조회",
+              "GitHub Pages 배포"
+            ],
+            "en": [
+              "Merges results from several markets in latest-first order and still shows the rest if one fails.",
+              "Result cards with price, location and elapsed time, plus infinite scroll.",
+              "Reads Daangn, which blocks CORS, through a proxy API on the blog server.",
+              "Deployed on GitHub Pages."
+            ]
+          },
+          "links": {
+            "live": "https://awesomeyelim.github.io/PowerSearchEngine",
+            "code": "https://github.com/AwesomeYelim/PowerSearchEngine"
+          }
+        },
+        {
+          "id": "vocanism",
+          "title": "VOCANISM",
+          "year": 2023,
+          "period": "2023.11 – 2024.01",
+          "era": "ui",
+          "stack": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Recoil",
+            "Tailwind CSS",
+            "Sass"
+          ],
+          "summary": {
+            "ko": "영어 어근(etymology)별로 단어를 묶어 보여 주는 영단어 학습 서비스.",
+            "en": "An English vocabulary learning service that groups words by their roots."
+          },
+          "points": {
+            "ko": [
+              "A~Z 알파벳별 어근 목록과 뜻·출처·예시 단어 상세",
+              "오늘의 숙어 카드(고정·음성 읽기)와 단어장별 오늘의 목표 단어",
+              "영어 텍스트를 드래그하면 발음과 한국어 뜻 툴팁 표시",
+              "단어 조회 API 를 제공해 크롬 확장에서도 사용"
+            ],
+            "en": [
+              "Root lists for A to Z with meaning, origin and example words.",
+              "A daily idiom card (pin and read aloud) and daily target words per word list.",
+              "Drag English text to hear it and see a Korean meaning tooltip.",
+              "Provides a word lookup API that the Chrome extension also uses."
+            ]
+          },
+          "links": {
+            "live": "https://vocanism.vercel.app",
+            "code": "https://github.com/AwesomeYelim/vocanism"
+          }
+        },
+        {
+          "id": "biblical-verses",
+          "title": "BIBLICAL VERSES",
+          "year": 2023,
+          "period": "2023.12",
+          "era": "ui",
+          "stack": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Sass",
+            "styled-components"
+          ],
+          "summary": {
+            "ko": "",
+            "en": ""
+          },
+          "points": {
+            "ko": [],
+            "en": []
+          },
+          "links": {
+            "live": "https://2024-biblical-verses.vercel.app",
+            "code": "https://github.com/AwesomeYelim/biblical-verses"
+          }
+        }
+      ]
+    },
+    {
+      "label": "2024",
+      "books": [
+        {
+          "id": "ui-to-core",
+          "kind": "chapter",
+          "title": "UI TO CORE",
+          "year": 2024,
+          "period": "2024",
+          "stack": [
+            "Go"
+          ],
+          "summary": {
+            "ko": "2024년 초, UI 개발에서 core 개발로 전환.",
+            "en": "Early 2024: moved from UI development to core development."
+          },
+          "points": {
+            "ko": [
+              "이전: 화면·인터랙션 중심의 UI 개발",
+              "이후: Go 로 보안 점검 에이전트의 수집 모듈 개발"
+            ],
+            "en": [
+              "Before: UI development centred on screens and interaction",
+              "After: collection modules for a security audit agent, written in Go"
+            ]
+          }
+        },
+        {
+          "id": "trans-chrome-extention",
+          "title": "TRANS-CHROME-EXTENTION",
+          "year": 2024,
+          "period": "2024.01",
+          "era": "ui",
+          "stack": [
+            "TypeScript",
+            "React",
+            "Chrome Extension",
+            "webpack"
+          ],
+          "summary": {
+            "ko": "번역 기능을 제공하는 크롬 확장 프로그램. 웹페이지의 영어 단어를 선택하면 뜻을 바로 보여 줌.",
+            "en": "A Chrome extension that provides translation, showing the meaning of English words you select on a page."
+          },
+          "points": {
+            "ko": [
+              "선택한 텍스트의 언어를 감지(franc)해 한국어가 아니면 툴팁 표시",
+              "vocanism 의 단어 조회 API 로 뜻을 받아 툴팁에 표시",
+              "선택한 단어를 브라우저 음성으로 읽기"
+            ],
+            "en": [
+              "Detects the language of the selection (franc) and shows a tooltip for non-Korean text.",
+              "Fetches meanings from the vocanism lookup API into the tooltip.",
+              "Reads the selected word aloud with browser speech."
+            ]
+          },
+          "links": {
+            "code": "https://github.com/AwesomeYelim/trans-chrome-extention"
+          }
+        },
+        {
+          "id": "easypreparation",
+          "title": "EASYPREPARATION",
+          "year": 2024,
+          "period": "2024.06 –",
+          "era": "core",
+          "stack": [
+            "Go",
+            "Next.js",
+            "TypeScript",
+            "SQLite",
+            "Wails",
+            "Tailwind CSS"
+          ],
+          "summary": {
+            "ko": "교회 예배 준비(주보·찬양 PPT·성경 자막·방송 송출)의 반복 작업을 자동화한 풀스택 제품. Go 백엔드, Next.js 프런트엔드, 데스크톱 앱까지 혼자 설계·개발.",
+            "en": "A guide and helper for quick preparations before worship: a full-stack product with a Go backend, a Next.js front end and a desktop app, designed and built solo."
+          },
+          "points": {
+            "ko": [
+              "예배 순서를 고르면 주보 PDF(인쇄용·발표용) 생성",
+              "찬송 645곡·성경 7개 번역판 내장, 가사 슬라이드 자동 생성",
+              "프로젝터 화면 진행과 QR 로 여는 폰 리모컨",
+              "OBS 씬·PTZ 카메라 전환과 YouTube 송출 자동화",
+              "Wails 데스크톱 앱(Windows·macOS)과 GitHub Actions 릴리즈 빌드"
+            ],
+            "en": [
+              "Builds the bulletin PDF (print and presentation) from the chosen order of worship.",
+              "Ships 645 hymns and 7 Bible translations and generates lyric slides.",
+              "Runs the projector display, with a phone remote opened by QR code.",
+              "Automates OBS scene and PTZ camera switching and YouTube streaming.",
+              "Wails desktop app (Windows and macOS) with release builds on GitHub Actions."
+            ]
+          },
+          "links": {
+            "live": "https://easy-preparation.vercel.app",
+            "code": "https://github.com/AwesomeYelim/easyPreparation"
+          }
+        },
+        {
+          "id": "swat",
+          "title": "SWAT",
+          "year": 2024,
+          "period": "2024.09 – 2024.10",
+          "era": "ui",
+          "stack": [
+            "Next.js",
+            "React",
+            "TypeScript"
+          ],
+          "summary": {
+            "ko": "Next.js(App Router)로 만든 간단한 정적 페이지.",
+            "en": "A simple static site built with Next.js (App Router)."
+          },
+          "points": {
+            "ko": [],
+            "en": []
+          },
+          "links": {
+            "live": "https://swat-roan.vercel.app",
+            "code": "https://github.com/AwesomeYelim/swat"
+          }
+        }
+      ]
+    },
+    {
+      "label": "2025–26",
+      "books": [
+        {
+          "id": "lyricsplayer",
+          "title": "LYRICSPLAYER",
+          "year": 2025,
+          "period": "2025.05",
+          "era": "ui",
+          "stack": [
+            "React",
+            "TypeScript",
+            "Python",
+            "Whisper",
+            "yt-dlp"
+          ],
+          "summary": {
+            "ko": "",
+            "en": ""
+          },
+          "points": {
+            "ko": [],
+            "en": []
+          },
+          "links": {
+            "code": "https://github.com/AwesomeYelim/lyricsPlayer"
+          }
+        },
+        {
+          "id": "melody-sheet",
+          "title": "MELODY-SHEET",
+          "year": 2026,
+          "period": "2026.03 – 2026.06",
+          "era": "core",
+          "stack": [
+            "Python",
+            "FastAPI",
+            "Basic Pitch",
+            "WhisperX",
+            "music21",
+            "React Native",
+            "VexFlow"
+          ],
+          "summary": {
+            "ko": "노래 녹음이나 오디오 파일을 악보로 바꾸고 원하는 키로 변조하는 웹앱. Whisper 기반 가사 추출과 music21 악보 처리를 사용.",
+            "en": "A web app that turns sung recordings or audio files into sheet music and transposes it, using Whisper-based lyric extraction and music21."
+          },
+          "points": {
+            "ko": [
+              "오디오에서 음표·코드·가사·조성·BPM 을 뽑는 전사 파이프라인(Basic Pitch, librosa, WhisperX)",
+              "VexFlow 오선보 렌더링, Web Audio 재생, PNG·MIDI 내보내기",
+              "MIDI 파일을 목표 키로 변조",
+              "FastAPI 백엔드와 Expo(React Native) 앱, GitHub Actions 서버 배포"
+            ],
+            "en": [
+              "A transcription pipeline that extracts notes, chords, lyrics, key and BPM (Basic Pitch, librosa, WhisperX).",
+              "Staff rendering with VexFlow, Web Audio playback, PNG and MIDI export.",
+              "Transposes MIDI files to a target key.",
+              "FastAPI backend and an Expo (React Native) app, deployed to a server by GitHub Actions."
+            ]
+          },
+          "links": {
+            "code": "https://github.com/AwesomeYelim/melody-sheet"
+          }
+        },
+        {
+          "id": "ai-marketer",
+          "title": "AI MARKETER",
+          "year": 2026,
+          "period": "2026.04",
+          "era": "core",
+          "stack": [
+            "Go",
+            "Anthropic SDK",
+            "Cobra"
+          ],
+          "summary": {
+            "ko": "",
+            "en": ""
+          },
+          "points": {
+            "ko": [],
+            "en": []
+          },
+          "links": {
+            "code": "https://github.com/AwesomeYelim/ai_marketer"
+          }
+        },
+        {
+          "id": "llc",
+          "title": "LLC",
+          "year": 2026,
+          "period": "2026.04 – 2026.11",
+          "era": "ui",
+          "stack": [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "Framer Motion",
+            "PostgreSQL",
+            "Prisma",
+            "Auth.js",
+            "Tiptap"
+          ],
+          "summary": {
+            "ko": "교회 콘텐츠(설교 영상·찬양 콘티·주보·설교 원고·갤러리)를 관리하고 제공하는 교회 홈페이지 풀스택 웹 애플리케이션.",
+            "en": "A full-stack church website for managing and serving sermons, worship sets, bulletins, columns and a gallery."
+          },
+          "points": {
+            "ko": [
+              "설교·칼럼·찬양 콘티·주보·갤러리·일정·기도 요청 관리자 CRUD",
+              "YouTube·블로그·Keynote 자료 자동 동기화",
+              "설교·칼럼·찬양 통합 검색과 QR 코드 다운로드",
+              "관리자 대시보드 방문자 차트, 사이트맵·JSON-LD 등 SEO"
+            ],
+            "en": [
+              "Admin CRUD for sermons, columns, worship sets, bulletins, gallery, calendar and prayer requests.",
+              "Automatic sync from YouTube, a blog and Keynote.",
+              "Unified search across sermons, columns and worship sets, with QR code downloads.",
+              "Visitor charts on the admin dashboard and SEO with sitemap and JSON-LD."
+            ]
+          },
+          "links": {
+            "code": "https://github.com/AwesomeYelim/llc"
+          }
+        },
+        {
+          "id": "portfolio",
+          "title": "PORTFOLIO",
+          "year": 2026,
+          "period": "2026.06 –",
+          "era": "ui",
+          "stack": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "Three.js",
+            "Web Audio API"
+          ],
+          "summary": {
+            "ko": "Three.js·WebGL 기반 3D 인터랙티브 포트폴리오. 레트로 방에서 CRT 모니터로 줌인해 레트로 OS 화면으로 들어감.",
+            "en": "A Three.js/WebGL 3D interactive portfolio: zoom into a CRT monitor in a retro room to enter a retro OS."
+          },
+          "points": {
+            "ko": [
+              "GLB 모델로 꾸민 3D 방과 드래그 시점 회전",
+              "모니터 클릭 시 카메라 줌인과 CRT 오버레이(스캔라인·플리커)",
+              "아이콘·창·작업 표시줄이 있는 레트로 OS UI와 한/영 전환",
+              "Web Audio 로 합성한 효과음과 앰비언스, GitHub Actions 배포"
+            ],
+            "en": [
+              "A 3D room built from GLB models with drag-to-orbit.",
+              "Click the monitor to zoom in behind a CRT overlay (scanlines, flicker).",
+              "A retro OS UI with icons, windows and a taskbar, plus a Korean/English toggle.",
+              "Sound effects and ambience made with Web Audio, deployed by GitHub Actions."
+            ]
+          },
+          "links": {
+            "code": "https://github.com/AwesomeYelim/portfolio"
+          }
+        },
+        {
+          "id": "officemate",
+          "title": "OFFICEMATE",
+          "year": 2026,
+          "period": "2026.07",
+          "era": "ui",
+          "stack": [
+            "HTML",
+            "JavaScript"
+          ],
+          "summary": {
+            "ko": "사내 식사·커피챗 모임을 AI가 모집부터 예약·정산까지 처리하는 서비스를 기획한 해커톤 팀 프로젝트의 프로토타입.",
+            "en": "A hackathon team prototype for a service where AI handles workplace lunch and coffee-chat meetups from recruiting to booking and settling the bill."
+          },
+          "points": {
+            "ko": [
+              "자연어 한 줄로 모임 개설 → AI 파싱 → 매칭 확정까지 동작하는 라이브 데모",
+              "부서 단위 집계만 보여 주는 HR 콘솔 시뮬레이터",
+              "매칭 플로우·사용자 여정 목업 페이지"
+            ],
+            "en": [
+              "A live demo from a one-line meetup request through AI parsing to a confirmed match.",
+              "An HR console simulator that shows only department-level aggregates.",
+              "Mockup pages for the matching flow and the user journey."
+            ]
+          },
+          "links": {
+            "live": "https://officemate-five.vercel.app",
+            "code": "https://github.com/AwesomeYelim/officemate"
+          }
+        }
+      ]
+    }
+  ]
+}

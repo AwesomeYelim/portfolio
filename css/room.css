@@ -6,6 +6,7 @@
   --cream:#f3e7d3;
   --ink:#1a130d;
   --glow:#ffb259;
+  --shelf-css:1; /* js/shelf.js only builds the bookshelf once this stylesheet is live */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;width:100%;overflow:hidden;background:#0d0a07;color:var(--cream);
@@ -37,6 +38,53 @@ body{position:fixed;inset:0;touch-action:none;}
 .hint-click{animation:pulse 1.8s ease-in-out infinite;}
 @keyframes hintIn{to{opacity:.92}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* ---------- bookshelf: open-book overlay, hover tip, HUD ---------- */
+#book{position:fixed;z-index:20;display:flex;opacity:0;visibility:hidden;pointer-events:none;
+  --u:6px;color:var(--ink);transition:opacity .35s ease,visibility .35s;}
+#book.live{opacity:1;visibility:visible;pointer-events:auto;}
+.bk-page{flex:1 1 50%;min-width:0;overflow-y:auto;background:#efe3cb;padding:calc(var(--u)*7) calc(var(--u)*6);
+  display:flex;flex-direction:column;gap:calc(var(--u)*3);scrollbar-width:thin;}
+.bk-left{box-shadow:inset calc(var(--u)*-5) 0 calc(var(--u)*6) calc(var(--u)*-4) rgba(60,36,14,.45);}
+.bk-right{box-shadow:inset calc(var(--u)*5) 0 calc(var(--u)*6) calc(var(--u)*-4) rgba(60,36,14,.45);}
+.bk-kicker{font-size:calc(var(--u)*2.3);letter-spacing:.2em;color:#8a5a26;text-transform:uppercase;}
+.bk-title{font-family:"Silkscreen",monospace;font-weight:700;font-size:calc(var(--u)*5.6);line-height:1.15;
+  overflow-wrap:anywhere;}
+.bk-summary,.bk-points{font-family:"Space Mono","Malgun Gothic","Apple SD Gothic Neo",sans-serif;}
+.bk-summary{font-size:calc(var(--u)*2.7);line-height:1.75;word-break:keep-all;}
+.bk-summary:empty{display:none;}
+.bk-stack{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.2);margin-top:auto;}
+.bk-chip{font-size:calc(var(--u)*2);letter-spacing:.06em;border:1px solid rgba(26,19,13,.45);border-radius:2px;
+  padding:calc(var(--u)*.6) calc(var(--u)*1.4);}
+.bk-preview{width:100%;aspect-ratio:16/10;object-fit:cover;background:#1a130d;border:1px solid rgba(26,19,13,.5);
+  flex:0 0 auto;}
+.bk-points{list-style:none;display:flex;flex-direction:column;gap:calc(var(--u)*1.6);
+  font-size:calc(var(--u)*2.5);line-height:1.65;word-break:keep-all;}
+.bk-points li{padding-left:calc(var(--u)*3);position:relative;}
+.bk-points li::before{content:"▸";position:absolute;left:0;color:#8a5a26;}
+.bk-links{display:flex;gap:calc(var(--u)*2);margin-top:auto;}
+.bk-links a{font-size:calc(var(--u)*2.2);font-weight:700;letter-spacing:.16em;text-decoration:none;color:var(--cream);
+  background:var(--ink);padding:calc(var(--u)*1.6) calc(var(--u)*3);border-radius:2px;transition:background .2s,color .2s;}
+.bk-links a:hover{background:var(--amber);color:var(--ink);}
+/* phones: the projected spread is too small to read, so the pages stack as a sheet */
+#book.sheet{left:12px;right:12px;top:64px;bottom:16px;flex-direction:column;--u:4.6px;overflow-y:auto;
+  border-radius:3px;box-shadow:0 18px 60px rgba(0,0,0,.6);}
+#book.sheet .bk-page{flex:0 0 auto;overflow:visible;box-shadow:none;}
+
+#shelf-tip{position:fixed;z-index:26;transform:translate(14px,-130%);pointer-events:none;white-space:nowrap;
+  font-size:11px;letter-spacing:.12em;color:var(--cream);background:rgba(26,19,13,.85);
+  border:1px solid rgba(233,200,154,.3);border-radius:2px;padding:7px 10px;}
+#shelf-tip[hidden]{display:none;}
+#shelf-hud{position:fixed;z-index:25;left:50%;bottom:30px;transform:translateX(-50%);display:flex;align-items:center;
+  gap:8px;white-space:nowrap;font-size:11px;letter-spacing:.14em;color:var(--amber-soft);
+  background:rgba(20,15,11,.6);border:1px solid rgba(233,200,154,.2);border-radius:3px;padding:10px 16px;
+  backdrop-filter:blur(6px);}
+#shelf-hud[hidden]{display:none;}
+#shelf-hud .lg{width:10px;height:10px;border-radius:1px;display:inline-block;}
+#shelf-hud .lg-ui{background:#a3583f;}
+#shelf-hud .lg-core{background:#34566a;margin-left:10px;}
+#shelf-hud .sep{opacity:.5;margin:0 4px;}
+#shelf-hud .msg{letter-spacing:0;}
 
 /* ---------- loader ---------- */
 #loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;
