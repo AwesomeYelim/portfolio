@@ -32,7 +32,7 @@
       "ko": "▸ 구직 중",
       "en": "▸ open to work"
     },
-    "email": "",
+    "email": "uiop01900@gmail.com",
     "links": {
       "github": "https://github.com/AwesomeYelim"
     }
@@ -114,8 +114,8 @@
       },
       "title": "contact.exe",
       "body": {
-        "ko": "<div class=\"kicker\">06 — Contact</div>\n    <div class=\"big-cta\">함께<br>만들어요.</div>\n    \n    <div class=\"contact-row\"><span class=\"k\">GitHub</span><a href=\"https://github.com/AwesomeYelim\" target=\"_blank\" rel=\"noopener\">github.com/AwesomeYelim</a></div>\n    <div class=\"contact-row\"><span class=\"k\">Location</span><span>서울, 대한민국</span></div>\n    <hr>\n    <p class=\"dim\">새로운 시스템을 함께 설계할 분을 기다립니다. 메일은 환영입니다.</p>",
-        "en": "<div class=\"kicker\">06 — Contact</div>\n    <div class=\"big-cta\">LET'S WORK<br>TOGETHER.</div>\n    \n    <div class=\"contact-row\"><span class=\"k\">GitHub</span><a href=\"https://github.com/AwesomeYelim\" target=\"_blank\" rel=\"noopener\">github.com/AwesomeYelim</a></div>\n    <div class=\"contact-row\"><span class=\"k\">Location</span><span>Seoul, Korea</span></div>\n    <hr>\n    <p class=\"dim\">I&#39;m looking for people to design new systems with. Mail is always welcome.</p>"
+        "ko": "<div class=\"kicker\">06 — Contact</div>\n    <div class=\"big-cta\">함께<br>만들어요.</div>\n    <div class=\"contact-row\"><span class=\"k\">Email</span><a href=\"mailto:uiop01900@gmail.com\">uiop01900@gmail.com</a></div>\n    <div class=\"contact-row\"><span class=\"k\">GitHub</span><a href=\"https://github.com/AwesomeYelim\" target=\"_blank\" rel=\"noopener\">github.com/AwesomeYelim</a></div>\n    <div class=\"contact-row\"><span class=\"k\">Location</span><span>서울, 대한민국</span></div>\n    <hr>\n    <p class=\"dim\">새로운 시스템을 함께 설계할 분을 기다립니다. 메일은 환영입니다.</p>",
+        "en": "<div class=\"kicker\">06 — Contact</div>\n    <div class=\"big-cta\">LET'S WORK<br>TOGETHER.</div>\n    <div class=\"contact-row\"><span class=\"k\">Email</span><a href=\"mailto:uiop01900@gmail.com\">uiop01900@gmail.com</a></div>\n    <div class=\"contact-row\"><span class=\"k\">GitHub</span><a href=\"https://github.com/AwesomeYelim\" target=\"_blank\" rel=\"noopener\">github.com/AwesomeYelim</a></div>\n    <div class=\"contact-row\"><span class=\"k\">Location</span><span>Seoul, Korea</span></div>\n    <hr>\n    <p class=\"dim\">I&#39;m looking for people to design new systems with. Mail is always welcome.</p>"
       }
     }
   }
