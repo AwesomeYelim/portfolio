@@ -38,7 +38,7 @@
       contact: {
         glyph: "04", label: "Contact", title: "contact.exe",
         body: `<div class="kicker">04 — Contact</div><div class="big-cta">LET'S WORK<br>TOGETHER.</div>
-        <div class="contact-row"><span class="k">GitHub</span><a href="https://github.com/hongyelim" target="_blank" rel="noopener">github.com/hongyelim</a></div>`
+        <div class="contact-row"><span class="k">GitHub</span><a href="https://github.com/AwesomeYelim" target="_blank" rel="noopener">github.com/AwesomeYelim</a></div>`
       }
     }
   };
