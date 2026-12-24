@@ -606,10 +606,10 @@
       sfx = kit;
     } catch (e) { console.warn("sfx load failed:", e); }
   }
-  function playSfx(name, vol = 0.5, delay = 0) {
+  function playSfx(name, vol = 0.5) {
     if (!sfx) return;
     if (sfxCtx.state !== "running") sfxCtx.resume();
-    sfx.play(name, sfxCtx.currentTime + 0.02 + delay, { vol });
+    sfx.play(name, sfxCtx.currentTime + 0.02, { vol });
   }
   function playClick() { playSfx("uiClick"); }
   window.__click = playClick;
@@ -618,8 +618,8 @@
     if (!downXY) return;
     const moved = Math.hypot(e.clientX - downXY[0], e.clientY - downXY[1]);
     downXY = null;
-    if (moved <= 6) playClick();                        // tap feedback click
     if (moved > 6) return;                              // it was a drag
+    if (mode !== "shelf" && mode !== "book") playClick(); // 책장 앞에서는 shelf.js 가 책 소리를 낸다
     if (mode !== "orbit" || !comp) { if (shelf) shelf.pointerUp(e); return; }
     ndc.x = (e.clientX / innerWidth) * 2 - 1;
     ndc.y = -(e.clientY / innerHeight) * 2 + 1;
@@ -665,7 +665,7 @@
     s.src = assetUrl("js/shelf.js");
     s.onload = () => {
       window.Shelf.init({
-        scene, camera, controls, renderer, backBtn, HOME, woodTex, startTween,
+        scene, camera, controls, renderer, backBtn, HOME, woodTex, startTween, playSfx,
         getMode: () => mode, setMode: (m) => { mode = m; },
       }).then(api => { shelf = api; window.__shelf = api; });
     };

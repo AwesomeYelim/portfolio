@@ -18,7 +18,7 @@ CRT 모니터 줌인 → 레트로 OS UI 진입 플로우.
   - 앱: `intro.txt` · `about.md` · `stack.cfg` · `work.log` · `projects.dir` · `contact.exe`
 - **한/영 전환** — 메뉴바 `EN` / `한국어` 클릭 시 아이콘 이름과 열린 창 내용이 바뀜
 - **돌아가기** — `← STEP BACK` 버튼 또는 Esc
-- **사운드** — `♪` 버튼으로 앰비언스 루프 켜기/끄기(첫 클릭 때 로드), 클릭 효과음은 실제 녹음을 Web Audio 로 재생
+- **사운드** — `♪` 버튼으로 앰비언스 루프 켜기/끄기(첫 클릭 때 로드), 클릭과 책장 책 효과음은 실제 녹음을 Web Audio 로 재생
 - **데이터 구동** — 화면 내용은 `data/profile.web.json` 에서 읽음. 상대 경로 → jsDelivr CDN 순으로 시도하고, 둘 다 실패하면 `js/desktop.js` 안의 최소 내용으로 표시
 
 ## Tech Stack

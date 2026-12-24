@@ -310,6 +310,7 @@
       tip.hidden = true; setHud(false);
       fill(b.entry);
       ctx.setMode("book");
+      ctx.playSfx("pageFlip", 0.5);
     }
     function closeBook() { reading = false; showOverlay(false); dir = -1; }
 
@@ -363,11 +364,13 @@
         b.g.position.z = b.home.z + b.hover * 0.04;
       });
       if (!active) return;
+      const was = p;
       p = Math.min(1, Math.max(0, p + dir * dt / OPEN_SECONDS * (dir < 0 ? 1.5 : 1)));
       pose(active);
+      if (dir > 0 && was < 0.66 && p >= 0.66) ctx.playSfx("pageOpen", 0.6); // 표지가 열리기 시작할 때
       if (dir > 0 && p >= 1 && !reading) { reading = true; alignBook(); showOverlay(true); }
       else if (reading) alignBook();
-      if (dir < 0 && p <= 0) { active.hover = 0; active = null; dir = 0; ctx.setMode("shelf"); setHud(true); }
+      if (dir < 0 && p <= 0) { active.hover = 0; active = null; dir = 0; ctx.setMode("shelf"); setHud(true); ctx.playSfx("thud", 0.4); }
     }
 
     function resize() {
