@@ -18,7 +18,7 @@ CRT 모니터 줌인 → 레트로 OS UI 진입 플로우.
   - 앱: `intro.txt` · `about.md` · `stack.cfg` · `work.log` · `projects.dir` · `contact.exe`
 - **한/영 전환** — 메뉴바 `EN` / `한국어` 클릭 시 아이콘 이름과 열린 창 내용이 바뀜
 - **돌아가기** — `← STEP BACK` 버튼 또는 Esc
-- **사운드** — `♪` 버튼으로 앰비언스 루프 켜기/끄기(첫 클릭 때 로드), 클릭 효과음은 Web Audio 로 합성
+- **사운드** — `♪` 버튼으로 앰비언스 루프 켜기/끄기(첫 클릭 때 로드), 클릭 효과음은 실제 녹음을 Web Audio 로 재생
 - **데이터 구동** — 화면 내용은 `data/profile.web.json` 에서 읽음. 상대 경로 → jsDelivr CDN 순으로 시도하고, 둘 다 실패하면 `js/desktop.js` 안의 최소 내용으로 표시
 
 ## Tech Stack
@@ -58,6 +58,7 @@ css/
 js/
   scene.js          Three.js room scene (chair, deskset, retro_computer GLB), zoom, ambience
   desktop.js        CRT OS desktop UI (icons, windows, taskbar, ko/en toggle)
+  sfx.js            효과음 재생 (공용 효과음 라이브러리 복사본, 여기서 고치지 않음)
 data/
   profile.web.json  화면 내용 (resume-engine 이 생성, 직접 수정하지 않음)
 models/
@@ -71,6 +72,7 @@ assets/
   poster.png
   audio/
     ambience.wav    scripts/gen-ambience.mjs 로 생성
+  sfx/              효과음 녹음 mp3 (공용 효과음 라이브러리 복사본)
 scripts/
   deploy.mjs        namo.site 배포 (CDN purge + SiteBuilder sync)
   gen-ambience.mjs  앰비언스 루프 WAV 생성
@@ -91,3 +93,21 @@ Assets served from jsDelivr CDN: `https://cdn.jsdelivr.net/gh/AwesomeYelim/portf
 
 필요한 시크릿(환경변수) 이름: `SB_TOKEN`, `SB_SITE_ID`, `SB_PAGE_ID`  
 선택: `SB_URL`, `GH_REPO`, `GH_BRANCH`, `CHANGED`
+
+## Sound Credits
+
+`js/sfx.js` 와 `assets/sfx/` 는 여러 프로젝트가 함께 쓰는 효과음 라이브러리의 복사본이라 여기서 고치지 않는다. 녹음은 아래 라이선스를 따르며, 필요한 구간만 잘라 모노 mp3 로 바꾸고 음량을 맞춘 것이다.
+
+| 파일 | 원본 | 만든 사람 | 라이선스 |
+|---|---|---|---|
+| `handbell-g6.mp3` | Hand Bells, G, Single.wav, https://freesound.org/s/339818/ | InspectorJ (www.jshaw.co.uk) | CC BY 4.0 |
+| `handbell-b6.mp3` | Hand Bells, B, Single.wav, https://freesound.org/s/339809/ | InspectorJ (www.jshaw.co.uk) | CC BY 4.0 |
+| `sleigh-bells.mp3` | Sleigh Bells, Long, A.wav, https://freesound.org/s/402521/ | InspectorJ (www.jshaw.co.uk) | CC BY 4.0 |
+| `page-*`, `soft-thud`, `latch-click`, `footstep-*` | 50 RPG sound effects, https://opengameart.org/content/50-rpg-sound-effects | Kenney (www.kenney.nl) | CC0 |
+| `ui-click.mp3` | Light Switch 2, https://freesound.org/s/496329/ | Crinkem | CC0 |
+| `wind-chime.mp3` | wind chimes - single 04.wav, https://freesound.org/s/398496/ | Anthousai | CC0 |
+| `cloth-sit.mp3` | Clothing Ruffle 04.wav, https://freesound.org/s/641387/ | WhiteFire43 | CC0 |
+| `water-splash.mp3` | 6 Short water splashes, https://opengameart.org/content/6-short-water-splashes | ezwa | CC0 |
+
+- CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+- CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/

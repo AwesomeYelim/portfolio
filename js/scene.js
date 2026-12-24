@@ -500,6 +500,7 @@
 
   function enterScene() {
     if (entered) return; entered = true;
+    loadSfx();
     document.getElementById("loader").classList.add("gone");
     document.body.classList.add("entered");
     if (location.hash.indexOf("auto") >= 0) {       // verification helper
@@ -591,32 +592,26 @@
   const ndc = new THREE.Vector2();
   let downXY = null;
 
-  // Synthesized UI click SFX (no asset): short filtered noise tick + tonal blip.
-  // Its own tiny AudioContext, created lazily on first click (a user gesture, so
-  // autoplay policy is satisfied). Exposed as window.__click for the desktop UI.
-  let sfxCtx = null;
-  function playClick(vol = 0.2) {
+  // 효과음은 공용 라이브러리(js/sfx.js)의 실제 녹음을 쓴다. 입장할 때 한 번 불러온다
+  const SFX_VOL = 0.3;
+  let sfxCtx = null, sfx = null;
+  async function loadSfx() {
+    if (sfxCtx) return;
     try {
-      sfxCtx = sfxCtx || new (window.AudioContext || window.webkitAudioContext)();
-      const ctx = sfxCtx;
-      if (ctx.state === "suspended") ctx.resume();
-      const now = ctx.currentTime;
-      const len = Math.floor(ctx.sampleRate * 0.03);
-      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-      const d = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-(i / ctx.sampleRate) / 0.005);
-      const src = ctx.createBufferSource(); src.buffer = buf;
-      const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 2700; bp.Q.value = 0.9;
-      const ng = ctx.createGain(); ng.gain.value = vol;
-      src.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
-      src.start(now);
-      const o = ctx.createOscillator(); o.type = "square"; o.frequency.value = 1700;
-      const og = ctx.createGain();
-      og.gain.setValueAtTime(vol * 0.5, now);
-      og.gain.exponentialRampToValueAtTime(0.0005, now + 0.02);
-      o.connect(og); og.connect(ctx.destination); o.start(now); o.stop(now + 0.025);
-    } catch (e) { /* SFX is best-effort; never break interaction */ }
+      sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const out = sfxCtx.createGain(); out.gain.value = SFX_VOL; out.connect(sfxCtx.destination);
+      const { createSfx } = await import(assetUrl("js/sfx.js"));
+      const kit = createSfx(sfxCtx, out, assetUrl("assets/sfx/"));
+      await kit.ready;
+      sfx = kit;
+    } catch (e) { console.warn("sfx load failed:", e); }
   }
+  function playSfx(name, vol = 0.5, delay = 0) {
+    if (!sfx) return;
+    if (sfxCtx.state !== "running") sfxCtx.resume();
+    sfx.play(name, sfxCtx.currentTime + 0.02 + delay, { vol });
+  }
+  function playClick() { playSfx("uiClick"); }
   window.__click = playClick;
   renderer.domElement.addEventListener("pointerdown", e => { downXY = [e.clientX, e.clientY]; });
   renderer.domElement.addEventListener("pointerup", e => {
