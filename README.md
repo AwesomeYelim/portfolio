@@ -18,7 +18,7 @@ CRT 모니터 줌인 → 레트로 OS UI 진입 플로우.
   - 앱: `intro.txt` · `about.md` · `stack.cfg` · `work.log` · `projects.dir` · `contact.exe`
 - **한/영 전환** — 메뉴바 `EN` / `한국어` 클릭 시 아이콘 이름과 열린 창 내용이 바뀜
 - **돌아가기** — `← STEP BACK` 버튼 또는 Esc
-- **사운드** — `♪` 버튼으로 앰비언스 루프 켜기/끄기(첫 클릭 때 로드), 클릭과 책장 책 효과음은 실제 녹음을 Web Audio 로 재생
+- **사운드** — `♪` 버튼으로 배경 음악 켜기/끄기(첫 클릭 때 로드). 배경 음악, 클릭음, 책장 책 효과음 모두 실제 녹음을 Web Audio 로 재생
 - **데이터 구동** — 화면 내용은 `data/profile.web.json` 에서 읽음. 상대 경로 → jsDelivr CDN 순으로 시도하고, 둘 다 실패하면 `js/desktop.js` 안의 최소 내용으로 표시
 
 ## Tech Stack
@@ -42,7 +42,7 @@ npm run dev
 - three.js(unpkg)와 Google Fonts 를 외부에서 받으므로 네트워크가 필요하다
 - `http://localhost:8000/#auto` — 로더를 건너뛰고 바로 방으로 들어간다(확인용)
 
-앰비언스 음원 다시 만들기:
+예전 배경음(코드로 합성한 루프, 지금은 쓰지 않음) 다시 만들기:
 
 ```bash
 node scripts/gen-ambience.mjs   # -> assets/audio/ambience.wav
@@ -71,11 +71,12 @@ models/
 assets/
   poster.png
   audio/
-    ambience.wav    scripts/gen-ambience.mjs 로 생성
+    funked-up.mp3   배경 음악 (아래 Sound Credits)
+    ambience.wav    예전 배경음. 브라우저 캐시에 예전 코드가 남은 방문자용으로 남겨 둠
   sfx/              효과음 녹음 mp3 (공용 효과음 라이브러리 복사본)
 scripts/
   deploy.mjs        namo.site 배포 (CDN purge + SiteBuilder sync)
-  gen-ambience.mjs  앰비언스 루프 WAV 생성
+  gen-ambience.mjs  예전 배경음 WAV 생성
 .github/workflows/
   deploy.yml        master push 시 deploy.mjs 실행
 docs/readme/        README 데모 GIF
@@ -111,3 +112,5 @@ Assets served from jsDelivr CDN: `https://cdn.jsdelivr.net/gh/AwesomeYelim/portf
 
 - CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 - CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+
+배경 음악 `assets/audio/funked-up.mp3` 는 Joth (opengameart.org/users/joth) 의 Funked Up, https://opengameart.org/content/funked-up 을 고치지 않고 그대로 쓴다. CC0.
