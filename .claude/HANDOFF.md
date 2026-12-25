@@ -15,6 +15,7 @@
   - 책 페이지는 `updated`(레포의 마지막 push 달)가 있으면 기간 아래 줄에 `UPDATED 2026.12` 처럼 보여 준다. 기간에 같은 달이 이미 있으면 숨긴다.
   - 2026-12-25 에 실제 데이터로 돌린 dry run 결과: 공개 레포 18개, 바뀔 것 16건. 책 14권에 `updated`, LLC 에 LIVE, 새 책 RACCOON-QUIZ 1권. 비공개 레포는 나오지 않았다.
 - `README.md` 에 책장, 사운드 변경, 책장 자동 갱신(Bookshelf Sync 절)을 적었다.
+- 페이지에 들어가는 로더를 저장소에 넣었다(`site/loader.js`). `scripts/deploy.mjs` 는 이 파일이 바뀐 push 에서 로더를 SiteBuilder 의 Site JS 로 제출한다(`update_site_js`). 제출은 CSS·HTML 처럼 승인 대기로 들어간다.
 - 헤드리스 Chromium 으로 확인한 것
   - 클릭과 책장: 동작마다 맞는 녹음이 한 번씩 재생된다. 효과음 파일을 못 받으면 소리만 없고 사이트는 그대로 동작한다.
   - 배경음: ♪ 를 누르면 반복 재생한다. 모니터를 확대하면 전체가 약 9dB 작아지고 고음은 약 34dB 줄어든다. 돌아오면 필터가 완전히 열려 원음과 샘플 단위로 같다. 다시 누르면 꺼진다. 파일을 못 받으면 버튼이 OFF 로 남고 콘솔에 경고만 찍힌다.
@@ -24,7 +25,9 @@
 ## 미완성 작업
 - 먹먹한 소리와 조명 반응은 사람이 직접 보고 듣는 확인을 아직 하지 않았다.
 - 책장 자동 갱신의 실제 실행(커밋, push, CDN 퍼지)은 이 문서를 쓰는 시점에 아직 한 번도 돌지 않았다. dry run 까지만 확인했다(다음 할 일 1번).
-- SiteBuilder 쪽 로더가 js 를 `@master` 주소로 불러, 다시 온 방문자는 최대 7일 동안 예전 코드를 본다. 새 로더를 만들어 시험하고 사용자에게 전달했다. 사용자가 SiteBuilder 에 붙여 넣기 전까지는 예전 로더 그대로다(다음 할 일 2번).
+- 라이브 페이지는 2026-12-25 09:17 UTC 기준 예전 로더였다. 예전 로더는 js 를 `@master` 주소로 불러서, 다시 온 방문자가 최대 7일 동안 예전 코드를 본다. 새 로더는 `site/loader.js` 를 넣은 커밋의 배포에서 SiteBuilder 에 제출되고, 사용자가 SiteBuilder 에서 승인해야 라이브에 나간다(다음 할 일 2번).
+- `update_site_js` 는 이 배포에서 처음 호출한다. 도구 이름과 인자는 SiteBuilder 편집기의 공개 스크립트에서 확인했고, 실제 호출 결과는 그 배포 실행 로그에 남는다.
+- `README.md` 에 로더 자동 제출(`site/loader.js`)이 아직 없다.
 - 예전 배경음 정리: `assets/audio/ambience.wav`, `scripts/gen-ambience.mjs`, README 의 해당 줄은 아직 남아 있다. 브라우저 캐시에 예전 `scene.js` 가 남은 방문자가 예전 파일을 요청하기 때문이다. 2027-01-02 이후에 지운다.
 - Firefox, Safari 에서는 반복 지점, 필터, 조명 반응을 확인하지 못했다(이 환경에 그 브라우저가 없다).
 - `data/profile.web.json` 이 2026-07-06 생성본이라 내용이 오래됐다.
@@ -35,7 +38,11 @@
    - GitHub Actions 의 'Sync bookshelf' 에서 event 가 `schedule` 인 실행을 찾아 로그를 읽는다(`gh run view <실행 id> --log`). master 에 `github-actions[bot]` 의 'chore: 책장 데이터 자동 갱신' 커밋이 생겼는지, 로그에 `purge data/shelf.json -> 200` 이 있는지 본다.
    - CDN 의 `data/shelf.json` 이 그 커밋과 같은지, 라이브 책장에 RACCOON-QUIZ 책과 LLC 의 LIVE, `UPDATED` 줄이 보이는지 확인한다.
    - 새 책의 제목이나 요약이 어색하면 `data/shelf.json` 을 손으로 고친다. 수정안을 먼저 보여 주고 승인받는다.
-2. 새 로더가 SiteBuilder 에 들어갔는지 확인한다. 라이브 페이지 소스의 로더에 `findCode` 가 있으면 들어간 것이다.
+2. 새 로더가 SiteBuilder 에 들어갔는지 확인한다.
+   - `site/loader.js` 를 넣은 커밋의 배포 실행 로그에 `update_site_js submitted` 가 있는지 본다. 실패했으면 로그의 이유를 사용자에게 알린다.
+   - 사용자에게 SiteBuilder 에서 승인 대기 중인 Site JS 변경을 승인해 달라고 한다.
+   - 라이브 페이지 소스의 로더에 `findCode` 가 있으면 들어간 것이다.
+   - 들어간 뒤 `README.md` 의 구조와 Deploy 절에 `site/loader.js` 를 적는다. 수정안을 먼저 보여 준다.
    - 새 로더는 `https://api.github.com/repos/AwesomeYelim/portfolio/commits/master`(Accept: `application/vnd.github.sha`)로 최신 커밋을 알아내 `@<커밋>` 주소에서 `js/desktop.js`, `js/scene.js` 를 받는다. scene.js 가 자기 주소를 기준으로 `js/shelf.js`, `js/sfx.js`, 소리 파일을 받으므로 코드와 소리는 한 커밋의 것으로 맞춰진다.
    - 2초 안에 알아내지 못하거나 응답이 40자리 16진수가 아니면 지금처럼 `@master` 에서 받는다. 모델, 텍스처, data json 은 계속 `@master` 다.
    - 들어간 뒤 7일이 지나면 예전 코드를 가진 방문자가 없으므로 예전 배경음 파일을 지워도 된다.
@@ -59,7 +66,9 @@
 - 예약 실행은 GitHub 사정으로 몇 분에서 수십 분 늦게 돌 수 있다. 저장소에 60일 동안 활동이 없으면 GitHub 이 예약 실행을 끄는데, 그때는 Actions 탭에서 다시 켠다.
 - 새 책의 요약과 LIVE 는 그 레포의 About(설명, Website)에서 온다. 비어 있으면 빈 채로 들어가고, 나중에 About 을 채우면 다음 실행에서 채워진다. 제목, 기간, UI/CORE, 스택은 책이 만들어질 때 한 번만 정해진다.
 - 라이브 확인은 시크릿 창에서 한다. 강력 새로고침(Ctrl+Shift+R)으로는 js 가 새로 받아지지 않을 때가 있다. 브라우저는 페이지 load 이벤트 전에 요청한 파일에만 캐시 무시를 적용하는데, 로더가 스크립트를 넣는 시점이 그 앞뒤로 갈린다.
-- 브라우저가 CDN 의 js 를 최대 7일 캐시하므로 다시 온 방문자는 한동안 예전 코드와 소리를 만난다.
+- 브라우저가 CDN 의 js 를 최대 7일 캐시하므로 다시 온 방문자는 한동안 예전 코드와 소리를 만난다. 새 로더가 승인돼 라이브에 나가면 이 문제는 없어진다.
+- 로더(`site/loader.js`)는 SiteBuilder 의 Site JS 에 들어가는 코드다. 저장소에서 고치면 push 때 자동 제출되고 승인을 거쳐야 라이브에 나간다. SiteBuilder 편집기의 코드 보기(탭: Page HTML / Page CSS / Site CSS / Site JS)에서 직접 고치면 저장소와 어긋난다.
+- SiteBuilder MCP 도구는 `update_site_css {css}`, `update_page_html {pageId, html}`, `update_site_js {js}` 를 쓴다. `scripts/deploy.mjs` 의 `mcp()` 는 도구가 `isError` 로 답하면 실패로 처리한다(CSS, HTML 제출에도 적용).
 - `js/sfx.js`, `assets/sfx/` 는 공용 효과음 라이브러리의 복사본이다(raccoon-quiz 5387b87 에서 복사). 여기서 고치지 말고 라이브러리를 고친 뒤 다시 복사한다.
 - 효과음 음량은 `SFX_VOL`(전체)과 `playSfx` 를 부르는 곳의 vol(소리별)이다. 지금 값은 raccoon-quiz 와 같다.
 - 효과음은 ENTER 를 누를 때 받기 시작한다(녹음 16개, 약 230KB). 다 받기 전의 클릭은 소리가 없다.
@@ -76,7 +85,7 @@
 - 필터를 열어 둘 때의 컷오프는 `ctx.sampleRate / 2` 다. 이 값일 때만 브라우저가 필터를 그대로 통과로 처리한다. 20000 같은 값으로 바꾸면 방에서 듣는 소리의 고음이 깎인다.
 - lowpass 필터의 `Q` 는 dB 단위다. 지금 0.7 은 컷오프 바로 아래(455Hz 부근)를 1.7dB 올린다.
 - `js/scene.js` 가 `playSfx` 를 `js/shelf.js` 에 넘긴다. 캐시 때문에 예전 scene.js 와 새 shelf.js 가 섞이면 콘솔에 `ctx.playSfx is not a function` 이 찍히지만 책은 정상으로 열리고 닫힌다. 반대로 섞이면 책 소리만 없다.
-- master 에 push 하면 바로 라이브에 반영된다. `js/`·`assets/`·`data/`·`models/` 는 jsDelivr 캐시 퍼지, `css/`·`index.html` 은 SiteBuilder 승인 대기열로 간다.
+- master 에 push 하면 바로 라이브에 반영된다. `js/`·`assets/`·`data/`·`models/` 는 jsDelivr 캐시 퍼지, `css/`·`index.html`·`site/loader.js` 는 SiteBuilder 승인 대기열로 간다.
 - master 에는 커밋 하나씩, 간격을 두고 push 한다. deploy.yml 이 직전 커밋 하나와만 비교하므로 여러 커밋을 한 번에 올리면 바뀐 파일을 못 찾아 전체 재제출로 넘어가고, 연달아 push 하면 앞 배포가 취소된다.
 - 책장 화면 아래 안내 막대(`#shelf-hud`)가 클릭을 받아서, 작은 화면에서는 막대 밑에 깔린 책이 눌리지 않는다.
 - 커밋 author/committer 는 기존 커밋과 같은 AwesomeYelim 계정 정보로 한다.
@@ -89,5 +98,6 @@
 - `assets/audio/funked-up.mp3`: 배경음. OpenGameArt 원본 파일 그대로
 - `assets/audio/ambience.wav`, `scripts/gen-ambience.mjs`: 예전 배경음과 그 생성 스크립트(정리 대상)
 - `README.md`: 기능 목록, 구조, 배포, Bookshelf Sync, Sound Credits(녹음 출처와 라이선스)
-- `scripts/deploy.mjs`, `.github/workflows/deploy.yml`: 배포
+- `scripts/deploy.mjs`, `.github/workflows/deploy.yml`: 배포(CDN 퍼지, CSS·HTML·로더 제출)
+- `site/loader.js`: 페이지에 들어가는 로더(SiteBuilder 의 Site JS). 최신 커밋 주소에서 `js/desktop.js`, `js/scene.js` 를 받는다
 - `scripts/sync-shelf.mjs`, `.github/workflows/shelf.yml`: 책장 자동 갱신

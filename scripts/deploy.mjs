@@ -7,11 +7,13 @@
 //   2. css/ + index.html body    -> stored inside SiteBuilder. We push these
 //      via the SiteBuilder MCP (JSON-RPC over HTTP). NOTE: these go into an
 //      ADMIN APPROVAL queue — they are submitted, not instantly live.
+//   3. site/loader.js            -> SiteBuilder 의 Site JS. 페이지에서 three.js 와 js/ 를
+//      불러오는 로더다. CSS·HTML 처럼 MCP 로 제출하고 승인을 거쳐야 라이브에 나간다.
 //
 // Env:
 //   SB_URL      MCP endpoint (default: the sunbisites cloud function)
-//   SB_TOKEN    Bearer token            (required for CSS/HTML sync)
-//   SB_SITE_ID  X-Site-Id header        (required for CSS/HTML sync)
+//   SB_TOKEN    Bearer token            (required for CSS/HTML/JS sync)
+//   SB_SITE_ID  X-Site-Id header        (required for CSS/HTML/JS sync)
 //   SB_PAGE_ID  page id to update HTML on (required for HTML sync)
 //   GH_REPO     "owner/repo" for jsDelivr/purge (default AwesomeYelim/portfolio)
 //   GH_BRANCH   branch for jsDelivr      (default master)
@@ -60,6 +62,11 @@ async function mcp(name, args) {
     throw new Error(`${name}: non-JSON response (HTTP ${res.status}): ${text.slice(0, 300)}`);
   }
   if (json.error) throw new Error(`${name}: ${json.error.message || JSON.stringify(json.error)}`);
+  // 도구가 요청을 거부한 경우도 실패로 본다. 안 그러면 거부됐는데 submitted 로 찍힌다
+  if (json.result && json.result.isError) {
+    const why = (json.result.content || []).map((c) => c.text || "").join(" ").slice(0, 300);
+    throw new Error(`${name}: ${why || "tool reported an error"}`);
+  }
   return json.result;
 }
 
@@ -97,6 +104,13 @@ async function syncHtml() {
   console.log("  update_page_html submitted (pending admin approval)");
 }
 
+// --- JS sync: 페이지에 들어가는 로더 (SiteBuilder 의 Site JS) -----------------
+async function syncJs() {
+  const js = await readFile(path.join(root, "site/loader.js"), "utf8");
+  await mcp("update_site_js", { js });
+  console.log("  update_site_js submitted (pending admin approval)");
+}
+
 // --- run --------------------------------------------------------------------
 const summary = [];
 console.log(`Deploy: ${ALL ? "ALL files" : changed.join(", ")}`);
@@ -116,7 +130,7 @@ if (cdnFiles.length) {
   summary.push(`purged ${cdnFiles.length} CDN file(s)`);
 }
 
-// 2. SiteBuilder-stored CSS/HTML — submit for approval.
+// 2. SiteBuilder-stored CSS/HTML/JS — submit for approval.
 if (touched("css/")) {
   console.log("Sync CSS:");
   await syncCss();
@@ -131,8 +145,13 @@ if (touched("index.html")) {
     summary.push("HTML submitted");
   }
 }
+if (touched("site/loader.js")) {
+  console.log("Sync JS:");
+  await syncJs();
+  summary.push("JS submitted");
+}
 
 console.log(`\nDone: ${summary.length ? summary.join("; ") : "nothing to do"}.`);
 if (summary.some((s) => s.includes("submitted"))) {
-  console.log("Note: CSS/HTML changes await admin approval before going live.");
+  console.log("Note: CSS/HTML/JS changes await admin approval before going live.");
 }
