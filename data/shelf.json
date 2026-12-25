@@ -303,6 +303,36 @@
             "type": "video",
             "src": "https://cdn.jsdelivr.net/gh/AwesomeYelim/toy_project_assignment@main/about_me/PORTFOLIO/video/dinosaur.mp4"
           }
+        },
+        {
+          "id": "portfolio-2021",
+          "title": "PORTFOLIO 2021",
+          "year": 2021,
+          "period": "2021",
+          "era": "ui",
+          "stack": [
+            "TypeScript",
+            "Vite",
+            "Swiper"
+          ],
+          "summary": {
+            "ko": "2021년에 만든 웹 작업을 모아 둔 예전 포트폴리오 페이지.",
+            "en": "An earlier portfolio page that collects the web work from 2021."
+          },
+          "points": {
+            "ko": [
+              "작업 영상이 자동으로 넘어가는 2D·3D 슬라이드",
+              "영상을 누르면 해당 사이트로 이동"
+            ],
+            "en": [
+              "Auto-playing 2D and 3D slides of project videos.",
+              "Each video links to its site."
+            ]
+          },
+          "links": {
+            "live": "https://awesomeyelim.github.io/toy_project_assignment/about_me/PORTFOLIO/",
+            "code": "https://github.com/AwesomeYelim/toy_project_assignment/tree/main/about_me/PORTFOLIO"
+          }
         }
       ]
     },
@@ -748,7 +778,7 @@
             ]
           },
           "links": {
-            "live": "https://llc-beta.vercel.app",
+            "live": "https://dongnam-llc.vercel.app",
             "code": "https://github.com/AwesomeYelim/llc"
           },
           "updated": "2026.11"
