@@ -1,129 +1,146 @@
-/* ============ CRT overlay shell (positioned by JS over the 3D screen) ============ */
-#crt{position:fixed;z-index:20;opacity:0;visibility:hidden;
-  transition:opacity .5s ease;pointer-events:none;
-  /* left/top/width/height set by scene.js */}
+/* ============ 모니터 화면. 자리와 크기는 js/scene.js 의 alignCRT 가 정한다 ============ */
+#crt{position:fixed;z-index:20;opacity:0;visibility:hidden;transition:opacity .5s ease;pointer-events:none;}
 #crt.live{opacity:1;visibility:visible;pointer-events:auto;}
-#crt-frame{position:absolute;inset:0;overflow:hidden;border-radius:5% / 7%;
-  background:#0b0d07;
-  box-shadow:inset 0 0 38px rgba(0,0,0,.95), inset 0 0 110px rgba(0,0,0,.6);}
+#crt-frame{position:absolute;inset:0;z-index:1;overflow:hidden;background:#8f989d;}
+#stage canvas{transition:filter .5s ease;}
+body.at-screen #stage canvas{filter:blur(12px) saturate(.45) brightness(.98);}
 
-.crt-scanlines{position:absolute;inset:0;pointer-events:none;z-index:9;
-  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0px,rgba(0,0,0,0) 2px,rgba(0,0,0,.20) 3px,rgba(0,0,0,.20) 3px);
-  mix-blend-mode:multiply;opacity:.7;}
-.crt-vignette{position:absolute;inset:0;pointer-events:none;z-index:10;
-  background:radial-gradient(120% 120% at 50% 50%,transparent 58%,rgba(0,0,0,.55) 100%);}
-.crt-flicker{position:absolute;inset:0;pointer-events:none;z-index:11;background:#ffce8a;
-  opacity:0;mix-blend-mode:overlay;animation:flicker 5s steps(60) infinite;}
-@keyframes flicker{0%,100%{opacity:.02}3%{opacity:.06}6%{opacity:.01}50%{opacity:.04}52%{opacity:.0}}
+/* 사진처럼 뽑은 모니터 틀. 숫자는 case.webp 안에서 유리 구멍이 놓인 자리다 */
+#crt:not(.full)::after{content:"";position:absolute;z-index:2;pointer-events:none;
+  left:calc(-259 / 1210 * 100%);top:calc(-209 / 1029 * 100%);width:calc(1728 / 1210 * 100%);height:calc(1440 / 1029 * 100%);
+  background:var(--os-case,none) center/100% 100% no-repeat;}
+
+/* 휴대폰에서는 화면을 가득 쓰고 얇은 플라스틱 테두리만 두른다 */
+#crt.full{border-radius:34px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .17 0 0 0 0 .13 0 0 0 .5 -.16'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/80px,
+    linear-gradient(158deg,#efe9df,#dcd4c8 46%,#c4b9aa);
+  box-shadow:0 0 0 .5px rgba(60,48,34,.5),inset 1.5px 1.5px 2px rgba(255,255,255,.85),inset -2px -3px 4px rgba(92,76,56,.36),0 18px 40px -8px rgba(30,24,16,.6);}
+#crt.full #crt-frame{inset:14px 12px 42px;border-radius:24px;
+  box-shadow:0 0 0 1.5px #1b1c1d,0 0 0 5px #b9ae9f,-1px -1px 1px 5px rgba(84,68,48,.55),1px 1.5px 1px 5px rgba(255,255,255,.8);}
+#crt.full::after{content:"YH-86";position:absolute;left:0;right:0;bottom:0;height:37px;display:grid;place-items:center;pointer-events:none;
+  font:700 12px/1 "Gill Sans","Gill Sans MT",Optima,"Segoe UI",sans-serif;letter-spacing:.06em;color:#6d5a42;
+  text-shadow:0 1px 0 rgba(255,255,255,.75),0 -.5px 0 rgba(44,32,18,.7);
+  background:radial-gradient(circle at calc(100% - 44px) 50%,#f2fff6 0 1px,#7deaa4 2px,rgba(96,232,146,.36) 4px,transparent 9px);}
+
+/* 유리 위에 겹치는 것들: 가장자리 그늘, 비스듬한 빛. 가로줄은 글을 가리지 않게 배경에만 깐다 */
+.crt-scanlines{display:none;}
+.crt-vignette{position:absolute;inset:0;pointer-events:none;z-index:10;border-radius:26%;
+  box-shadow:inset 0 0 26px 3px rgba(8,14,20,.46);}
+#crt.full .crt-vignette{border-radius:24px;box-shadow:inset 0 0 14px 1px rgba(8,14,20,.4);}
+.crt-flicker{position:absolute;inset:0;pointer-events:none;z-index:11;
+  background:linear-gradient(112deg,rgba(255,250,240,.13),rgba(255,250,240,.03) 34%,transparent 52%);}
 
 /* ============ desktop ============ */
-#crt-screen{position:absolute;inset:0;z-index:5;overflow:hidden;
-  font-family:"VT323",monospace;color:#ffc987;
-  background:
-    radial-gradient(120% 80% at 50% 0%, rgba(240,166,76,.07), transparent 60%),
-    #0b0d07;
-  text-shadow:0 0 5px rgba(255,178,89,.55);
-  --phos:#ffc987; --phos-dim:#c08a4e; --phos-bright:#ffe7c2; --line:rgba(255,178,89,.28);
-  /* `size` (not inline-size) so cqh is available — the icon column needs to
-     scale against screen HEIGHT, not just width, to fit all apps. */
-  container-type:size;}
+#crt-screen{position:absolute;inset:0;z-index:5;overflow:hidden;container-type:size;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Malgun Gothic","Noto Sans KR",sans-serif;
+  color:var(--os-ink);background:repeating-linear-gradient(0deg,rgba(20,24,28,.05) 0 1px,transparent 1px 3px),#8f989d var(--os-wall,none) 34% 50%/cover no-repeat;
+  --line:rgba(38,42,46,.14);--pane:rgba(250,248,244,.58);
+  --bar:max(24px,6.4cqh);--glyph:min(9.6cqw,12cqh);--name:clamp(9px,1.7cqw,12px);
+  /* 창이 처음 뜨는 자리. 메뉴 막대와 독 사이를 채운다. js/desktop.js 가 읽는다 */
+  --win-x:8%;--win-w:84%;--win-y:calc(4.8cqh + var(--bar) + 1.8cqh);
+  --win-h:calc(100cqh - 4.8cqh - var(--bar) - 1.8cqh - (var(--glyph) + var(--name)*1.25 + 1.9cqh + 3.8cqh) - 1.8cqh);}
+#crt.full #crt-screen{--bar:34px;--glyph:min(13.8cqw,68px);--name:10.5px;
+  --win-x:3%;--win-w:94%;--win-y:calc(1.6cqh + 42px);--win-h:calc(100cqh - 1.6cqh - 42px - (var(--glyph) + 31px + 1.6cqh) - 9px);}
 #crt-screen *{cursor:default;}
 
 /* menubar */
-.menubar{position:absolute;top:0;left:0;right:0;height:7.5%;min-height:18px;display:flex;
-  align-items:center;gap:1.4em;padding:0 1.2em;z-index:30;
-  border-bottom:1px solid var(--line);background:rgba(240,166,76,.08);font-size:clamp(11px,3.4cqw,22px);}
-.menubar .mb-logo{color:var(--phos-bright);font-weight:400;letter-spacing:.04em;}
-.menubar .mb-item{opacity:.75;}
+.menubar,.icons{background:var(--pane);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.55),0 0 0 .5px rgba(16,22,28,.18),0 10px 26px -8px rgba(12,18,24,.5);}
+.menubar{position:absolute;top:4.8%;left:12.5%;right:12.5%;height:var(--bar);z-index:30;display:flex;
+  align-items:center;gap:1.2em;padding:0 1.2em;border-radius:99px;font-size:clamp(11px,2.15cqw,15px);}
+#crt.full .menubar{top:1.6%;left:3%;right:3%;font-size:13px;}
+.menubar .mb-logo{font-weight:700;letter-spacing:.01em;}
+.menubar .mb-item{opacity:.78;}
+#mbLang{cursor:pointer;opacity:1;font-weight:600;}
 .menubar .mb-spacer{flex:1;}
-.menubar .mb-clock{color:var(--phos-bright);font-variant-numeric:tabular-nums;letter-spacing:.05em;}
+.menubar .mb-clock{font-weight:600;font-variant-numeric:tabular-nums;}
 
-/* icon grid — bounded between menubar and taskbar so the column can never
-   spill behind them. Glyph/label scale off the SMALLER of width and height so
-   adding apps shrinks the icons instead of overflowing the screen. */
-.icons{position:absolute;top:10%;left:2.5%;bottom:8.5%;display:flex;flex-direction:column;
-  justify-content:space-evenly;gap:.25em;z-index:15;
-  /* safety net: if the app count ever outgrows the cqh sizing below, scroll
-     rather than spill behind the taskbar */
-  overflow-y:auto;scrollbar-width:none;}
-.icons::-webkit-scrollbar{width:0;}
-.icon{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:.1em;
-  width:20cqw;max-width:120px;
-  padding:.25em .2em;cursor:pointer;border:1px solid transparent;border-radius:3px;}
-.icon:hover{background:rgba(255,178,89,.10);}
-.icon.sel{background:rgba(255,178,89,.18);border-color:var(--line);}
-/* A rendered icon is ~2.9x its glyph font-size tall; 6 icons must fit the
-   ~81cqh band between menubar and taskbar, so cap the glyph at ~4cqh. */
-.icon-glyph{font-family:"Silkscreen",monospace;font-size:clamp(10px,min(4.6cqw,3.95cqh),28px);line-height:1;
-  width:1.75em;height:1.75em;display:grid;place-items:center;border:1.5px solid var(--phos);
-  border-radius:4px;color:var(--phos-bright);box-shadow:0 0 8px rgba(255,178,89,.25),inset 0 0 8px rgba(255,178,89,.12);}
-.icon-label{font-size:clamp(8px,min(3cqw,2.4cqh),18px);letter-spacing:.05em;text-align:center;
-  white-space:nowrap;line-height:1.15;}
+/* dock */
+.icons{position:absolute;left:50%;bottom:3.8%;transform:translateX(-50%);z-index:15;display:flex;
+  padding:.9cqh 1.3cqw 1cqh;border-radius:2.6cqw;}
+#crt.full .icons{bottom:1.6%;padding:8px 6px 9px;border-radius:20px;}
+.icon{position:relative;width:11.6cqw;display:flex;flex-direction:column;align-items:center;cursor:pointer;}
+#crt.full .icon{width:min(15.4cqw,78px);}
+.icon *{cursor:pointer !important;}
+.icon-glyph{width:var(--glyph);aspect-ratio:1;display:grid;place-items:center;font-weight:700;font-size:3cqw;
+  transition:transform .18s ease;}
+.icon:hover .icon-glyph{transform:translateY(-5%) scale(1.09);}
+.icon:active .icon-glyph{transform:scale(.95);filter:brightness(.85);}
+.icon[data-app] .icon-glyph{font-size:0;background:var(--os-icons,none) 0 0/600% 100% no-repeat;}
+.icon[data-app="about"] .icon-glyph{background-position-x:20%;}
+.icon[data-app="stack"] .icon-glyph{background-position-x:40%;}
+.icon[data-app="achievements"] .icon-glyph{background-position-x:60%;}
+.icon[data-app="projects"] .icon-glyph{background-position-x:80%;}
+.icon[data-app="contact"] .icon-glyph{background-position-x:100%;}
+.icon-label{font-size:var(--name);line-height:1.25;white-space:nowrap;}
+.icon.sel .icon-label{font-weight:700;}
+.icon.sel::after{content:"";position:absolute;bottom:-.7cqh;width:3.5px;height:3.5px;border-radius:50%;background:var(--os-ink);}
+@container (max-width:330px){
+  .menubar .mb-item:not(#mbLang){display:none;}
+  #crt .icon-label{font-size:9px;letter-spacing:-.02em;}
+}
+/* 눕힌 휴대폰은 높이가 모자라서 독을 왼쪽에 세운다 */
+@media (max-height:479.9px){
+  #crt.full #crt-screen{--win-x:66px;--win-w:calc(100% - 78px);--win-y:calc(1.6cqh + 40px);--win-h:calc(100cqh - 1.6cqh - 48px);--glyph:min(13cqh,38px);}
+  #crt.full .icons{left:10px;top:calc(1.6cqh + 40px);bottom:8px;transform:none;flex-direction:column;justify-content:space-between;padding:6px 4px;border-radius:14px;}
+  #crt.full .icon{width:42px;}
+  #crt.full .icon-label{display:none;}
+  #crt.full .icon.sel::after{bottom:auto;top:50%;left:-1px;}
+}
+/* 열린 창은 독의 점으로 보여 준다 */
+.taskbar{display:none;}
 
 /* boot text */
-.boot{position:absolute;inset:0;z-index:40;padding:6% 6%;font-size:clamp(11px,3.2cqw,21px);
-  line-height:1.35;white-space:pre-wrap;color:var(--phos);overflow:hidden;background:#0b0d07;}
-.boot .ok{color:#9ad17a;}
-.boot .cur{display:inline-block;width:.6em;height:1em;background:var(--phos);
+.boot{position:absolute;inset:0;z-index:40;padding:12% 14%;overflow:hidden;white-space:pre-wrap;
+  font:400 clamp(14px,3cqw,22px)/1.4 "VT323",ui-monospace,monospace;color:#cdd5d3;background:#0b0d0f;text-shadow:0 0 7px rgba(196,220,216,.35);}
+#crt.full .boot{padding:14% 7%;font-size:15px;}
+.boot .ok{color:#93d3ab;}
+.boot .cur{display:inline-block;width:.6em;height:1em;background:currentColor;
   transform:translateY(.18em);animation:blink 1s steps(1) infinite;}
 @keyframes blink{50%{opacity:0}}
 
 /* ============ windows ============ */
-.win{position:absolute;z-index:20;display:flex;flex-direction:column;pointer-events:auto;
-  background:#0c0f08;border:1.5px solid var(--phos);
-  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 8px 30px rgba(0,0,0,.6),0 0 22px rgba(255,178,89,.10);
-  min-width:38%;overflow:hidden;}
-.win.front{z-index:25;}
-.win-bar{flex:0 0 auto;display:flex;align-items:center;gap:.5em;height:1.9em;padding:0 .55em;cursor:grab;
-  background:repeating-linear-gradient(to bottom,var(--phos) 0,var(--phos) 1.5px,#0c0f08 1.5px,#0c0f08 3px);
-  border-bottom:1.5px solid var(--phos);user-select:none;}
+.win{position:absolute;z-index:20;display:flex;flex-direction:column;pointer-events:auto;overflow:hidden;
+  border-radius:11px;background:rgba(251,249,245,.93);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
+  box-shadow:0 0 0 .5px rgba(16,22,28,.34),inset 0 .5px 0 #fff,0 3px 8px rgba(12,18,24,.24),0 26px 54px -10px rgba(12,18,24,.6);}
+.win-bar{position:relative;flex:0 0 auto;display:flex;align-items:center;height:32px;padding:0 11px;cursor:grab;user-select:none;touch-action:none;
+  background:linear-gradient(#f7f4ef,#e6e1d9);border-bottom:.5px solid rgba(16,22,28,.22);}
 .win-bar:active{cursor:grabbing;}
-.win-title{font-size:clamp(12px,3.2cqw,21px);background:#0c0f08;color:var(--phos-bright);
-  padding:0 .5em;letter-spacing:.06em;line-height:1.5;}
-.win-bar-sp{flex:1;}
-.win-close{width:1.15em;height:1.15em;display:grid;place-items:center;background:#0c0f08;
-  border:1.5px solid var(--phos);color:var(--phos-bright);font-size:clamp(11px,2.8cqw,18px);
-  line-height:1;cursor:pointer;}
-.win-close:hover{background:var(--phos);color:#0c0f08;}
-/* flex:1 + min-height:0 keeps the body inside the window instead of the old
-   `max-height:100%`, which measured against the whole window and let content
-   run under the title bar. */
-.win-body{flex:1 1 auto;min-height:0;padding:5.5% 6%;overflow-y:auto;
-  font-size:clamp(12px,3.3cqw,22px);line-height:1.5;color:var(--phos);}
-.win-body::-webkit-scrollbar{width:9px;}
-.win-body::-webkit-scrollbar-thumb{background:var(--phos-dim);}
-.win-body::-webkit-scrollbar-track{background:rgba(255,178,89,.06);}
+.win-title{position:absolute;left:44px;right:44px;text-align:center;font-size:13px;font-weight:600;color:var(--os-dim);pointer-events:none;}
+.win-bar-sp{display:none;}
+.win-close{position:relative;width:14px;height:14px;display:grid;place-items:center;border-radius:50%;
+  font-size:12px;line-height:1;color:rgba(60,20,14,.72);cursor:pointer;
+  background:radial-gradient(circle at 34% 28%,#ffc9bd,#ee7f6d 46%,#cf5a49);
+  box-shadow:inset 0 0 0 .5px rgba(90,20,12,.45),0 .5px 1px rgba(16,22,28,.4);}
+.win-close::after{content:"";position:absolute;inset:-9px;}
+.win-close:hover{filter:brightness(1.08);}
+/* flex:1 + min-height:0 keeps the body inside the window instead of letting
+   content run under the title bar. */
+.win-body{flex:1 1 auto;min-height:0;padding:22px 26px 24px;overflow-y:auto;overscroll-behavior:contain;
+  font-size:clamp(13px,2.45cqw,17px);line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;
+  scrollbar-width:thin;scrollbar-color:rgba(38,42,46,.32) transparent;}
+#crt.full .win-body{padding:20px 20px 24px;font-size:14.5px;}
 
 /* content helpers */
-.kicker{color:var(--phos-dim);letter-spacing:.22em;font-size:.78em;text-transform:uppercase;margin-bottom:.5em;}
-.h1{color:var(--phos-bright);font-size:1.5em;line-height:1.1;margin-bottom:.5em;letter-spacing:.02em;}
-.h2{color:var(--phos-bright);font-size:1.15em;margin:1.1em 0 .4em;}
+.kicker{color:var(--os-dim);letter-spacing:.1em;font-size:.74em;font-weight:600;text-transform:uppercase;margin-bottom:.5em;}
+.h1{font-size:1.7em;font-weight:700;line-height:1.28;letter-spacing:-.02em;margin-bottom:.6em;}
+.h2{font-size:1.12em;font-weight:700;margin:1.3em 0 .45em;}
 .lead{margin-bottom:.8em;}
-.em{color:var(--phos-bright);}
-.win-body p{margin-bottom:.7em;}
-.win-body hr{border:none;border-top:1px solid var(--line);margin:.9em 0;}
-.list{list-style:none;display:flex;flex-direction:column;gap:.55em;}
-.list li{display:flex;gap:.6em;}
-.list .num{color:var(--phos-bright);}
-.stack-grp{margin-bottom:.9em;}
-.stack-grp .lbl{color:var(--phos-dim);letter-spacing:.14em;font-size:.82em;text-transform:uppercase;margin-bottom:.25em;}
-.chips{display:flex;flex-wrap:wrap;gap:.4em;}
-.chip{border:1px solid var(--phos);padding:.05em .55em;color:var(--phos-bright);
-  box-shadow:inset 0 0 7px rgba(255,178,89,.10);}
-.contact-row{display:flex;gap:.7em;align-items:baseline;margin-bottom:.5em;}
-.contact-row .k{color:var(--phos-dim);min-width:5.5em;letter-spacing:.1em;text-transform:uppercase;font-size:.85em;}
-.contact-row a{color:var(--phos-bright);text-decoration:none;border-bottom:1px dotted var(--phos-dim);cursor:pointer;}
-.contact-row a:hover{background:var(--phos);color:#0c0f08;}
-.big-cta{color:var(--phos-bright);font-size:1.5em;letter-spacing:.06em;margin:.2em 0 .8em;}
+.em{font-weight:600;color:var(--os-accent);}
+.win-body p{margin-bottom:.75em;}
+.win-body hr{border:none;border-top:1px solid var(--line);margin:1.1em 0;}
+.list{list-style:none;display:flex;flex-direction:column;gap:.6em;}
+.list li{display:flex;gap:.65em;}
+.list .num{color:var(--os-accent);font-weight:600;}
+.stack-grp{margin-bottom:1.05em;}
+.stack-grp .lbl{color:var(--os-dim);letter-spacing:.06em;font-size:.8em;font-weight:600;text-transform:uppercase;margin-bottom:.4em;}
+.chips{display:flex;flex-wrap:wrap;gap:.42em;}
+.chip{padding:.12em .72em;border-radius:99px;font-size:.88em;background:rgba(38,42,46,.07);box-shadow:inset 0 0 0 .5px rgba(38,42,46,.2);}
+.contact-row{display:flex;gap:.8em;align-items:baseline;margin-bottom:.5em;}
+.contact-row .k{color:var(--os-dim);min-width:5.4em;flex:0 0 auto;letter-spacing:.05em;text-transform:uppercase;font-size:.78em;font-weight:600;}
+.contact-row a{color:var(--os-accent);text-decoration:none;border-bottom:1px solid rgba(47,95,115,.35);cursor:pointer;}
+.contact-row a:hover{border-color:currentColor;}
+.big-cta{font-size:1.7em;font-weight:700;line-height:1.25;letter-spacing:-.02em;margin:.1em 0 .8em;}
 
-/* taskbar */
-.taskbar{position:absolute;left:0;right:0;bottom:0;height:7%;min-height:16px;z-index:30;
-  display:flex;align-items:center;gap:.3em;padding:0 .7em;border-top:1px solid var(--line);
-  background:rgba(240,166,76,.08);font-size:clamp(10px,2.6cqw,19px);overflow:hidden;}
-.task{opacity:.6;padding:0 .35em;cursor:pointer;border:1px solid transparent;
-  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.task.on{opacity:1;border-color:var(--line);background:rgba(255,178,89,.12);color:var(--phos-bright);}
-.taskbar .ts-sp{flex:1 1 auto;min-width:0;}
-.taskbar .ts-net{flex:0 0 auto;color:var(--phos-dim);letter-spacing:.1em;white-space:nowrap;}
-
-.dim{color:var(--phos-dim);}
+.dim{color:var(--os-dim);}
