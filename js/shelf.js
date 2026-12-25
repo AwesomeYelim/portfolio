@@ -35,19 +35,21 @@
   // 0.1초씩 끊어 센다. 한 번에 2초를 재면 느린 기기에서 화면이 멈춘 사이 시간이 다 지나가 버린다
   async function giveUp() { for (let i = 0; i < 20; i++) await new Promise(done => setTimeout(done, 100)); }
 
-  // shelf frame (metres, room units)
-  const SHELF = { x: 1.6, wallZ: -2.3, W: 0.96, H: 2.05, D: 0.30, side: 0.04, board: 0.035, base: 0.06, header: 0.11 };
+  // 책상 위 벽에 단 시스템 선반. 화면 모양에 따라 폭과 줄 수만 바뀐다 (metres, room units)
+  const SHELF = { D: 0.26, base: 1.72, pitch: 0.37, plate: 0.016, pad: 0.035, label: 0.045, gap: 0.03 };
+  const FIT = { wide: { W: 2.02, rows: 2 }, tall: { W: 1.0, rows: 3 } };
   const BOOK_D = 0.19;      // spine-to-fore-edge; becomes the page width when open
   const COVER_T = 0.004;
   const OPEN_SECONDS = 1.5;
 
   // spine colours by era: warm = UI work, cool = core/backend work
   const PALETTE = {
-    ui: ["#8a4a36", "#a37a34", "#7c4f63", "#9a5a48"],
-    core: ["#2c4a6e", "#2f6079", "#34566a"],
-    chapter: ["#e6d7b8"],
+    ui: ["#7f6d5c", "#cbbfaa", "#83696a", "#5f5249"],
+    core: ["#55685c", "#66808c", "#3d4d59"],
+    chapter: ["#f1e8d6"],
   };
-  const INK = "#1a130d", CREAM = "#f3e7d3", PAPER = "#efe3cb";
+  const LIGHT = ["#cbbfaa", "#f1e8d6"];   // 글자를 어둡게 써야 읽히는 색
+  const INK = "#3b352f", CREAM = "#f6f1e7", PAPER = "#f2eadb";
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -73,17 +75,11 @@
   }
 
   function build(ctx, data) {
-    const { scene, camera, controls, renderer, backBtn, HOME } = ctx;
+    const { scene, camera, controls, renderer, backBtn, HOME, MAT, canvasTex } = ctx;
     const tanHalf = () => Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
     const aspect = () => innerWidth / innerHeight;
     const lin = hex => new THREE.Color(hex).convertSRGBToLinear();   // match sRGB canvas textures
 
-    function canvasTex(w, h, draw) {
-      const c = document.createElement("canvas"); c.width = w; c.height = h;
-      draw(c.getContext("2d"), w, h);
-      const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
-      return t;
-    }
     // text running top-to-bottom, shrunk until it fits `maxLen`
     function verticalText(x, text, cx, top, maxLen, size, font) {
       let s = size;
@@ -93,67 +89,46 @@
       x.restore();
     }
 
-    // ---------- frame ----------
     const group = new THREE.Group();
-    group.position.set(SHELF.x, 0, SHELF.wallZ + SHELF.D / 2 + 0.01);
-    const frameTex = ctx.woodTex.clone(); frameTex.repeat.set(1, 2); frameTex.needsUpdate = true;
-    const frameMat = new THREE.MeshStandardMaterial({ map: frameTex, color: 0x6b4a2e, roughness: .82 });
-    const frameMeshes = [];
-    function slab(w, h, d, x, y, z, mat) {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat || frameMat);
-      m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
-      group.add(m); frameMeshes.push(m); return m;
-    }
-    const bodyH = SHELF.H - SHELF.header;
-    slab(SHELF.side, bodyH, SHELF.D, -SHELF.W / 2 + SHELF.side / 2, bodyH / 2, 0);
-    slab(SHELF.side, bodyH, SHELF.D, SHELF.W / 2 - SHELF.side / 2, bodyH / 2, 0);
-    slab(SHELF.W, bodyH, 0.02, 0, bodyH / 2, -SHELF.D / 2 + 0.01);
-    const rows = data.shelves.length;
-    const pitch = (bodyH - SHELF.base - SHELF.board) / rows;
-    for (let r = 0; r <= rows; r++) slab(SHELF.W, SHELF.board, SHELF.D, 0, SHELF.base + r * pitch, 0);
-
-    // header plate: what the shelf is, and that it can be clicked
+    group.position.z = ctx.WALL_Z + SHELF.D / 2 + 0.02;
+    scene.add(group);
     const years = [];
     data.shelves.forEach(s => (s.books || []).forEach(b => { if (b.year) years.push(b.year); }));
     const span = years.length ? `${Math.min.apply(null, years)} — ${Math.max.apply(null, years)}` : "";
-    const headTex = canvasTex(1024, 96, (x, w, h) => {
-      x.fillStyle = "#2a1d12"; x.fillRect(0, 0, w, h);
-      x.fillStyle = "#e9c89a"; x.textBaseline = "middle";
-      x.font = "700 40px 'Space Mono', monospace"; x.textAlign = "left";
-      x.fillText("PROJECTS", 40, h / 2 + 2);
-      x.textAlign = "right"; x.font = "400 34px 'Space Mono', monospace";
-      x.fillText(span, w - 40, h / 2 + 2);
-    });
-    const headMat = new THREE.MeshStandardMaterial({ color: 0x2a1d12, roughness: .7 });
-    slab(SHELF.W, SHELF.header, 0.03, 0, bodyH + SHELF.header / 2, SHELF.D / 2 - 0.015,
-      [headMat, headMat, headMat, headMat, new THREE.MeshStandardMaterial({ map: headTex, roughness: .7 }), headMat]);
 
     // ---------- books ----------
     const paperMat = new THREE.MeshStandardMaterial({ color: lin(PAPER), roughness: .95 });
-    const books = [], bookMeshes = [];
+    const books = [], bookMeshes = [], shelfTgt = new THREE.Vector3();
+    let active = null, p = 0, dir = 0, reading = false, hovered = null;
     const rowFrontZ = SHELF.D / 2 - 0.02;
 
-    function yearBlock(label, x, y) {
-      const w = 0.06, h = 0.22, d = 0.17;
-      const wood = new THREE.MeshStandardMaterial({ color: lin("#3a2a1c"), roughness: .8 });
-      const face = new THREE.MeshStandardMaterial({ roughness: .8, map: canvasTex(96, 352, (c, cw, ch) => {
-        c.fillStyle = "#3a2a1c"; c.fillRect(0, 0, cw, ch);
-        c.fillStyle = "#e9c89a"; verticalText(c, label, cw / 2, 22, ch - 44, 44, "'Space Mono', monospace");
+    function yearBlock(label) {
+      const w = SHELF.label, h = 0.2, d = 0.15;
+      const face = new THREE.MeshStandardMaterial({ roughness: .7, map: canvasTex(72, 320, (c, cw, ch) => {
+        c.fillStyle = INK; c.fillRect(0, 0, cw, ch);
+        c.fillStyle = CREAM; verticalText(c, label, cw / 2, 20, ch - 40, 42, "'Space Mono', monospace");
       }) });
-      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [wood, wood, wood, wood, face, wood]);
-      m.position.set(x + w / 2, y + h / 2, rowFrontZ - d / 2);
-      m.castShadow = true; m.receiveShadow = true; group.add(m); frameMeshes.push(m);
-      return w;
+      const m = new THREE.Mesh(faceBox(w, h, d, 4), [MAT.ink, face]);
+      m.castShadow = true; m.receiveShadow = true; group.add(m);
+      return { g: m, h, d };
+    }
+
+    // 한 면(face)만 다른 재질을 쓰는 상자. 나머지 면은 묶어서 한 번에 그린다
+    function faceBox(w, h, d, face) {
+      const g = new THREE.BoxGeometry(w, h, d); g.clearGroups();
+      if (face) g.addGroup(0, face * 6, 0);
+      g.addGroup(face * 6, 6, 1);
+      if (face < 5) g.addGroup(face * 6 + 6, (5 - face) * 6, 0);
+      return g;
     }
 
     function makeBook(entry, n) {
       const era = entry.kind === "chapter" ? "chapter" : (entry.era === "core" ? "core" : "ui");
       const cols = PALETTE[era];
       const col = cols[n % cols.length];
-      const dark = era !== "chapter";
       const T = 0.054 + (n * 7 % 4) * 0.006;
       const Hh = 0.252 + (n * 5 % 5) * 0.011;
-      const fg = dark ? CREAM : INK;
+      const fg = LIGHT.includes(col) ? INK : CREAM;
 
       const plain = new THREE.MeshStandardMaterial({ color: lin(col), roughness: .78 });
       const spineTex = canvasTex(Math.round(T * 1800), Math.round(Hh * 1800), (x, w, h) => {
@@ -182,8 +157,8 @@
 
       const g = new THREE.Group();
       const parts = [];
-      function part(w, h, d, x, y, z, mat, parent) {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      function part(w, h, d, x, y, z, mat, parent, face) {
+        const m = new THREE.Mesh(face == null ? new THREE.BoxGeometry(w, h, d) : faceBox(w, h, d, face), mat);
         m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true;
         (parent || g).add(m); parts.push(m); return m;
       }
@@ -191,13 +166,14 @@
       part(T - 2 * COVER_T, Hh - 0.012, BOOK_D - 0.008, 0, 0, -0.002, paperMat);
       part(COVER_T, Hh, BOOK_D, -T / 2 + COVER_T / 2, 0, 0, plain);
       part(T, Hh, COVER_T, 0, 0, BOOK_D / 2 - COVER_T / 2,
-        [plain, plain, plain, plain, new THREE.MeshStandardMaterial({ map: spineTex, roughness: .78 }), plain]);
+        [plain, new THREE.MeshStandardMaterial({ map: spineTex, roughness: .78 })], g, 4);
       // front cover, hinged on the spine edge so it can swing open
       const hinge = new THREE.Group();
       hinge.position.set(T / 2 - COVER_T / 2, 0, BOOK_D / 2 - COVER_T);
       g.add(hinge);
       part(COVER_T, Hh, BOOK_D - COVER_T, 0, 0, -(BOOK_D - COVER_T) / 2,
-        [new THREE.MeshStandardMaterial({ map: coverTex, roughness: .78 }), paperMat, plain, plain, plain, plain], hinge);
+        [plain, new THREE.MeshStandardMaterial({ map: coverTex, roughness: .78 })], hinge, 0);
+      part(0.0004, Hh, BOOK_D - COVER_T, -COVER_T / 2, 0, -(BOOK_D - COVER_T) / 2, paperMat, hinge);
 
       const book = { entry, g, hinge, T, Hh, home: new THREE.Vector3(), hover: 0 };
       parts.forEach(m => { m.userData.book = book; bookMeshes.push(m); });
@@ -205,19 +181,92 @@
     }
 
     let n = 0;
-    data.shelves.forEach((shelf, r) => {
-      const y = SHELF.base + r * pitch + SHELF.board / 2;
-      let x = -SHELF.W / 2 + SHELF.side + 0.02;
-      x += yearBlock(String(shelf.label || ""), x, y) + 0.012;
-      (shelf.books || []).forEach(entry => {
-        const b = makeBook(entry, n++);
-        b.home.set(x + b.T / 2, y + b.Hh / 2, rowFrontZ - BOOK_D / 2);
-        b.g.position.copy(b.home);
-        group.add(b.g); books.push(b);
-        x += b.T + 0.003;
-      });
+    const shelves = data.shelves.map(shelf => {
+      const list = (shelf.books || []).map(entry => makeBook(entry, n++));
+      list.forEach(b => { group.add(b.g); books.push(b); });
+      return { label: yearBlock(String(shelf.label || "")), list };
     });
-    scene.add(group);
+
+    // ---------- layout ----------
+    // 연도를 순서대로 rows 줄에 나눈다. 가장 긴 줄이 가장 짧아지는 자리에서 끊는다
+    function splitRows(lens, rows) {
+      let best = null;
+      (function next(cuts) {
+        if (cuts.length < rows) { for (let i = cuts[cuts.length - 1] + 1; i <= lens.length - rows + cuts.length; i++) next(cuts.concat(i)); return; }
+        const parts = cuts.map((from, i) => lens.slice(from, cuts[i + 1]));
+        const longest = Math.max(...parts.map(p => p.reduce((a, b) => a + b, 0)));
+        if (!best || longest < best.longest) best = { longest, cuts };
+      })([0]);
+      return best.cuts.map((from, i) => shelves.slice(from, best.cuts[i + 1]));
+    }
+
+    let frame = null, size = null;
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(1, 1, SHELF.D), MAT.white); hit.visible = false; group.add(hit);
+    function place() {
+      const { W, rows } = size = ctx.isTall() ? FIT.tall : FIT.wide;
+      const widthOf = s => SHELF.label + SHELF.gap + s.list.reduce((sum, b) => sum + b.T + 0.003, 0);
+      const rowsOf = splitRows(shelves.map(widthOf), Math.min(rows, shelves.length));
+      size.H = rows * SHELF.pitch;
+      if (frame) { group.remove(frame); frame.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
+      const kit = ctx.makeKit(), top = SHELF.base + size.H;
+      [-1, 1].forEach(s => kit.box(MAT.steel, 0.022, top + 0.09, 0.016, s * (W / 2 - 0.14), (top + 0.09) / 2, -SHELF.D / 2 - 0.01, 0.003));
+      rowsOf.forEach((row, r) => {
+        const y = SHELF.base + r * SHELF.pitch;
+        kit.box(MAT.oak, W, SHELF.plate, SHELF.D, 0, y, 0, 0.004);
+        [-1, 1].forEach(s => kit.box(MAT.steel, 0.006, 0.13, SHELF.D - 0.01, s * (W / 2 - 0.004), y + 0.065, 0, 0.002));
+        const room = W - SHELF.pad * 2, wide = row.reduce((sum, s) => sum + widthOf(s), 0) - SHELF.gap;
+        const thick = row.reduce((sum, s) => sum + s.list.reduce((a, b) => a + b.T, 0), 0);
+        const thin = Math.min(1, 1 - (wide - room) / thick);
+        let x = -W / 2 + SHELF.pad;
+        row.forEach(({ label, list }) => {
+          label.g.position.set(x + SHELF.label / 2, y + SHELF.plate / 2 + label.h / 2, rowFrontZ - label.d / 2);
+          x += SHELF.label + 0.006;
+          list.forEach(b => {
+            b.g.scale.x = thin;
+            b.home.set(x + b.T * thin / 2, y + SHELF.plate / 2 + b.Hh / 2, rowFrontZ - BOOK_D / 2);
+            if (b !== active) b.g.position.copy(b.home);
+            x += b.T * thin + 0.003;
+          });
+          x += SHELF.gap - 0.006;
+        });
+        decorate(kit, r, y + SHELF.plate / 2, W / 2 - SHELF.pad - (x - SHELF.gap), W / 2 - SHELF.pad);
+      });
+      kit.box(MAT.oak, W, SHELF.plate, SHELF.D, 0, top, 0, 0.004);
+      decorateTop(kit, top + SHELF.plate / 2, W);
+      frame = kit.build();
+      // 맨 위 선반 앞면의 이름표
+      const sign = new THREE.Mesh(new THREE.PlaneGeometry(W, 0.052), new THREE.MeshStandardMaterial({ roughness: .6, map: canvasTex(Math.round(W * 1000), 52, (x, w, h) => {
+        x.fillStyle = "#d9ba90"; x.fillRect(0, 0, w, h);
+        x.fillStyle = INK; x.textBaseline = "middle"; x.font = "700 30px 'Space Mono', monospace";
+        x.textAlign = "left"; x.fillText("PROJECTS", 26, h / 2 + 1);
+        x.textAlign = "right"; x.font = "400 26px 'Space Mono', monospace"; x.fillText(span, w - 26, h / 2 + 1);
+      }) }));
+      sign.position.set(0, top - 0.018, SHELF.D / 2 + 0.001); frame.add(sign);
+      group.add(frame);
+      hit.scale.set(W, size.H + 0.06, 1); hit.position.y = SHELF.base + size.H / 2;
+      shelfTgt.set(0, SHELF.base + size.H / 2, group.position.z + SHELF.D / 2);
+    }
+    // 책이 채우고 남은 자리의 소품. 책이 늘어 자리가 좁아지면 저절로 빠진다
+    function decorate(kit, r, y, free, right) {
+      if (r === 0 && free > 0.34) {
+        kit.box(MAT.ink, 0.2, 0.13, 0.08, right - 0.12, y + 0.065, 0.02, 0.012).box(MAT.steel, 0.2, 0.03, 0.082, right - 0.12, y + 0.118, 0.02, 0.008)
+          .put(MAT.ink, ctx.lathe([[0, .06], [.036, .058], [.044, .05], [.046, 0]]).rotateX(Math.PI / 2), right - 0.12, y + 0.06, 0.055);
+      }
+      if (r === 1 && free > 0.4) {
+        kit.box(MAT.white, 0.19, 0.24, 0.15, right - 0.13, y + 0.12, 0, 0.016)
+          .put(MAT.ink, new THREE.CylinderGeometry(0.066, 0.066, 0.008, 36).rotateX(Math.PI / 2), right - 0.13, y + 0.088, 0.076)
+          .put(MAT.ink, new THREE.CylinderGeometry(0.03, 0.03, 0.008, 28).rotateX(Math.PI / 2), right - 0.13, y + 0.188, 0.076);
+      }
+    }
+    function decorateTop(kit, y, W) {
+      const px = -W / 2 + 0.1, bx = W / 2 - 0.24;
+      kit.put(MAT.cream, ctx.lathe([[0, 0], [.052, 0], [.066, .02], [.076, .115], [.068, .115], [.06, .1], [0, .1]]), px, y, 0);
+      ctx.vines(kit, px, y + 0.1, 0.01, -1, [0.62, 0.86, 0.5, 0.72, 0.34]);
+      kit.box(MAT.olive, 0.3, 0.04, 0.2, bx, y + 0.02, 0, 0.005).box(MAT.cream, 0.27, 0.034, 0.18, bx + 0.01, y + 0.057, 0, 0.005)
+        .put(MAT.white, ctx.lathe([[.03, 0], [.056, .036], [.052, .084], [.023, .12], [.02, .146], [.028, .162]], true), bx, y + 0.074, 0);
+    }
+
+    place();
 
     // ---------- DOM: open-book overlay, hover tip, shelf HUD ----------
     function el(tag, id, html) { const e = document.createElement(tag); e.id = id; if (html) e.innerHTML = html; document.body.appendChild(e); return e; }
@@ -226,7 +275,7 @@
     const pageL = overlay.querySelector(".bk-left"), pageR = overlay.querySelector(".bk-right");
     const tip = el("div", "shelf-tip"); tip.hidden = true;
     const hud = el("div", "shelf-hud",
-      '<span class="lg lg-ui"></span>UI<span class="lg lg-core"></span>CORE<span class="sep">·</span><span class="msg"></span>');
+      `<span class="lg lg-ui" style="background:${PALETTE.ui[0]}"></span>UI<span class="lg lg-core" style="background:${PALETTE.core[1]}"></span>CORE<span class="sep">·</span><span class="msg"></span>`);
     hud.hidden = true;
 
     function lang() { return (window.Desktop && Desktop.getLang && Desktop.getLang()) || "ko"; }
@@ -257,10 +306,9 @@
     }
 
     // ---------- camera / poses ----------
-    const shelfTgt = new THREE.Vector3(SHELF.x, 1.03, SHELF.wallZ + SHELF.D);
     function shelfCamPos() {
-      const d = Math.max(SHELF.H / (2 * 0.88 * tanHalf()), (SHELF.W + 0.1) / (2 * 0.92 * tanHalf() * aspect()));
-      return new THREE.Vector3(SHELF.x, shelfTgt.y, shelfTgt.z + d);
+      const d = Math.max((size.H + 0.12) / (2 * 0.86 * tanHalf()), (size.W + 0.06) / (2 * 0.94 * tanHalf() * aspect()));
+      return new THREE.Vector3(shelfTgt.x, shelfTgt.y, shelfTgt.z + d);
     }
     // where the spine edge of the open book sits (shelf-local): centred in front of the camera
     function readCentre(b) {
@@ -269,7 +317,6 @@
       return c.sub(group.position);
     }
 
-    let active = null, p = 0, dir = 0, reading = false, hovered = null;
     const _a = new THREE.Vector3(), _b = new THREE.Vector3();
 
     function pose(b) {
@@ -294,7 +341,7 @@
       // too small to read as a spread (phones): show the same content as a full sheet
       const sheet = maxX - minX < 620;
       overlay.classList.toggle("sheet", sheet);
-      if (sheet) { overlay.style.cssText = ""; return; }
+      if (sheet) { overlay.style.cssText = "background:" + getComputedStyle(pageL).backgroundColor; return; }
       overlay.style.left = minX + "px"; overlay.style.top = minY + "px";
       overlay.style.width = (maxX - minX) + "px"; overlay.style.height = (maxY - minY) + "px";
       overlay.style.setProperty("--u", ((maxY - minY) / 100) + "px");
@@ -313,7 +360,7 @@
     function zoomToShelf() {
       controls.enabled = false;
       ctx.setMode("toShelf");
-      ctx.startTween(shelfCamPos(), shelfTgt.clone(), 1.2, () => { ctx.setMode("shelf"); backBtn.hidden = false; setHud(true); });
+      ctx.startTween(shelfCamPos(), shelfTgt.clone(), 1.2, () => { ctx.setMode("shelf"); resize(); backBtn.hidden = false; setHud(true); });
     }
     function leaveShelf() {
       setHud(false); tip.hidden = true; backBtn.hidden = true; hovered = null;
@@ -337,7 +384,7 @@
       ndc.x = (e.clientX / innerWidth) * 2 - 1; ndc.y = -(e.clientY / innerHeight) * 2 + 1;
       ray.setFromCamera(ndc, camera);
     }
-    function overShelf(e) { aim(e); return ray.intersectObjects(frameMeshes.concat(bookMeshes), false).length > 0; }
+    function overShelf(e) { aim(e); return ray.intersectObject(hit, false).length > 0; }
     function pick(e) { aim(e); const h = ray.intersectObjects(bookMeshes, false); return h.length ? h[0].object.userData.book : null; }
 
     // click on the stage; true = handled here
@@ -373,14 +420,16 @@
 
     function update(dt) {
       const m = ctx.getMode();
+      let moved = !!active;
       books.forEach(b => {
         if (b === active) return;
         const want = m === "shelf" && b === hovered ? 1 : 0;
         if (b.hover === want) return;
         b.hover += Math.sign(want - b.hover) * Math.min(Math.abs(want - b.hover), dt * 7);
         b.g.position.z = b.home.z + b.hover * 0.04;
+        moved = true;
       });
-      if (!active) return;
+      if (!active) return moved;
       const was = p;
       p = Math.min(1, Math.max(0, p + dir * dt / OPEN_SECONDS * (dir < 0 ? 1.5 : 1)));
       pose(active);
@@ -388,9 +437,11 @@
       if (dir > 0 && p >= 1 && !reading) { reading = true; alignBook(); showOverlay(true); }
       else if (reading) alignBook();
       if (dir < 0 && p <= 0) { active.hover = 0; active = null; dir = 0; ctx.setMode("shelf"); setHud(true); ctx.playSfx("thud", 0.4); }
+      return moved;
     }
 
     function resize() {
+      if (size !== (ctx.isTall() ? FIT.tall : FIT.wide)) place();
       const m = ctx.getMode();
       if (m !== "shelf" && m !== "book") return;
       camera.position.copy(shelfCamPos()); camera.lookAt(shelfTgt);

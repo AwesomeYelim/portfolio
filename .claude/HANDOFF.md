@@ -1,6 +1,11 @@
 # Portfolio 인계
 
 ## 현재 진행 상태
+- 방, 컴퓨터 화면, 휴대폰 배치를 새로 만들었다. js 와 사진은 바로 라이브에 나가고, CSS(컴퓨터 화면, 첫 화면, 버튼, 책 페이지)는 SiteBuilder 승인을 받아야 나간다. 승인 전에는 새 방에 예전 갈색 OS 가 보이는데 정상이다.
+  - 방: 베이지 벽, 흰 가구, 식물, 창문 빛, 종이 조명. 책장은 책상 위 벽의 선반이 됐다. 가로 화면은 2줄, 세로 화면은 3줄이고 320px 폭 휴대폰에서도 책장과 컴퓨터가 잘리지 않는다.
+  - 컴퓨터 화면: 사진처럼 렌더한 모니터 틀(`assets/os/case.webp`) 안에 바다 사진 배경, 메뉴 막대, 창, 소품 사진 아이콘 6개가 놓인 독이 뜬다. 세로 화면과 높이 480px 미만에서는 틀 사진 대신 얇은 플라스틱 테두리를 두르고 화면 전체를 쓴다(`#crt.full`).
+  - 첫 화면 글꼴: 필요한 글자만 추린 글꼴을 `css/room.css` 에 심어서 처음부터 제 모양으로 나온다. 예전에는 1초쯤 다른 글꼴로 보이다가 바뀌었다.
+  - 확인한 것(헤드리스 Chromium): 창 크기 13가지에서 창, 메뉴, 독이 겹치거나 잘리지 않음, 책장과 컴퓨터가 잘리지 않음, 책과 컴퓨터 열고 닫기, 휴대폰 돌리기, 책장 싱크 14가지, 음악과 조명, 새 js 와 예전 CSS 가 함께 있을 때의 동작, 잎과 가구가 벽이나 책상을 뚫지 않음.
 - 라이브는 https://jiran-ylhong.namo.site. 효과음과 배경음은 모두 실제 녹음이다.
   - 클릭: `uiClick`(전등 스위치 달칵).
   - 책장: 책을 꺼낼 때 `pageFlip`, 표지가 열릴 때 `pageOpen`, 다시 꽂힐 때 `thud`. 책장 앞에서는 클릭음을 내지 않는다.
@@ -27,7 +32,7 @@
 - 헤드리스 Chromium 으로 확인한 것
   - 클릭과 책장: 동작마다 맞는 녹음이 한 번씩 재생된다. 효과음 파일을 못 받으면 소리만 없고 사이트는 그대로 동작한다.
   - 배경음: ♪ 를 누르면 반복 재생한다. 모니터를 확대하면 전체가 약 9dB 작아지고 고음은 약 34dB 줄어든다. 돌아오면 필터가 완전히 열려 원음과 샘플 단위로 같다. 다시 누르면 꺼진다. 파일을 못 받으면 버튼이 OFF 로 남고 콘솔에 경고만 찍힌다.
-  - 조명: 음악이 꺼져 있거나 '동작 줄이기'가 켜져 있으면 밝기가 그대로다. 켜져 있으면 스탠드 +18%, 전구 +30%, 화면 +12% 안에서 움직이고, 60fps 에서 중간값은 그 0.38배다. 켠 뒤 첫 1초의 최대는 그 0.3배다.
+  - 조명: 음악이 꺼져 있거나 '동작 줄이기'가 켜져 있으면 밝기가 그대로다. 켜져 있으면 스탠드 +35%, 전구 +50%, 화면 +12% 안에서 움직이고, 60fps 에서 중간값은 그 0.38배다. 켠 뒤 첫 1초의 최대는 그 0.3배다.
   - 반복 지점: 브라우저가 mp3 앞뒤 빈 구간을 잘라 준 경우와 남긴 경우 모두 곡이 샘플 단위로 정확히 이어진다(44.1kHz 기준). 48kHz 재생에서도 구간이 샘플 경계에 놓인다.
 
 ## 미완성 작업
@@ -36,8 +41,10 @@
 - 예약 작업(`shelf.yml` 의 `schedule`)은 2026-12-25 07:55 UTC 에 켠 뒤 14:37 UTC 까지 한 번도 돌지 않았다. 같은 계정의 다른 레포에서 같은 간격으로 건 예약도 실제로는 보통 8시간에 한 번꼴로 돈다. GitHub 이 예약을 제때 돌리지 않는 것이라 여기서 고칠 수 없고, 사이트가 직접 목록을 읽으므로 책장에는 영향이 없다.
 - llc 레포의 About Website 칸에 다른 사이트 주소(`https://llc-beta.vercel.app`)가 적혀 있다. 사용자가 GitHub 에서 `https://dongnam-llc.vercel.app` 으로 고쳐야 한다. 책의 LIVE 는 손으로 고쳤고, 스크립트는 이미 있는 값을 덮어쓰지 않는다.
 - `PORTFOLIO 2021` 의 연도는 담긴 작업이 모두 2021년 것이라 그렇게 적었다. 실제 제작 연도는 확인하지 못했다(레포에 남은 첫 기록은 2023-07).
+- README 의 방 설명, 파일 목록, 책장 갱신 설명(`SHELF_EXCLUDE`), 옛 방 GIF 가 지금과 다르다. 컴퓨터 모델의 출처 표기(Urpo, CC-BY-4.0, https://sketchfab.com/3d-models/retro-computer-f844c0357d284fd8baa1435e9ff31bb2)도 README 에 넣어야 한다.
+- `models/chair.glb`, `models/deskset.glb`, `models/tex/screen*` 는 새 방에서 쓰지 않는다. 브라우저에 예전 `scene.js` 가 남은 방문자가 있어서 아직 지우지 않았다.
 - 예전 배경음 정리: `assets/audio/ambience.wav`, `scripts/gen-ambience.mjs`, README 의 해당 줄은 아직 남아 있다. 브라우저 캐시에 예전 `scene.js` 가 남은 방문자가 예전 파일을 요청하기 때문이다. 2027-01-02 이후에 지운다.
-- Firefox, Safari 에서는 반복 지점, 필터, 조명 반응을 확인하지 못했다(이 환경에 그 브라우저가 없다).
+- Firefox, Safari 와 실제 휴대폰에서는 확인하지 못했다(이 환경에 없다). 배경음 반복 지점, 필터, 조명 반응, 새 방과 컴퓨터 화면 모두 해당한다.
 - `data/profile.web.json` 이 2026-07-06 생성본이라 내용이 오래됐다.
 - 원격 브랜치 `claude/portfolio-sfx` 는 내용이 master 에 모두 들어갔으니 지워도 된다(세션에서는 삭제가 거부됐다).
 
@@ -46,7 +53,7 @@
    - GitHub 의 fine-grained 토큰을 만든다: Repository access 는 All repositories, 권한은 Metadata 읽기만. 이 레포의 Settings → Secrets and variables → Actions 에 `SHELF_TOKEN` 이름으로 넣는다.
    - 책으로 낼 비공개 레포마다 About 의 Topics 에 `portfolio`, Website 에 배포 주소를 적는다.
    - 첫 실행 뒤 로그와 새 책을 확인하고, 자동으로 들어간 LIVE 주소를 실제로 열어 그 프로젝트가 맞는지 본다(LLC 가 다른 사이트로 연결된 채 라이브에 나간 적이 있다).
-2. 소리와 조명 값을 조절할 때는 `js/scene.js` 에서 고친다. 효과음 `SFX_VOL`, 배경음 `AMBIENCE_VOL`, 모니터 화면에서의 배경음 `AMBIENCE_FAR_VOL`·`AMBIENCE_FAR_HZ`, 조명 밝기는 렌더 루프의 0.18·0.3·0.12.
+2. 소리와 조명 값을 조절할 때는 `js/scene.js` 에서 고친다. 효과음 `SFX_VOL`, 배경음 `AMBIENCE_VOL`, 모니터 화면에서의 배경음 `AMBIENCE_FAR_VOL`·`AMBIENCE_FAR_HZ`, 조명 반응은 렌더 루프의 0.35·0.5·0.12. 방의 색과 빛은 `TONE`, 화면 모양별 카메라와 가구 자리는 `LAYOUT`.
 3. 2027-01-02 이후 예전 배경음 파일과 README 의 해당 줄을 지운다.
 4. 프로필 데이터 갱신은 PC 의 resume-engine 에서 `npm run sync` 로 한다.
 
@@ -54,12 +61,19 @@
 - `data/profile.web.json` 은 resume-engine 이 만든다. 여기서 직접 고치지 않는다. `data/shelf.json` 은 이 저장소에서 손으로 쓰고, 책장 자동 갱신이 빈 값과 새 책만 채운다.
 - `js/shelf-merge.js` 의 규칙
   - `auto: true` 인 책(자동으로 생긴 책)은 레포의 이름, 설명, Website, 언어를 그대로 따라간다. 손으로 다듬은 책은 `auto` 를 빼서 덮어쓰지 않게 한다.
-  - 마지막 칸은 11권까지다(`ROW_MAX`). 넘치면 나머지 새 레포는 꽂히지 않는다. 지금 8권이다.
+  - 마지막 묶음은 18권까지다(`ROW_MAX`. 세로 화면 선반 한 줄에 들어가는 권수다). 넘치면 나머지 새 레포는 꽂히지 않는다. 지금 8권이다.
   - 제외할 레포는 `EXCLUDE` 에 적는다. fork 와 archived 는 책으로 만들지 않는다.
   - 손으로 쓴 책은 빈 LIVE, 빈 요약, `updated` 만 채운다. 레포 안의 폴더를 가리키는 책은 건드리지 않고, 책을 지우거나 순서를 바꾸지 않는다.
   - 비공개 책은 CODE 링크 대신 `repo` 에 레포 이름을 적어 두고, 그 이름으로 같은 레포인지 알아본다. 지우면 다음 실행에서 같은 책이 또 생긴다.
 - 예약 작업(`scripts/sync-shelf.mjs`)은 사이트와 같은 규칙(`js/shelf-merge.js`)을 쓴다. 이 레포의 Actions 로그는 누구나 볼 수 있으므로 고르지 않은 비공개 레포의 이름은 찍지 않는다.
   - 로컬 확인: `REPOS_JSON=<레포 목록 json> DRY_RUN=1 node scripts/sync-shelf.mjs`.
+- 컴퓨터 화면의 자리와 그림은 서로 맞물려 있다.
+  - `case.webp` 는 `models/retro_computer.glb` 를 사이트의 확대 시점과 같은 카메라로 Blender 에서 렌더한 것이다. `js/scene.js` 의 `SCREEN_FILL`, `screenSize`, `HOLE`, 화면 기준점(`screenGroup.position`)이나 컴퓨터 위치를 바꾸면 틀과 유리가 어긋나므로 다시 렌더해야 한다. `css/desktop.css` 의 259, 209, 1210, 1029 는 그림 안에서 유리 구멍의 자리다.
+  - `icons.webp` 는 6칸짜리 한 장이고 순서는 intro, about, stack, achievements, projects, contact 다. 앱이 늘면 그림과 `background-size:600%` 를 함께 바꾼다. 소품은 Blender 로 직접 만들었다.
+  - `wall.jpg` 는 Poly Haven 의 `noordhoek_sunset_2`(CC0)를 잘라 창문 반사를 합친 것이다. 아이콘의 조명과 나무 결도 Poly Haven(CC0)이다.
+  - 그림 주소는 JS(`dressCRT`)가 `--os-wall`, `--os-icons`, `--os-case` 로 넣는다. 라이브에서는 CSS 가 페이지 안에 들어가 상대 주소를 쓸 수 없기 때문이다. CSS 의 `--os-skin` 은 새 스타일이 라이브에 있는지 JS 가 알아보는 표시라서 지우지 않는다.
+  - 창이 뜨는 자리는 CSS 의 `--win-x`, `--win-y`, `--win-w`, `--win-h` 다.
+- 그림자는 물건이 움직일 때만 다시 그린다(`redrawShadows`). 물건을 움직이는 코드를 더하면 이 함수를 불러야 한다. 컴퓨터 화면을 보는 동안에는 뒤의 방을 다시 그리지 않는다.
 - 클라우드 세션은 워크플로를 직접 실행할 수 없다(실행 요청이 403 으로 거부된다). 실행 기록과 로그는 읽을 수 있다.
 - `scripts/sync-shelf.mjs` 나 `shelf.yml` 을 고쳐 master 에 push 하면 책장 갱신이 실제로 돌아 bot 커밋이 생길 수 있다. 미리 보기(dry run)는 로컬에서 `REPOS_JSON` 으로 하거나, 사용자에게 Actions 탭의 Run workflow(기본값이 dry run)를 부탁한다.
 - 이 세션을 깨우는 예약 알림(스케줄)은 만들 때도 지울 때도 사용자에게 먼저 묻는다. 확인용 알림을 여러 개 쌓지 않는다.
@@ -98,7 +112,9 @@
 - 커밋 author/committer 는 기존 커밋과 같은 AwesomeYelim 계정 정보로 한다.
 
 ## 관련 파일 경로
-- `js/scene.js`: 씬, 효과음 불러오기(`loadSfx`)와 재생(`playSfx`, `playClick`, `window.__click`), 배경음(`initAudio`, `fadeAmbience`, `ambienceTarget`, `AMBIENCE_*`), 조명 반응(`ambienceBeat`, 렌더 루프의 `pulse`)
+- `js/scene.js`: 씬(`TONE`, `LAYOUT`), 컴퓨터 화면 자리(`alignCRT`)와 사진(`dressCRT`), 대기 화면(`drawIdle`), 효과음 불러오기(`loadSfx`)와 재생(`playSfx`, `playClick`, `window.__click`), 배경음(`initAudio`, `fadeAmbience`, `ambienceTarget`, `AMBIENCE_*`), 조명 반응(`ambienceBeat`, 렌더 루프의 `pulse`)
+- `css/desktop.css`, `assets/os/`: 컴퓨터 화면의 모양과 사진
+- `css/room.css`: 색, 글꼴, 첫 화면, 버튼, 책 페이지
 - `js/desktop.js`: OS 화면. 아이콘·작업 표시줄·창 닫기·언어 전환에서 `window.__click` 호출
 - `js/shelf-merge.js`: 레포 목록을 책장 데이터에 합치는 규칙. 사이트와 예약 작업이 함께 쓴다
 - `js/shelf.js`, `data/shelf.json`: 책장. 책 소리는 `openBook` 과 `update` 에서 `ctx.playSfx` 호출, 책 페이지 내용과 `UPDATED` 줄은 `fill`
