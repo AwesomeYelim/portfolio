@@ -4,6 +4,7 @@
 //   - 레포의 마지막 push 달을 updated 에 적는다
 //   - 책장에 없는 공개 레포는 마지막 칸 끝에 새 책으로 추가한다(auto: true)
 // auto 가 붙은 책은 레포 내용을 그대로 따라간다. 손으로 다듬은 책은 auto 를 빼서 덮어쓰지 않게 한다.
+// 비공개 레포는 예약 작업(scripts/sync-shelf.mjs)이 골라서 넘긴 것만 쓴다. CODE 링크 대신 repo 에 이름을 적는다.
 // 책을 지우거나 순서를 바꾸지 않는다.
 
 export const GH_USER = "AwesomeYelim";
@@ -42,10 +43,15 @@ function liveUrl(homepage) {
   }
 }
 
+// 책이 어느 레포의 것인지
+function bookRepo(book) {
+  return book.repo ? { name: book.repo.toLowerCase(), whole: true } : repoOf(book.links && book.links.code);
+}
+
 function newBook(repo) {
   const desc = String(repo.description || "").trim();
   const live = liveUrl(repo.homepage);
-  const code = `https://github.com/${GH_USER}/${repo.name}`;
+  const code = repo.private ? {} : { code: `https://github.com/${GH_USER}/${repo.name}` };
   const created = month(repo.created_at);
   const book = {
     id: repo.name.toLowerCase().split("_").join("-"),
@@ -56,8 +62,9 @@ function newBook(repo) {
     stack: repo.language ? [repo.language] : [],
     summary: { ko: desc, en: desc },
     points: { ko: [], en: [] },
-    links: live ? { live, code } : { code },
+    links: live ? { live, ...code } : code,
   };
+  if (repo.private) book.repo = repo.name;
   const pushed = month(repo.pushed_at);
   if (pushed) book.updated = pushed;
   book.auto = true;
@@ -71,9 +78,9 @@ function stretch(label, year) {
 }
 
 // data 를 직접 고치고, 바뀐 내용과 넣지 못한 레포를 글로 돌려준다
-export function mergeRepos(data, listed) {
-  // 비공개 레포는 목록에 들어와도 쓰지 않는다
-  const repos = listed.filter((r) => r && typeof r.name === "string" && r.private === false);
+export function mergeRepos(data, listed, chosen = []) {
+  // listed 에 섞인 비공개 레포는 쓰지 않는다. 비공개는 chosen 으로 따로 받은 것만 쓴다
+  const repos = [...listed.filter((r) => r && r.private === false), ...chosen].filter((r) => r && typeof r.name === "string");
   const byName = new Map(repos.map((r) => [r.name.toLowerCase(), r]));
   const onShelf = new Set();
   const log = [];
@@ -81,7 +88,7 @@ export function mergeRepos(data, listed) {
 
   for (const shelf of data.shelves) {
     for (const book of shelf.books || []) {
-      const ref = repoOf(book.links && book.links.code);
+      const ref = bookRepo(book);
       if (!ref) continue;
       onShelf.add(ref.name);
       const repo = byName.get(ref.name);
@@ -129,7 +136,7 @@ export function mergeRepos(data, listed) {
       last.books.push(book);
       last.label = stretch(last.label, book.year);
       ids.add(book.id);
-      log.push(`새 책 ${book.title} (${book.links.code})`);
+      log.push(`새 책 ${book.title} (${book.links.code || "비공개"})`);
     }
   }
   return { log, skipped };
