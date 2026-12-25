@@ -873,7 +873,8 @@
             "live": "https://raccoon-quiz.vercel.app",
             "code": "https://github.com/AwesomeYelim/raccoon-quiz"
           },
-          "updated": "2026.12"
+          "updated": "2026.12",
+          "auto": true
         },
         {
           "id": "questboard",

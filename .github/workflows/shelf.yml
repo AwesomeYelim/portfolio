@@ -35,8 +35,7 @@ jobs:
       - name: Sync data/shelf.json
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          GH_USER: ${{ github.repository_owner }}
-          SHELF_EXCLUDE: AwesomeYelim,Study
+          SHELF_TOKEN: ${{ secrets.SHELF_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
         run: node scripts/sync-shelf.mjs
 
