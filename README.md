@@ -17,8 +17,11 @@ CRT 모니터 줌인 → 레트로 OS UI 진입 플로우.
 - **레트로 OS UI** — 아이콘·창·작업 표시줄. 한 번에 창 하나, 제목 표시줄로 드래그 이동
   - 앱: `intro.txt` · `about.md` · `stack.cfg` · `work.log` · `projects.dir` · `contact.exe`
 - **한/영 전환** — 메뉴바 `EN` / `한국어` 클릭 시 아이콘 이름과 열린 창 내용이 바뀜
+- **책장** — 책장을 클릭하면 프로젝트가 연도별 책으로 꽂혀 있고, 책을 누르면 펼쳐져 요약·스택·LIVE/CODE 링크가 나옴. 내용은 `data/shelf.json` 이고 GitHub 공개 레포 목록에 맞춰 자동 갱신됨(아래 Bookshelf Sync)
 - **돌아가기** — `← STEP BACK` 버튼 또는 Esc
 - **사운드** — `♪` 버튼으로 배경 음악 켜기/끄기(첫 클릭 때 로드). 배경 음악, 클릭음, 책장 책 효과음 모두 실제 녹음을 Web Audio 로 재생
+  - 모니터를 확대하면 음악이 꺼지지 않고 먹먹하게 줄어듦
+  - 음악이 켜져 있으면 스탠드·전구·모니터 화면이 박자에 맞춰 조금 밝아짐(`prefers-reduced-motion` 이면 반응하지 않음)
 - **데이터 구동** — 화면 내용은 `data/profile.web.json` 에서 읽음. 상대 경로 → jsDelivr CDN 순으로 시도하고, 둘 다 실패하면 `js/desktop.js` 안의 최소 내용으로 표시
 
 ## Tech Stack
@@ -58,9 +61,11 @@ css/
 js/
   scene.js          Three.js room scene (chair, deskset, retro_computer GLB), zoom, ambience
   desktop.js        CRT OS desktop UI (icons, windows, taskbar, ko/en toggle)
+  shelf.js          책장 (책 꽂기·펼치기, data/shelf.json 을 읽음)
   sfx.js            효과음 재생 (공용 효과음 라이브러리 복사본, 여기서 고치지 않음)
 data/
   profile.web.json  화면 내용 (resume-engine 이 생성, 직접 수정하지 않음)
+  shelf.json        책장 내용 (손으로 쓰고, sync-shelf.mjs 가 빈 값과 새 책을 채움)
 models/
   chair.glb
   deskset.glb
@@ -76,9 +81,11 @@ assets/
   sfx/              효과음 녹음 mp3 (공용 효과음 라이브러리 복사본)
 scripts/
   deploy.mjs        namo.site 배포 (CDN purge + SiteBuilder sync)
+  sync-shelf.mjs    책장을 GitHub 공개 레포 목록에 맞춰 갱신
   gen-ambience.mjs  예전 배경음 WAV 생성
 .github/workflows/
   deploy.yml        master push 시 deploy.mjs 실행
+  shelf.yml         1시간마다 sync-shelf.mjs 실행 (바뀐 것이 있을 때만 커밋)
 docs/readme/        README 데모 GIF
 ```
 
@@ -94,6 +101,17 @@ Assets served from jsDelivr CDN: `https://cdn.jsdelivr.net/gh/AwesomeYelim/portf
 
 필요한 시크릿(환경변수) 이름: `SB_TOKEN`, `SB_SITE_ID`, `SB_PAGE_ID`  
 선택: `SB_URL`, `GH_REPO`, `GH_BRANCH`, `CHANGED`
+
+## Bookshelf Sync
+
+`.github/workflows/shelf.yml` 이 1시간마다 `scripts/sync-shelf.mjs` 를 실행해 `data/shelf.json` 을 GitHub 공개 레포 목록에 맞춘다. 바뀐 것이 있을 때만 `github-actions[bot]` 이름으로 커밋하고 CDN 캐시를 퍼지한다.
+
+- CODE 링크가 레포 전체를 가리키는 책 — 빈 LIVE 에 레포의 Website, 빈 요약에 레포 설명, `updated` 에 마지막 push 달을 채움
+- 책장에 없는 공개 레포 — 마지막 칸 끝에 새 책으로 추가. fork, archived, `shelf.yml` 의 `SHELF_EXCLUDE` 에 적은 레포는 제외하고, 한 칸은 11권까지
+- 이미 있는 값은 덮어쓰지 않는다. 책 내용을 다듬을 때는 `data/shelf.json` 을 직접 고친다
+- Actions 탭에서 `Sync bookshelf` 를 수동 실행하면 기본값이 dry run 이라 커밋 없이 바뀔 내용만 출력한다
+
+자동 커밋이 생기면 로컬 저장소가 뒤처지므로 push 전에 `git pull` 한다.
 
 ## Sound Credits
 

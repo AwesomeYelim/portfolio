@@ -14,6 +14,7 @@
   - 같은 워크플로가 수동 실행(기본값은 커밋 없이 바뀔 내용만 출력하는 dry run)과, 스크립트나 워크플로 파일이 바뀌어 master 에 push 될 때의 자동 실행(항상 dry run)으로도 돈다.
   - 책 페이지는 `updated`(레포의 마지막 push 달)가 있으면 기간 아래 줄에 `UPDATED 2026.12` 처럼 보여 준다. 기간에 같은 달이 이미 있으면 숨긴다.
   - 2026-12-25 에 실제 데이터로 돌린 dry run 결과: 공개 레포 18개, 바뀔 것 16건. 책 14권에 `updated`, LLC 에 LIVE, 새 책 RACCOON-QUIZ 1권. 비공개 레포는 나오지 않았다.
+- `README.md` 에 책장, 사운드 변경, 책장 자동 갱신(Bookshelf Sync 절)을 적었다.
 - 헤드리스 Chromium 으로 확인한 것
   - 클릭과 책장: 동작마다 맞는 녹음이 한 번씩 재생된다. 효과음 파일을 못 받으면 소리만 없고 사이트는 그대로 동작한다.
   - 배경음: ♪ 를 누르면 반복 재생한다. 모니터를 확대하면 전체가 약 9dB 작아지고 고음은 약 34dB 줄어든다. 돌아오면 필터가 완전히 열려 원음과 샘플 단위로 같다. 다시 누르면 꺼진다. 파일을 못 받으면 버튼이 OFF 로 남고 콘솔에 경고만 찍힌다.
@@ -24,7 +25,6 @@
 - 먹먹한 소리와 조명 반응은 사람이 직접 보고 듣는 확인을 아직 하지 않았다.
 - 책장 자동 갱신의 실제 실행(커밋, push, CDN 퍼지)은 이 문서를 쓰는 시점에 아직 한 번도 돌지 않았다. dry run 까지만 확인했다(다음 할 일 1번).
 - SiteBuilder 쪽 로더가 js 를 `@master` 주소로 불러, 다시 온 방문자는 최대 7일 동안 예전 코드를 본다. 새 로더를 만들어 시험하고 사용자에게 전달했다. 사용자가 SiteBuilder 에 붙여 넣기 전까지는 예전 로더 그대로다(다음 할 일 2번).
-- `README.md` 에 이번 변경(먹먹한 소리, 조명 반응, 책장 자동 갱신)이 아직 없다.
 - 예전 배경음 정리: `assets/audio/ambience.wav`, `scripts/gen-ambience.mjs`, README 의 해당 줄은 아직 남아 있다. 브라우저 캐시에 예전 `scene.js` 가 남은 방문자가 예전 파일을 요청하기 때문이다. 2027-01-02 이후에 지운다.
 - Firefox, Safari 에서는 반복 지점, 필터, 조명 반응을 확인하지 못했다(이 환경에 그 브라우저가 없다).
 - `data/profile.web.json` 이 2026-07-06 생성본이라 내용이 오래됐다.
@@ -35,7 +35,6 @@
    - GitHub Actions 의 'Sync bookshelf' 에서 event 가 `schedule` 인 실행을 찾아 로그를 읽는다(`gh run view <실행 id> --log`). master 에 `github-actions[bot]` 의 'chore: 책장 데이터 자동 갱신' 커밋이 생겼는지, 로그에 `purge data/shelf.json -> 200` 이 있는지 본다.
    - CDN 의 `data/shelf.json` 이 그 커밋과 같은지, 라이브 책장에 RACCOON-QUIZ 책과 LLC 의 LIVE, `UPDATED` 줄이 보이는지 확인한다.
    - 새 책의 제목이나 요약이 어색하면 `data/shelf.json` 을 손으로 고친다. 수정안을 먼저 보여 주고 승인받는다.
-   - 그다음 `README.md` 에 사운드 변경과 책장 자동 갱신을 적는다. 이것도 수정안을 먼저 보여 준다.
 2. 새 로더가 SiteBuilder 에 들어갔는지 확인한다. 라이브 페이지 소스의 로더에 `findCode` 가 있으면 들어간 것이다.
    - 새 로더는 `https://api.github.com/repos/AwesomeYelim/portfolio/commits/master`(Accept: `application/vnd.github.sha`)로 최신 커밋을 알아내 `@<커밋>` 주소에서 `js/desktop.js`, `js/scene.js` 를 받는다. scene.js 가 자기 주소를 기준으로 `js/shelf.js`, `js/sfx.js`, 소리 파일을 받으므로 코드와 소리는 한 커밋의 것으로 맞춰진다.
    - 2초 안에 알아내지 못하거나 응답이 40자리 16진수가 아니면 지금처럼 `@master` 에서 받는다. 모델, 텍스처, data json 은 계속 `@master` 다.
@@ -56,6 +55,7 @@
 - `shelf.yml` 의 자동 커밋은 `github-actions[bot]` 이름으로 남고, 기본 토큰으로 push 해서 deploy.yml 을 돌리지 않는다. 그래서 같은 워크플로에서 `data/shelf.json` 의 CDN 캐시를 직접 퍼지한다. 실제 커밋이 생긴 첫 실행에서 CDN 에 새 내용이 보이는지 확인한다.
 - 자동 커밋이 생기면 PC 의 로컬 저장소가 master 보다 뒤처진다. 그 상태의 push 는 거부되므로 먼저 pull 한다.
 - 세션에서 master 에 push 하기 전에도 `git pull --rebase origin master` 로 자동 커밋을 먼저 받는다. 그 위에 커밋 하나를 올려 한 번에 push 하면 deploy.yml 은 평소처럼 그 커밋만 비교한다.
+- Actions 로그에 `actions/checkout@v4`, `actions/setup-node@v4` 가 Node.js 20 대상이라는 경고가 찍힌다. 지금은 동작에 문제가 없고 deploy.yml 도 같다.
 - 예약 실행은 GitHub 사정으로 몇 분에서 수십 분 늦게 돌 수 있다. 저장소에 60일 동안 활동이 없으면 GitHub 이 예약 실행을 끄는데, 그때는 Actions 탭에서 다시 켠다.
 - 새 책의 요약과 LIVE 는 그 레포의 About(설명, Website)에서 온다. 비어 있으면 빈 채로 들어가고, 나중에 About 을 채우면 다음 실행에서 채워진다. 제목, 기간, UI/CORE, 스택은 책이 만들어질 때 한 번만 정해진다.
 - 라이브 확인은 시크릿 창에서 한다. 강력 새로고침(Ctrl+Shift+R)으로는 js 가 새로 받아지지 않을 때가 있다. 브라우저는 페이지 load 이벤트 전에 요청한 파일에만 캐시 무시를 적용하는데, 로더가 스크립트를 넣는 시점이 그 앞뒤로 갈린다.
@@ -88,6 +88,6 @@
 - `js/sfx.js`, `assets/sfx/`: 효과음 라이브러리 복사본
 - `assets/audio/funked-up.mp3`: 배경음. OpenGameArt 원본 파일 그대로
 - `assets/audio/ambience.wav`, `scripts/gen-ambience.mjs`: 예전 배경음과 그 생성 스크립트(정리 대상)
-- `README.md`: Sound Credits(녹음 출처와 라이선스)
+- `README.md`: 기능 목록, 구조, 배포, Bookshelf Sync, Sound Credits(녹음 출처와 라이선스)
 - `scripts/deploy.mjs`, `.github/workflows/deploy.yml`: 배포
 - `scripts/sync-shelf.mjs`, `.github/workflows/shelf.yml`: 책장 자동 갱신
