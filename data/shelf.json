@@ -343,7 +343,8 @@
           "links": {
             "live": "https://scato3.github.io/BANANAMARKET/",
             "code": "https://github.com/AwesomeYelim/BANANAMARKET"
-          }
+          },
+          "updated": "2022.05"
         }
       ]
     },
@@ -387,7 +388,8 @@
           "links": {
             "live": "https://hongyelim.vercel.app",
             "code": "https://github.com/AwesomeYelim/hongyelim"
-          }
+          },
+          "updated": "2026.12"
         },
         {
           "id": "powersearchengine",
@@ -423,7 +425,8 @@
           "links": {
             "live": "https://awesomeyelim.github.io/PowerSearchEngine",
             "code": "https://github.com/AwesomeYelim/PowerSearchEngine"
-          }
+          },
+          "updated": "2026.12"
         },
         {
           "id": "vocanism",
@@ -460,7 +463,8 @@
           "links": {
             "live": "https://vocanism.vercel.app",
             "code": "https://github.com/AwesomeYelim/vocanism"
-          }
+          },
+          "updated": "2026.12"
         },
         {
           "id": "biblical-verses",
@@ -486,7 +490,8 @@
           "links": {
             "live": "https://2024-biblical-verses.vercel.app",
             "code": "https://github.com/AwesomeYelim/biblical-verses"
-          }
+          },
+          "updated": "2026.12"
         }
       ]
     },
@@ -547,7 +552,8 @@
           },
           "links": {
             "code": "https://github.com/AwesomeYelim/trans-chrome-extention"
-          }
+          },
+          "updated": "2026.12"
         },
         {
           "id": "easypreparation",
@@ -586,7 +592,8 @@
           "links": {
             "live": "https://easy-preparation.vercel.app",
             "code": "https://github.com/AwesomeYelim/easyPreparation"
-          }
+          },
+          "updated": "2026.12"
         },
         {
           "id": "swat",
@@ -610,7 +617,8 @@
           "links": {
             "live": "https://swat-roan.vercel.app",
             "code": "https://github.com/AwesomeYelim/swat"
-          }
+          },
+          "updated": "2024.11"
         }
       ]
     },
@@ -640,7 +648,8 @@
           },
           "links": {
             "code": "https://github.com/AwesomeYelim/lyricsPlayer"
-          }
+          },
+          "updated": "2025.05"
         },
         {
           "id": "melody-sheet",
@@ -677,7 +686,8 @@
           },
           "links": {
             "code": "https://github.com/AwesomeYelim/melody-sheet"
-          }
+          },
+          "updated": "2026.12"
         },
         {
           "id": "ai-marketer",
@@ -700,7 +710,8 @@
           },
           "links": {
             "code": "https://github.com/AwesomeYelim/ai_marketer"
-          }
+          },
+          "updated": "2026.04"
         },
         {
           "id": "llc",
@@ -737,8 +748,10 @@
             ]
           },
           "links": {
+            "live": "https://llc-beta.vercel.app",
             "code": "https://github.com/AwesomeYelim/llc"
-          }
+          },
+          "updated": "2026.11"
         },
         {
           "id": "portfolio",
@@ -774,7 +787,8 @@
           "links": {
             "live": "https://jiran-ylhong.namo.site",
             "code": "https://github.com/AwesomeYelim/portfolio"
-          }
+          },
+          "updated": "2026.12"
         },
         {
           "id": "officemate",
@@ -805,7 +819,31 @@
           "links": {
             "live": "https://officemate-five.vercel.app",
             "code": "https://github.com/AwesomeYelim/officemate"
-          }
+          },
+          "updated": "2026.07"
+        },
+        {
+          "id": "raccoon-quiz",
+          "title": "RACCOON-QUIZ",
+          "year": 2026,
+          "period": "2026.12",
+          "era": "ui",
+          "stack": [
+            "HTML"
+          ],
+          "summary": {
+            "ko": "정보보안기사 필기 퀴즈 게임",
+            "en": "정보보안기사 필기 퀴즈 게임"
+          },
+          "points": {
+            "ko": [],
+            "en": []
+          },
+          "links": {
+            "live": "https://raccoon-quiz.vercel.app",
+            "code": "https://github.com/AwesomeYelim/raccoon-quiz"
+          },
+          "updated": "2026.12"
         }
       ]
     }
