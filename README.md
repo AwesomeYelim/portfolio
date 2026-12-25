@@ -79,6 +79,8 @@ assets/
     funked-up.mp3   배경 음악 (아래 Sound Credits)
     ambience.wav    예전 배경음. 브라우저 캐시에 예전 코드가 남은 방문자용으로 남겨 둠
   sfx/              효과음 녹음 mp3 (공용 효과음 라이브러리 복사본)
+site/
+  loader.js         페이지에 들어가는 로더 (SiteBuilder 의 Site JS 로 제출)
 scripts/
   deploy.mjs        namo.site 배포 (CDN purge + SiteBuilder sync)
   sync-shelf.mjs    책장을 GitHub 공개 레포 목록에 맞춰 갱신
@@ -94,10 +96,13 @@ docs/readme/        README 데모 GIF
 Hosted on [namo.site](https://namo.site) via SiteBuilder MCP.  
 Assets served from jsDelivr CDN: `https://cdn.jsdelivr.net/gh/AwesomeYelim/portfolio@master/`
 
-`master` 에 push 하면 GitHub Actions(`.github/workflows/deploy.yml`)가 `scripts/deploy.mjs` 를 실행한다. Actions 탭에서 수동 실행(`workflow_dispatch`)하면 `js/scene.js`, `js/desktop.js`, `data/profile.web.json` 캐시를 퍼지하고 CSS·HTML 을 다시 제출한다.
+`master` 에 push 하면 GitHub Actions(`.github/workflows/deploy.yml`)가 `scripts/deploy.mjs` 를 실행한다. Actions 탭에서 수동 실행(`workflow_dispatch`)하면 `js/scene.js`, `js/desktop.js`, `data/profile.web.json` 캐시를 퍼지하고 CSS·HTML·로더를 다시 제출한다.
 
 - `js/` · `models/` · `assets/` · `data/` — jsDelivr 에서 바로 서빙되므로 바뀐 파일의 CDN 캐시만 퍼지
 - `css/` · `index.html` — SiteBuilder 에 제출 (CSS 두 파일은 합쳐서, HTML 은 `<body>` 안쪽만 `<script>` 를 빼고)
+- `site/loader.js` — SiteBuilder 의 Site JS 로 제출. 페이지에서 three.js 와 `js/` 를 불러오는 로더이고, master 의 최신 커밋 주소(`@<commit>/`)에서 js 를 받아 브라우저에 남은 예전 파일이 쓰이지 않게 한다
+
+SiteBuilder 에 제출한 변경은 SiteBuilder 에서 승인해야 라이브에 나간다.
 
 필요한 시크릿(환경변수) 이름: `SB_TOKEN`, `SB_SITE_ID`, `SB_PAGE_ID`  
 선택: `SB_URL`, `GH_REPO`, `GH_BRANCH`, `CHANGED`

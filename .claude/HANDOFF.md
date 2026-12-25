@@ -14,7 +14,7 @@
   - 같은 워크플로가 수동 실행(기본값은 커밋 없이 바뀔 내용만 출력하는 dry run)과, 스크립트나 워크플로 파일이 바뀌어 master 에 push 될 때의 자동 실행(항상 dry run)으로도 돈다.
   - 책 페이지는 `updated`(레포의 마지막 push 달)가 있으면 기간 아래 줄에 `UPDATED 2026.12` 처럼 보여 준다. 기간에 같은 달이 이미 있으면 숨긴다.
   - 2026-12-25 에 실제 데이터로 돌린 dry run 결과: 공개 레포 18개, 바뀔 것 16건. 책 14권에 `updated`, LLC 에 LIVE, 새 책 RACCOON-QUIZ 1권. 비공개 레포는 나오지 않았다.
-- `README.md` 에 책장, 사운드 변경, 책장 자동 갱신(Bookshelf Sync 절)을 적었다.
+- `README.md` 에 책장, 사운드 변경, 책장 자동 갱신(Bookshelf Sync 절), 로더 제출(Structure 와 Deploy 절)을 적었다.
 - 페이지에 들어가는 로더를 저장소에 넣었다(`site/loader.js`). `scripts/deploy.mjs` 는 이 파일이 바뀐 push 에서 로더를 SiteBuilder 의 Site JS 로 제출한다(`update_site_js`). 제출은 CSS·HTML 처럼 승인 대기로 들어간다.
 - 헤드리스 Chromium 으로 확인한 것
   - 클릭과 책장: 동작마다 맞는 녹음이 한 번씩 재생된다. 효과음 파일을 못 받으면 소리만 없고 사이트는 그대로 동작한다.
@@ -24,10 +24,9 @@
 
 ## 미완성 작업
 - 먹먹한 소리와 조명 반응은 사람이 직접 보고 듣는 확인을 아직 하지 않았다.
-- 책장 자동 갱신의 실제 실행(커밋, push, CDN 퍼지)은 이 문서를 쓰는 시점에 아직 한 번도 돌지 않았다. dry run 까지만 확인했다(다음 할 일 1번).
-- 라이브 페이지는 2026-12-25 09:17 UTC 기준 예전 로더였다. 예전 로더는 js 를 `@master` 주소로 불러서, 다시 온 방문자가 최대 7일 동안 예전 코드를 본다. 새 로더는 `site/loader.js` 를 넣은 커밋의 배포에서 SiteBuilder 에 제출되고, 사용자가 SiteBuilder 에서 승인해야 라이브에 나간다(다음 할 일 2번).
-- `update_site_js` 는 이 배포에서 처음 호출한다. 도구 이름과 인자는 SiteBuilder 편집기의 공개 스크립트에서 확인했고, 실제 호출 결과는 그 배포 실행 로그에 남는다.
-- `README.md` 에 로더 자동 제출(`site/loader.js`)이 아직 없다.
+- 책장 자동 갱신의 실제 실행(커밋, push, CDN 퍼지)은 아직 한 번도 돌지 않았다. dry run 까지만 확인했다(다음 할 일 1번).
+  - 예약은 2026-12-25 07:55 UTC 에 켰는데 09:51 UTC 까지 `schedule` 실행이 한 번도 생기지 않았다. 실패 기록은 없고 GitHub 상태 페이지는 정상이었다. GitHub 이 새 예약을 늦게 잡는 것으로 보이지만 확인된 것은 아니다.
+- 새 로더는 2026-12-25 09:40 UTC 배포(`8cffa37`)에서 SiteBuilder 에 제출됐고(로그에 `update_site_js submitted`), 사용자의 승인을 기다린다. 09:51 UTC 기준 라이브 페이지는 예전 로더였다. 예전 로더는 js 를 `@master` 주소로 불러서, 다시 온 방문자가 최대 7일 동안 예전 코드를 본다(다음 할 일 2번).
 - 예전 배경음 정리: `assets/audio/ambience.wav`, `scripts/gen-ambience.mjs`, README 의 해당 줄은 아직 남아 있다. 브라우저 캐시에 예전 `scene.js` 가 남은 방문자가 예전 파일을 요청하기 때문이다. 2027-01-02 이후에 지운다.
 - Firefox, Safari 에서는 반복 지점, 필터, 조명 반응을 확인하지 못했다(이 환경에 그 브라우저가 없다).
 - `data/profile.web.json` 이 2026-07-06 생성본이라 내용이 오래됐다.
@@ -38,11 +37,9 @@
    - GitHub Actions 의 'Sync bookshelf' 에서 event 가 `schedule` 인 실행을 찾아 로그를 읽는다(`gh run view <실행 id> --log`). master 에 `github-actions[bot]` 의 'chore: 책장 데이터 자동 갱신' 커밋이 생겼는지, 로그에 `purge data/shelf.json -> 200` 이 있는지 본다.
    - CDN 의 `data/shelf.json` 이 그 커밋과 같은지, 라이브 책장에 RACCOON-QUIZ 책과 LLC 의 LIVE, `UPDATED` 줄이 보이는지 확인한다.
    - 새 책의 제목이나 요약이 어색하면 `data/shelf.json` 을 손으로 고친다. 수정안을 먼저 보여 주고 승인받는다.
-2. 새 로더가 SiteBuilder 에 들어갔는지 확인한다.
-   - `site/loader.js` 를 넣은 커밋의 배포 실행 로그에 `update_site_js submitted` 가 있는지 본다. 실패했으면 로그의 이유를 사용자에게 알린다.
-   - 사용자에게 SiteBuilder 에서 승인 대기 중인 Site JS 변경을 승인해 달라고 한다.
-   - 라이브 페이지 소스의 로더에 `findCode` 가 있으면 들어간 것이다.
-   - 들어간 뒤 `README.md` 의 구조와 Deploy 절에 `site/loader.js` 를 적는다. 수정안을 먼저 보여 준다.
+2. 새 로더가 라이브에 나갔는지 확인한다.
+   - 사용자가 SiteBuilder 에서 승인 대기 중인 Site JS 변경을 승인해야 한다. SiteBuilder 릴리스 노트에 따르면 편집기에 제안 카드(Accept / Inspect / Decline)로 뜨고, MCP Servers 페이지에 AI 도구의 변경을 자동 적용하는 스위치가 있다. 화면은 확인하지 못했다.
+   - 라이브 페이지 소스의 로더에 `findCode` 가 있으면 들어간 것이다. 들어간 뒤에는 라이브에서 js 가 `@<커밋>/` 주소로 받아지는지, 방과 책장과 소리가 정상인지 확인한다.
    - 새 로더는 `https://api.github.com/repos/AwesomeYelim/portfolio/commits/master`(Accept: `application/vnd.github.sha`)로 최신 커밋을 알아내 `@<커밋>` 주소에서 `js/desktop.js`, `js/scene.js` 를 받는다. scene.js 가 자기 주소를 기준으로 `js/shelf.js`, `js/sfx.js`, 소리 파일을 받으므로 코드와 소리는 한 커밋의 것으로 맞춰진다.
    - 2초 안에 알아내지 못하거나 응답이 40자리 16진수가 아니면 지금처럼 `@master` 에서 받는다. 모델, 텍스처, data json 은 계속 `@master` 다.
    - 들어간 뒤 7일이 지나면 예전 코드를 가진 방문자가 없으므로 예전 배경음 파일을 지워도 된다.
