@@ -37,7 +37,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GH_USER: ${{ github.repository_owner }}
           SHELF_EXCLUDE: AwesomeYelim,Study
-          DRY_RUN: ${{ (github.event_name == 'push' || inputs.dry_run) && '1' || '' }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
         run: node scripts/sync-shelf.mjs
 
       - name: Commit, push and purge the CDN copy

@@ -11,7 +11,7 @@
   - 음악을 처음 켠 직후에는 반응이 1초에 걸쳐 열린다. 예전에는 켠 뒤 약 3초 동안 조명이 최대 밝기에 붙어 있었다.
 - 책장의 PORTFOLIO 책에 LIVE 링크를 넣고 소리 설명 문장을 지금 사실에 맞게 고쳤다.
 - 책장 자동 갱신을 켰다. `.github/workflows/shelf.yml` 이 1시간마다(매시 17분) `scripts/sync-shelf.mjs` 를 돌려, 바뀐 것이 있을 때만 `data/shelf.json` 을 커밋하고 CDN 캐시를 퍼지한다.
-  - 같은 워크플로가 수동 실행(기본값은 커밋 없이 바뀔 내용만 출력하는 dry run)과, 스크립트나 워크플로 파일이 바뀌어 master 에 push 될 때의 자동 실행(항상 dry run)으로도 돈다.
+  - 같은 워크플로가 수동 실행(기본값은 커밋 없이 바뀔 내용만 출력하는 dry run)과, 스크립트나 워크플로 파일이 바뀌어 master 에 push 될 때의 자동 실행(실제 갱신)으로도 돈다.
   - 책 페이지는 `updated`(레포의 마지막 push 달)가 있으면 기간 아래 줄에 `UPDATED 2026.12` 처럼 보여 준다. 기간에 같은 달이 이미 있으면 숨긴다.
   - 2026-12-25 에 실제 데이터로 돌린 dry run 결과: 공개 레포 18개, 바뀔 것 16건. 책 14권에 `updated`, LLC 에 LIVE, 새 책 RACCOON-QUIZ 1권. 비공개 레포는 나오지 않았다.
 - `README.md` 에 책장, 사운드 변경, 책장 자동 갱신(Bookshelf Sync 절), 로더 제출(Structure 와 Deploy 절)을 적었다.
@@ -24,8 +24,8 @@
 
 ## 미완성 작업
 - 먹먹한 소리와 조명 반응은 사람이 직접 보고 듣는 확인을 아직 하지 않았다.
-- 책장 자동 갱신의 실제 실행(커밋, push, CDN 퍼지)은 아직 한 번도 돌지 않았다. dry run 까지만 확인했다(다음 할 일 1번).
-  - 예약은 2026-12-25 07:55 UTC 에 켰는데 09:51 UTC 까지 `schedule` 실행이 한 번도 생기지 않았다. 실패 기록은 없고 GitHub 상태 페이지는 정상이었다. GitHub 이 새 예약을 늦게 잡는 것으로 보이지만 확인된 것은 아니다.
+- 책장 자동 갱신의 실제 실행(커밋, push, CDN 퍼지)은 이 문서를 쓰는 시점까지 한 번도 돌지 않았다. `shelf.yml` 의 `DRY_RUN` 식에서 push 조건을 뺀 커밋의 push 가 첫 실제 실행을 일으킨다. 그 결과 확인이 남았다(다음 할 일 1번).
+  - 예약은 2026-12-25 07:55 UTC 에 켰는데 10:12 UTC 까지 `schedule` 실행이 한 번도 생기지 않았다(예정 시각 08:17, 09:17 이 그냥 지나갔다). 실패 기록은 없고, 기본 브랜치와 워크플로 상태와 GitHub 상태 페이지는 정상이었다. 원인은 확인되지 않았다.
 - 새 로더는 2026-12-25 09:40 UTC 배포(`8cffa37`)에서 SiteBuilder 에 제출됐고(로그에 `update_site_js submitted`), 사용자의 승인을 기다린다. 09:51 UTC 기준 라이브 페이지는 예전 로더였다. 예전 로더는 js 를 `@master` 주소로 불러서, 다시 온 방문자가 최대 7일 동안 예전 코드를 본다(다음 할 일 2번).
 - 예전 배경음 정리: `assets/audio/ambience.wav`, `scripts/gen-ambience.mjs`, README 의 해당 줄은 아직 남아 있다. 브라우저 캐시에 예전 `scene.js` 가 남은 방문자가 예전 파일을 요청하기 때문이다. 2027-01-02 이후에 지운다.
 - Firefox, Safari 에서는 반복 지점, 필터, 조명 반응을 확인하지 못했다(이 환경에 그 브라우저가 없다).
@@ -34,7 +34,8 @@
 
 ## 다음 할 일
 1. 책장 자동 갱신의 첫 실제 실행을 확인한다.
-   - GitHub Actions 의 'Sync bookshelf' 에서 event 가 `schedule` 인 실행을 찾아 로그를 읽는다(`gh run view <실행 id> --log`). master 에 `github-actions[bot]` 의 'chore: 책장 데이터 자동 갱신' 커밋이 생겼는지, 로그에 `purge data/shelf.json -> 200` 이 있는지 본다.
+   - GitHub Actions 의 'Sync bookshelf' 실행 기록에서 `shelf.yml` 의 `DRY_RUN` 식을 고친 커밋의 push 실행 로그를 읽는다(`gh run view <실행 id> --log`). master 에 `github-actions[bot]` 의 'chore: 책장 데이터 자동 갱신' 커밋이 생겼는지, 로그에 `purge data/shelf.json -> 200` 이 있는지 본다.
+   - event 가 `schedule` 인 실행이 생겼는지도 본다. 예약을 켠 뒤 여러 시간이 지나도 0건이면 예약이 등록되지 않은 것으로 보고 사용자에게 알린다.
    - CDN 의 `data/shelf.json` 이 그 커밋과 같은지, 라이브 책장에 RACCOON-QUIZ 책과 LLC 의 LIVE, `UPDATED` 줄이 보이는지 확인한다.
    - 새 책의 제목이나 요약이 어색하면 `data/shelf.json` 을 손으로 고친다. 수정안을 먼저 보여 주고 승인받는다.
 2. 새 로더가 라이브에 나갔는지 확인한다.
@@ -55,7 +56,9 @@
   - 이미 있는 값은 덮어쓰지 않고, 책을 지우거나 순서를 바꾸지 않는다. 새 책은 마지막 칸 끝에 넣고 11권에서 멈춘다(`ROW_MAX`. `js/shelf.js` 의 책 두께로 한 칸에 11권까지 들어간다).
   - 새 책의 제목과 요약은 레포 이름과 설명 그대로다. 다듬으려면 `data/shelf.json` 을 손으로 고친다. 스크립트는 고친 값을 덮어쓰지 않는다.
   - 로컬 확인: `REPOS_JSON=<레포 목록 json> DRY_RUN=1 node scripts/sync-shelf.mjs`.
-- 클라우드 세션은 워크플로를 직접 실행할 수 없다(실행 요청이 403 으로 거부된다). 실행 기록과 로그는 읽을 수 있다. dry run 이 필요하면 `scripts/sync-shelf.mjs` 나 `shelf.yml` 을 고쳐 push 하거나, 사용자에게 Actions 탭의 Run workflow 를 부탁한다.
+- 클라우드 세션은 워크플로를 직접 실행할 수 없다(실행 요청이 403 으로 거부된다). 실행 기록과 로그는 읽을 수 있다.
+- `scripts/sync-shelf.mjs` 나 `shelf.yml` 을 고쳐 master 에 push 하면 책장 갱신이 실제로 돌아 bot 커밋이 생길 수 있다. 미리 보기(dry run)는 로컬에서 `REPOS_JSON` 으로 하거나, 사용자에게 Actions 탭의 Run workflow(기본값이 dry run)를 부탁한다.
+- 이 세션을 깨우는 예약 알림(스케줄)은 만들 때도 지울 때도 사용자에게 먼저 묻는다. 확인용 알림을 여러 개 쌓지 않는다.
 - `shelf.yml` 의 자동 커밋은 `github-actions[bot]` 이름으로 남고, 기본 토큰으로 push 해서 deploy.yml 을 돌리지 않는다. 그래서 같은 워크플로에서 `data/shelf.json` 의 CDN 캐시를 직접 퍼지한다. 실제 커밋이 생긴 첫 실행에서 CDN 에 새 내용이 보이는지 확인한다.
 - 자동 커밋이 생기면 PC 의 로컬 저장소가 master 보다 뒤처진다. 그 상태의 push 는 거부되므로 먼저 pull 한다.
 - 세션에서 master 에 push 하기 전에도 `git pull --rebase origin master` 로 자동 커밋을 먼저 받는다. 그 위에 커밋 하나를 올려 한 번에 push 하면 deploy.yml 은 평소처럼 그 커밋만 비교한다.
