@@ -701,14 +701,17 @@
   }
   // 곡의 낮은 음(킥·베이스)이 평소보다 셀 때 0~1 로 올라갔다가 서서히 내려온다. 음악이 꺼져 있으면 0
   const BEAT_OK = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let beatAvg = 0, beat = 0;
+  let beatAvg = 0, beatAge = 0, beat = 0;
   function ambienceBeat(dt) {
     let hit = 0;
     if (BEAT_OK && audio && audioOn) {
       audio.analyser.getByteFrequencyData(audio.bins);
       const low = (audio.bins[1] + audio.bins[2] + audio.bins[3]) / 765;
-      beatAvg += (low - beatAvg) * (1 - Math.exp(-dt / 1.5));
-      hit = Math.min(1, Math.max(0, (low - beatAvg) * 6));
+      // 막 켰을 때는 비교할 '평소'가 없어서 모든 소리가 센 박자로 보인다.
+      // 소리가 나오기 시작한 뒤 지금까지의 평균과 비교하다가 1.5초쯤부터 최근 평균으로 넘어가고, 반응은 1초에 걸쳐 연다
+      if (low > 0) beatAge += dt;
+      if (beatAge > 0) beatAvg += (low - beatAvg) * Math.max(dt / beatAge, 1 - Math.exp(-dt / 1.5));
+      hit = Math.min(1, Math.max(0, (low - beatAvg) * 6)) * Math.min(1, beatAge);
     }
     beat = hit > beat ? hit : beat + (hit - beat) * (1 - Math.exp(-dt / 0.22));
     return beat;
