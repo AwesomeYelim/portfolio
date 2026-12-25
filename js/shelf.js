@@ -25,6 +25,16 @@
     return null;
   }
 
+  // 공개 레포 목록을 열 때마다 바로 읽어서, 레포가 바뀌거나 새로 생기면 다음에 열 때부터 책장에 나온다.
+  // 2초가 지나도 못 받으면 저장된 책장 데이터만 쓴다
+  const REPOS_URL = "https://api.github.com/users/AwesomeYelim/repos?type=owner&per_page=100";
+  const repos = Promise.all([
+    import(new URL("shelf-merge.js", document.currentScript.src).href),
+    fetch(REPOS_URL).then(r => (r.ok ? r.json() : null)),
+  ]).catch(() => null);
+  // 0.1초씩 끊어 센다. 한 번에 2초를 재면 느린 기기에서 화면이 멈춘 사이 시간이 다 지나가 버린다
+  async function giveUp() { for (let i = 0; i < 20; i++) await new Promise(done => setTimeout(done, 100)); }
+
   // shelf frame (metres, room units)
   const SHELF = { x: 1.6, wallZ: -2.3, W: 0.96, H: 2.05, D: 0.30, side: 0.04, board: 0.035, base: 0.06, header: 0.11 };
   const BOOK_D = 0.19;      // spine-to-fore-edge; becomes the page width when open
@@ -54,7 +64,12 @@
     // without it the open-book overlay would render unstyled, so stay off.
     if (!getComputedStyle(document.documentElement).getPropertyValue("--shelf-css").trim()) return Promise.resolve(null);
     const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-    return Promise.all([loadData(), fonts]).then(([d]) => (d ? build(ctx, d) : null));
+    return Promise.all([loadData(), Promise.race([repos, giveUp()]), fonts]).then(([d, live]) => {
+      if (!d) return null;
+      try { if (live && Array.isArray(live[1])) live[0].mergeRepos(d, live[1]); }
+      catch (e) { console.warn("shelf merge failed:", e); }
+      return build(ctx, d);
+    });
   }
 
   function build(ctx, data) {

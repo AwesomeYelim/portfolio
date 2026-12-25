@@ -10,7 +10,10 @@
   - 음악이 켜져 있으면 스탠드 빛, 전구, 모니터 화면이 곡의 낮은 음(킥·베이스)에 맞춰 조금 밝아진다. '동작 줄이기'를 켠 방문자에게는 반응하지 않는다.
   - 음악을 처음 켠 직후에는 반응이 1초에 걸쳐 열린다. 예전에는 켠 뒤 약 3초 동안 조명이 최대 밝기에 붙어 있었다.
 - 책장의 PORTFOLIO 책에 LIVE 링크를 넣고 소리 설명 문장을 지금 사실에 맞게 고쳤다.
-- 책장 자동 갱신을 켰다. `.github/workflows/shelf.yml` 이 1시간마다(매시 17분) `scripts/sync-shelf.mjs` 를 돌려, 바뀐 것이 있을 때만 `data/shelf.json` 을 커밋하고 CDN 캐시를 퍼지한다.
+- 책장은 사이트를 열 때마다 GitHub 공개 레포 목록을 바로 읽어 맞춘다(`js/shelf.js` 가 `js/shelf-merge.js` 의 `mergeRepos` 를 부른다). 새 공개 레포는 다음에 열 때 마지막 칸에 책으로 꽂히고, 기존 책은 마지막 push 달과 빈 LIVE, 빈 요약이 채워진다.
+  - 목록을 못 받거나 2초를 넘기면 저장된 `data/shelf.json` 만 쓴다. 비공개 레포는 목록에 나오지 않아 자동으로 안 들어간다.
+  - 새 레포, 새 push, Website 추가, 레포 14개 추가, 이상한 설명, 한도 초과, 접속 실패, 응답 없음 등 15가지를 헤드리스 Chromium 에서 확인했다.
+- 저장된 책장 데이터(`data/shelf.json`)를 갱신하는 예약 작업도 있다. `.github/workflows/shelf.yml` 이 1시간마다(매시 17분) `scripts/sync-shelf.mjs` 를 돌려, 바뀐 것이 있을 때만 `data/shelf.json` 을 커밋하고 CDN 캐시를 퍼지한다.
   - 같은 워크플로가 수동 실행(기본값은 커밋 없이 바뀔 내용만 출력하는 dry run)과, 스크립트나 워크플로 파일이 바뀌어 master 에 push 될 때의 자동 실행(실제 갱신)으로도 돈다.
   - 책 페이지는 `updated`(레포의 마지막 push 달)가 있으면 기간 아래 줄에 `UPDATED 2026.12` 처럼 보여 준다. 기간에 같은 달이 이미 있으면 숨긴다.
   - 2026-12-25 10:12 UTC 에 첫 실제 갱신이 성공했다(push 실행, bot 커밋 `1d1cdd3`). 책 14권에 `updated`, LLC 에 LIVE, 새 책 RACCOON-QUIZ 1권이 들어갔고, 커밋, push, CDN 퍼지와 라이브 책장까지 확인했다. 비공개 레포는 나오지 않았다.
@@ -27,8 +30,8 @@
 
 ## 미완성 작업
 - 먹먹한 소리와 조명 반응은 사람이 직접 보고 듣는 확인을 아직 하지 않았다.
-- 책장 자동 갱신의 예약 실행(`schedule`)이 한 번도 돌지 않았다. 확인된 것은 push 로 돈 실행뿐이다(다음 할 일 1번).
-  - 예약은 2026-12-25 07:55 UTC 에 켰는데 13:08 UTC 까지 0건이다(예정 시각 다섯 번이 그냥 지나갔다). 실패 기록은 없고, 기본 브랜치와 워크플로 상태와 GitHub 상태 페이지는 정상이었다. 원인은 확인되지 않았다. GitHub 커뮤니티 글(https://github.com/orgs/community/discussions/185355)에 같은 증상이 여러 건 있고, 커밋, cron 시간 변경, 워크플로 껐다 켜기로도 해결되지 않았다는 보고가 있다.
+- 비공개 레포는 자동으로 책이 되지 않는다. QUESTBOARD 처럼 손으로 넣은 비공개 책은 내용도 따라가지 않는다(다음 할 일 1번).
+- 예약 작업(`shelf.yml` 의 `schedule`)은 2026-12-25 07:55 UTC 에 켠 뒤 14:37 UTC 까지 한 번도 돌지 않았다. 같은 계정의 다른 레포에서 같은 간격으로 건 예약도 실제로는 보통 8시간에 한 번꼴로 돈다. GitHub 이 예약을 제때 돌리지 않는 것이라 여기서 고칠 수 없고, 사이트가 직접 목록을 읽으므로 책장에는 영향이 없다.
 - llc 레포의 About Website 칸에 다른 사이트 주소(`https://llc-beta.vercel.app`)가 적혀 있다. 사용자가 GitHub 에서 `https://dongnam-llc.vercel.app` 으로 고쳐야 한다. 책의 LIVE 는 손으로 고쳤고, 스크립트는 이미 있는 값을 덮어쓰지 않는다.
 - `PORTFOLIO 2021` 의 연도는 담긴 작업이 모두 2021년 것이라 그렇게 적었다. 실제 제작 연도는 확인하지 못했다(레포에 남은 첫 기록은 2023-07).
 - 예전 배경음 정리: `assets/audio/ambience.wav`, `scripts/gen-ambience.mjs`, README 의 해당 줄은 아직 남아 있다. 브라우저 캐시에 예전 `scene.js` 가 남은 방문자가 예전 파일을 요청하기 때문이다. 2027-01-02 이후에 지운다.
@@ -37,18 +40,20 @@
 - 원격 브랜치 `claude/portfolio-sfx` 는 내용이 master 에 모두 들어갔으니 지워도 된다(세션에서는 삭제가 거부됐다).
 
 ## 다음 할 일
-1. 책장 자동 갱신을 GitHub 예약에 기대지 않는 방식으로 바꾼다. 사이트를 열 때 `js/shelf.js` 가 공개 레포 목록을 읽어 책장에 반영하는 방식을 사용자에게 권했다. 수정안을 먼저 보여 주고 승인받는다. 그동안 예약 실행이 도는지도 본다.
-   - GitHub Actions 의 'Sync bookshelf' 실행 기록에서 event 가 `schedule` 인 실행을 찾는다. 켠 뒤 하루가 지나도 0건이면 예약이 등록되지 않은 것으로 보고 사용자에게 알린다.
-   - 돌았으면 로그(`gh run view <실행 id> --log`)에서 바뀐 건수와 `purge data/shelf.json -> 200` 을 본다. 바뀐 것이 없으면 `nothing to commit` 이 정상이다.
-   - 자동으로 들어간 LIVE 주소는 실제로 열어 그 프로젝트가 맞는지 확인한다. 버튼이 보이는 것만으로는 부족하다(LLC 가 다른 사이트로 연결된 채 라이브에 나갔다).
-   - 새 책의 제목이나 요약이 어색하면 `data/shelf.json` 을 손으로 고친다. 수정안을 먼저 보여 주고 승인받는다.
+1. 비공개 레포도 자동으로 책이 되게 한다. 사용자가 읽기 전용 GitHub 토큰을 이 레포의 Actions secret 으로 넣어야 한다. 어떤 비공개 레포를 책으로 낼지는 사용자가 고른 것만 쓴다.
+   - `scripts/sync-shelf.mjs` 는 아직 예전 규칙을 따로 갖고 있다. `js/shelf-merge.js` 를 함께 쓰도록 바꾸고, `data/shelf.json` 의 RACCOON-QUIZ 에 `auto: true` 를 붙인다. 수정안을 먼저 보여 주고 승인받는다.
+   - 자동으로 들어간 LIVE 주소는 실제로 열어 그 프로젝트가 맞는지 확인한다(LLC 가 다른 사이트로 연결된 채 라이브에 나간 적이 있다).
 2. 소리와 조명 값을 조절할 때는 `js/scene.js` 에서 고친다. 효과음 `SFX_VOL`, 배경음 `AMBIENCE_VOL`, 모니터 화면에서의 배경음 `AMBIENCE_FAR_VOL`·`AMBIENCE_FAR_HZ`, 조명 밝기는 렌더 루프의 0.18·0.3·0.12.
 3. 2027-01-02 이후 예전 배경음 파일과 README 의 해당 줄을 지운다.
 4. 프로필 데이터 갱신은 PC 의 resume-engine 에서 `npm run sync` 로 한다.
 
 ## 주의사항
 - `data/profile.web.json` 은 resume-engine 이 만든다. 여기서 직접 고치지 않는다. `data/shelf.json` 은 이 저장소에서 손으로 쓰고, 책장 자동 갱신이 빈 값과 새 책만 채운다.
-- 책장 자동 갱신(`scripts/sync-shelf.mjs`)의 규칙
+- `js/shelf-merge.js` 의 규칙
+  - `auto: true` 인 책(자동으로 생긴 책)은 레포의 이름, 설명, Website, 언어를 그대로 따라간다. 손으로 다듬은 책은 `auto` 를 빼서 덮어쓰지 않게 한다.
+  - 마지막 칸은 11권까지다(`ROW_MAX`). 넘치면 나머지 새 레포는 꽂히지 않는다. 지금 8권이다.
+  - 제외할 레포는 `EXCLUDE` 에 적는다. fork 와 archived 는 책으로 만들지 않는다.
+- 예약 작업(`scripts/sync-shelf.mjs`)의 규칙
   - 공개 레포만 쓴다. 비공개 프로젝트는 사용자가 확인한 것만 손으로 넣는다. fork, archived, 제외 목록(`shelf.yml` 의 `SHELF_EXCLUDE`)의 레포는 새 책으로 넣지 않는다.
   - CODE 링크가 레포 전체를 가리키는 책만 고친다: 빈 LIVE 에 레포의 Website 주소, 빈 요약에 레포 설명, `updated` 에 마지막 push 달. 레포 안의 폴더를 가리키는 책은 건드리지 않는다.
   - 이미 있는 값은 덮어쓰지 않고, 책을 지우거나 순서를 바꾸지 않는다. 새 책은 마지막 칸 끝에 넣고 11권에서 멈춘다(`ROW_MAX`. `js/shelf.js` 의 책 두께로 한 칸에 11권까지 들어간다).
@@ -61,7 +66,7 @@
 - 자동 커밋이 생기면 PC 의 로컬 저장소가 master 보다 뒤처진다. 그 상태의 push 는 거부되므로 먼저 pull 한다.
 - 세션에서 master 에 push 하기 전에도 `git pull --rebase origin master` 로 자동 커밋을 먼저 받는다. 그 위에 커밋 하나를 올려 한 번에 push 하면 deploy.yml 은 평소처럼 그 커밋만 비교한다.
 - Actions 로그에 `actions/checkout@v4`, `actions/setup-node@v4` 가 Node.js 20 대상이라는 경고가 찍힌다. 지금은 동작에 문제가 없고 deploy.yml 도 같다.
-- 예약 실행은 GitHub 사정으로 몇 분에서 수십 분 늦게 돌 수 있다. 저장소에 60일 동안 활동이 없으면 GitHub 이 예약 실행을 끄는데, 그때는 Actions 탭에서 다시 켠다.
+- 저장소에 60일 동안 활동이 없으면 GitHub 이 예약 실행을 끄는데, 그때는 Actions 탭에서 다시 켠다.
 - 새 책의 요약과 LIVE 는 그 레포의 About(설명, Website)에서 온다. 비어 있으면 빈 채로 들어가고, 나중에 About 을 채우면 다음 실행에서 채워진다. 제목, 기간, UI/CORE, 스택은 책이 만들어질 때 한 번만 정해진다. Website 에 적힌 주소가 맞는 사이트인지는 스크립트가 알 수 없다.
 - 새 로더가 라이브에 나간 뒤로는 새로고침만 해도 최신 js 를 받는다. 예외는 GitHub API 가 답하지 않거나 한 IP 의 시간당 호출 한도를 넘은 경우로, 그때는 `@master` 주소로 돌아가 브라우저에 남은 예전 파일이 보일 수 있다.
 - 로더의 동작
@@ -94,6 +99,7 @@
 ## 관련 파일 경로
 - `js/scene.js`: 씬, 효과음 불러오기(`loadSfx`)와 재생(`playSfx`, `playClick`, `window.__click`), 배경음(`initAudio`, `fadeAmbience`, `ambienceTarget`, `AMBIENCE_*`), 조명 반응(`ambienceBeat`, 렌더 루프의 `pulse`)
 - `js/desktop.js`: OS 화면. 아이콘·작업 표시줄·창 닫기·언어 전환에서 `window.__click` 호출
+- `js/shelf-merge.js`: 공개 레포 목록을 책장 데이터에 합치는 규칙
 - `js/shelf.js`, `data/shelf.json`: 책장. 책 소리는 `openBook` 과 `update` 에서 `ctx.playSfx` 호출, 책 페이지 내용과 `UPDATED` 줄은 `fill`
 - `js/sfx.js`, `assets/sfx/`: 효과음 라이브러리 복사본
 - `assets/audio/funked-up.mp3`: 배경음. OpenGameArt 원본 파일 그대로
@@ -101,4 +107,4 @@
 - `README.md`: 기능 목록, 구조, 배포, Bookshelf Sync, Sound Credits(녹음 출처와 라이선스)
 - `scripts/deploy.mjs`, `.github/workflows/deploy.yml`: 배포(CDN 퍼지, CSS·HTML·로더 제출)
 - `site/loader.js`: 페이지에 들어가는 로더(SiteBuilder 의 Site JS). 최신 커밋 주소에서 `js/desktop.js`, `js/scene.js` 를 받는다
-- `scripts/sync-shelf.mjs`, `.github/workflows/shelf.yml`: 책장 자동 갱신
+- `scripts/sync-shelf.mjs`, `.github/workflows/shelf.yml`: 저장된 책장 데이터를 갱신하는 예약 작업
