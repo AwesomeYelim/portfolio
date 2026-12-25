@@ -54,6 +54,9 @@
     return v[lang] || v.ko || v.en || "";
   }
 
+  // 가운뎃점으로 길게 이은 영문은 점 뒤에서 줄이 바뀌게 한다
+  function bodyHtml(a, lang) { return L(a.body, lang).split("·").join("·\u200b"); }
+
   // expose identity to scene.js idle labels (it falls back to its own strings if absent).
   function publishIdentity(identity) {
     if (!identity) return;
@@ -185,7 +188,7 @@
       const a = MODEL.apps[id], w = openWins[id];
       if (!a || !w) return;
       const body = w.querySelector(".win-body");
-      if (body) body.innerHTML = L(a.body, lang);
+      if (body) body.innerHTML = bodyHtml(a, lang);
     });
   }
 
@@ -221,11 +224,11 @@
     const w = el("div", "win");
     w.dataset.app = id;
     // unified placement so the window always sits neatly inside the screen, beside the icons
-    w.style.left = "25%"; w.style.top = "11%";
-    w.style.width = "71%"; w.style.maxHeight = "80%";
+    w.style.left = "var(--win-x, 25%)"; w.style.top = "var(--win-y, 11%)";
+    w.style.width = "var(--win-w, 71%)"; w.style.maxHeight = "var(--win-h, 80%)";
     w.innerHTML =
       `<div class="win-bar"><span class="win-title">${a.title}</span><span class="win-bar-sp"></span><span class="win-close">×</span></div>
-       <div class="win-body">${L(a.body, currentLang)}</div>`;
+       <div class="win-body">${bodyHtml(a, currentLang)}</div>`;
     winLayer.appendChild(w);
     openWins[id] = w;
     if (taskItems[id]) taskItems[id].classList.add("on");
@@ -244,6 +247,7 @@
     const w = openWins[id]; if (!w) return;
     delete openWins[id];
     if (taskItems[id]) taskItems[id].classList.remove("on");
+    selectIcon(null);
     w.animate([{ opacity: 1 }, { opacity: 0, transform: "scale(.95)" }], { duration: 130, easing: "ease-in" })
       .onfinish = () => w.remove();
   }

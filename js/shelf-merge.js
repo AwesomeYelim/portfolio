@@ -11,7 +11,7 @@ export const GH_USER = "AwesomeYelim";
 // 책으로 만들지 않을 레포
 const EXCLUDE = ["awesomeyelim", "study"];
 // 마지막 칸에 넣는 최대 권수. 책장 폭에서 제목이 읽히는 한계다
-const ROW_MAX = 11;
+const ROW_MAX = 18;
 // 주 언어가 이 중 하나면 새 책을 CORE 로, 아니면 UI 로 넣는다
 const CORE_LANGS = ["Go", "Python", "Rust", "Java", "Kotlin", "C", "C++", "C#"];
 
