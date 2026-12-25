@@ -10,6 +10,7 @@
   - 음악이 켜져 있으면 스탠드 빛, 전구, 모니터 화면이 곡의 낮은 음(킥·베이스)에 맞춰 조금 밝아진다. '동작 줄이기'를 켠 방문자에게는 반응하지 않는다.
   - 음악을 처음 켠 직후에는 반응이 1초에 걸쳐 열린다. 예전에는 켠 뒤 약 3초 동안 조명이 최대 밝기에 붙어 있었다.
 - 책장의 PORTFOLIO 책에 LIVE 링크를 넣고 소리 설명 문장을 지금 사실에 맞게 고쳤다.
+- 책장 자동 갱신 1차를 넣었다: `scripts/sync-shelf.mjs` 와 `.github/workflows/shelf.yml`. 워크플로는 아직 수동 실행만 되고, 기본값은 커밋 없이 바뀔 내용만 출력하는 dry run 이다.
 - 헤드리스 Chromium 으로 확인한 것
   - 클릭과 책장: 동작마다 맞는 녹음이 한 번씩 재생된다. 효과음 파일을 못 받으면 소리만 없고 사이트는 그대로 동작한다.
   - 배경음: ♪ 를 누르면 반복 재생한다. 모니터를 확대하면 전체가 약 9dB 작아지고 고음은 약 34dB 줄어든다. 돌아오면 필터가 완전히 열려 원음과 샘플 단위로 같다. 다시 누르면 꺼진다. 파일을 못 받으면 버튼이 OFF 로 남고 콘솔에 경고만 찍힌다.
@@ -18,7 +19,7 @@
 
 ## 미완성 작업
 - 먹먹한 소리와 조명 반응은 사람이 직접 보고 듣는 확인을 아직 하지 않았다.
-- 책장 자동 갱신은 스크립트와 워크플로 초안을 만들어 가짜 레포 목록으로 시험했다. 저장소에는 아직 넣지 않았다(다음 할 일 1번).
+- 책장 자동 갱신은 가짜 레포 목록으로만 시험했다. 실제 GitHub 데이터로 돌린 결과는 아직 확인하지 않았다. 매일 자동 실행과 책 페이지의 `UPDATED` 표시는 아직 없다(다음 할 일 1번).
 - SiteBuilder 쪽 로더가 js 를 `@master` 주소로 불러, 다시 온 방문자는 최대 7일 동안 예전 코드를 본다. 새 로더를 만들어 시험하고 사용자에게 전달했다. 사용자가 SiteBuilder 에 붙여 넣기 전까지는 예전 로더 그대로다(다음 할 일 2번).
 - `README.md` 의 사운드 항목에 이번 변경(먹먹한 소리, 조명 반응)이 아직 없다.
 - 예전 배경음 정리: `assets/audio/ambience.wav`, `scripts/gen-ambience.mjs`, README 의 해당 줄은 아직 남아 있다. 브라우저 캐시에 예전 `scene.js` 가 남은 방문자가 예전 파일을 요청하기 때문이다. 2027-01-02 이후에 지운다.
@@ -27,12 +28,10 @@
 - 원격 브랜치 `claude/portfolio-sfx` 는 내용이 master 에 모두 들어갔으니 지워도 된다(세션에서는 삭제가 거부됐다).
 
 ## 다음 할 일
-1. 책장 자동 갱신을 만든다. 정한 설계는 이렇다.
-   - `scripts/sync-shelf.mjs`(Node 내장 기능만 사용)와 `.github/workflows/shelf.yml`(하루 한 번, 수동 실행 가능).
-   - GitHub 의 공개 레포 목록을 읽어 `data/shelf.json` 을 고친다. LIVE 가 없는 책에 레포 Website 주소를 채우고, 빈 요약에 레포 설명을 채우고, 마지막 push 달을 `updated` 에 적고, 책장에 없는 공개 레포를 마지막 칸 끝에 추가한다.
-   - fork, archived, 비공개 레포와 제외 목록(`_exclude`)의 레포는 넣지 않는다. 손으로 쓴 글과 순서는 건드리지 않고 책을 지우지 않는다. 한 칸이 11권을 넘으면 추가를 멈춘다.
-   - 워크플로의 기본 토큰으로 push 하면 deploy.yml 이 돌지 않는다. 같은 워크플로에서 `data/shelf.json` 의 CDN 캐시를 직접 퍼지한다.
-   - 첫 실행은 커밋 없이 결과만 출력해서 확인한다.
+1. 책장 자동 갱신을 마무리한다.
+   - GitHub Actions 의 'Sync bookshelf' 를 dry run 으로 실행해, 로그에 찍힌 바뀔 내용이 맞는지 사용자와 확인한다. 실행 기록은 Actions 탭에 남는다.
+   - 맞으면 2차를 넣는다: `js/shelf.js` 가 책 페이지에 마지막 push 달을 `UPDATED 2026.12` 처럼 보여 주게 하고, `shelf.yml` 에 `schedule`(매일 한 번)을 켠다. 수정안을 먼저 보여 주고 승인받는다.
+   - 3차로 `README.md` 에 사운드 변경과 책장 자동 갱신을 적는다.
 2. 새 로더가 SiteBuilder 에 들어갔는지 확인한다. 라이브 페이지 소스의 로더에 `findCode` 가 있으면 들어간 것이다.
    - 새 로더는 `https://api.github.com/repos/AwesomeYelim/portfolio/commits/master`(Accept: `application/vnd.github.sha`)로 최신 커밋을 알아내 `@<커밋>` 주소에서 `js/desktop.js`, `js/scene.js` 를 받는다. scene.js 가 자기 주소를 기준으로 `js/shelf.js`, `js/sfx.js`, 소리 파일을 받으므로 코드와 소리는 한 커밋의 것으로 맞춰진다.
    - 2초 안에 알아내지 못하거나 응답이 40자리 16진수가 아니면 지금처럼 `@master` 에서 받는다. 모델, 텍스처, data json 은 계속 `@master` 다.
@@ -42,7 +41,15 @@
 5. 프로필 데이터 갱신은 PC 의 resume-engine 에서 `npm run sync` 로 한다.
 
 ## 주의사항
-- `data/profile.web.json` 은 resume-engine 이 만든다. 여기서 직접 고치지 않는다. `data/shelf.json` 은 이 저장소에서 손으로 쓰는 파일이다.
+- `data/profile.web.json` 은 resume-engine 이 만든다. 여기서 직접 고치지 않는다. `data/shelf.json` 은 이 저장소에서 손으로 쓰고, 책장 자동 갱신이 빈 값과 새 책만 채운다.
+- 책장 자동 갱신(`scripts/sync-shelf.mjs`)의 규칙
+  - 공개 레포만 쓴다. fork, archived, 제외 목록(`shelf.yml` 의 `SHELF_EXCLUDE`)의 레포는 새 책으로 넣지 않는다.
+  - CODE 링크가 레포 전체를 가리키는 책만 고친다: 빈 LIVE 에 레포의 Website 주소, 빈 요약에 레포 설명, `updated` 에 마지막 push 달. 레포 안의 폴더를 가리키는 책은 건드리지 않는다.
+  - 이미 있는 값은 덮어쓰지 않고, 책을 지우거나 순서를 바꾸지 않는다. 새 책은 마지막 칸 끝에 넣고 11권에서 멈춘다(`ROW_MAX`. `js/shelf.js` 의 책 두께로 한 칸에 11권까지 들어간다).
+  - 새 책의 제목과 요약은 레포 이름과 설명 그대로다. 다듬으려면 `data/shelf.json` 을 손으로 고친다. 스크립트는 고친 값을 덮어쓰지 않는다.
+  - 로컬 확인: `REPOS_JSON=<레포 목록 json> DRY_RUN=1 node scripts/sync-shelf.mjs`.
+- `shelf.yml` 의 자동 커밋은 `github-actions[bot]` 이름으로 남고, 기본 토큰으로 push 해서 deploy.yml 을 돌리지 않는다. 그래서 같은 워크플로에서 `data/shelf.json` 의 CDN 캐시를 직접 퍼지한다. 실제 커밋이 생긴 첫 실행에서 CDN 에 새 내용이 보이는지 확인한다.
+- 자동 커밋이 생기면 PC 의 로컬 저장소가 master 보다 뒤처진다. 그 상태의 push 는 거부되므로 먼저 pull 한다.
 - 라이브 확인은 시크릿 창에서 한다. 강력 새로고침(Ctrl+Shift+R)으로는 js 가 새로 받아지지 않을 때가 있다. 브라우저는 페이지 load 이벤트 전에 요청한 파일에만 캐시 무시를 적용하는데, 로더가 스크립트를 넣는 시점이 그 앞뒤로 갈린다.
 - 브라우저가 CDN 의 js 를 최대 7일 캐시하므로 다시 온 방문자는 한동안 예전 코드와 소리를 만난다.
 - `js/sfx.js`, `assets/sfx/` 는 공용 효과음 라이브러리의 복사본이다(raccoon-quiz 5387b87 에서 복사). 여기서 고치지 말고 라이브러리를 고친 뒤 다시 복사한다.
@@ -75,3 +82,4 @@
 - `assets/audio/ambience.wav`, `scripts/gen-ambience.mjs`: 예전 배경음과 그 생성 스크립트(정리 대상)
 - `README.md`: Sound Credits(녹음 출처와 라이선스)
 - `scripts/deploy.mjs`, `.github/workflows/deploy.yml`: 배포
+- `scripts/sync-shelf.mjs`, `.github/workflows/shelf.yml`: 책장 자동 갱신

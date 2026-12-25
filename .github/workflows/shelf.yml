@@ -1,0 +1,51 @@
+name: Sync bookshelf
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "커밋하지 않고 바뀔 내용만 출력"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shelf-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Sync data/shelf.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_USER: ${{ github.repository_owner }}
+          SHELF_EXCLUDE: AwesomeYelim,Study
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+        run: node scripts/sync-shelf.mjs
+
+      - name: Commit, push and purge the CDN copy
+        env:
+          BRANCH: ${{ github.ref_name }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if git diff --quiet -- data/shelf.json; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: 책장 데이터 자동 갱신" -- data/shelf.json
+          git pull --rebase origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"
+          # 기본 토큰으로 한 push 는 deploy.yml 을 돌리지 않으니 여기서 직접 퍼지한다
+          CHANGED="data/shelf.json" GH_BRANCH="$BRANCH" node scripts/deploy.mjs
