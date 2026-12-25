@@ -1,6 +1,11 @@
 name: Sync bookshelf
 
 on:
+  push:
+    branches: [master]
+    paths:
+      - scripts/sync-shelf.mjs
+      - .github/workflows/shelf.yml
   workflow_dispatch:
     inputs:
       dry_run:
@@ -30,7 +35,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GH_USER: ${{ github.repository_owner }}
           SHELF_EXCLUDE: AwesomeYelim,Study
-          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          DRY_RUN: ${{ (github.event_name == 'push' || inputs.dry_run) && '1' || '' }}
         run: node scripts/sync-shelf.mjs
 
       - name: Commit, push and purge the CDN copy
