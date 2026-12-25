@@ -220,8 +220,10 @@
       const lg = lang();
       const era = entry.kind === "chapter" ? "" : (entry.era === "core" ? "CORE" : "UI");
       const stack = (entry.stack || []).map(s => `<span class="bk-chip">${esc(s)}</span>`).join("");
+      // 레포의 마지막 push 달. 기간에 이미 같은 달이 적혀 있으면 되풀이하지 않는다
+      const upd = entry.updated && String(entry.period || "").indexOf(entry.updated) < 0 ? entry.updated : "";
       pageL.innerHTML =
-        `<div class="bk-kicker">${esc(entry.period || entry.year || "")}${era ? " · " + era : ""}</div>` +
+        `<div class="bk-kicker">${esc(entry.period || entry.year || "")}${era ? " · " + era : ""}${upd ? "<br>UPDATED " + esc(upd) : ""}</div>` +
         // long names shrink so they stay on one line of the page
         `<div class="bk-title" style="font-size:calc(var(--u)*${Math.min(5.6, 66 / String(entry.title || "").length).toFixed(2)})">${esc(entry.title)}</div>` +
         `<p class="bk-summary">${esc(L(entry.summary, lg))}</p>` +

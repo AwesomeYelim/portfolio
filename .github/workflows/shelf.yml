@@ -1,6 +1,8 @@
 name: Sync bookshelf
 
 on:
+  schedule:
+    - cron: "17 * * * *"
   push:
     branches: [master]
     paths:
