@@ -163,6 +163,8 @@
   lamp.shadow.mapSize.set(1024, 1024);
   lamp.shadow.bias = -0.0008;
   scene.add(lamp);
+  // 음악 박자에 맞춰 밝기를 바꿀 재질들. 모델이 만들어질 때 채워진다
+  let bulbMat = null, screenMat = null;
 
   // ============================================================
   //  PROPS (primitives)
@@ -184,8 +186,8 @@
     shade.position.y = 0.41; g.add(shade);
     const finial = new THREE.Mesh(new THREE.SphereGeometry(0.02, 14, 14), metal);
     finial.position.y = 0.50; g.add(finial);
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.032, 16, 16),
-      new THREE.MeshStandardMaterial({ color: 0xffe6b0, emissive: 0xffc878, emissiveIntensity: 2.8 }));
+    bulbMat = new THREE.MeshStandardMaterial({ color: 0xffe6b0, emissive: 0xffc878, emissiveIntensity: 2.8 });
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.032, 16, 16), bulbMat);
     bulb.position.y = 0.37; g.add(bulb);
     g.traverse(o => { if (o.isMesh) { o.castShadow = true; } });
     return g;
@@ -385,6 +387,7 @@
           t.needsUpdate = true;
         });
         mat.map = cleanBase; mat.emissiveMap = cleanEmis; mat.needsUpdate = true;
+        screenMat = mat;
       }
     });
     comp.add(m);
@@ -675,18 +678,40 @@
   // 이 mp3 는 앞 528샘플, 뒤 2372샘플이 인코더가 붙인 빈 구간이고 그 사이가 실제 곡이다
   const AMBIENCE_LEAD = 528 / 44100, AMBIENCE_LOOP = 2919724 / 44100;
   const AMBIENCE_VOL = 0.15;
+  // 모니터 화면을 볼 때는 끄지 않고, 방 너머에서 들리듯 낮은 음만 작게 남긴다
+  const AMBIENCE_FAR_VOL = 0.05, AMBIENCE_FAR_HZ = 600;
   let audio = null, audioOn = false, audioLoading = false;
-  // ramp the ambience bus toward a target volume (no-op until audio is loaded)
-  function fadeAmbience(vol, ramp = 0.8) {
+  // ramp the ambience bus toward a target volume and tone (no-op until audio is loaded)
+  function fadeAmbience(to, ramp = 0.8) {
     if (!audio) return;
     const now = audio.ctx.currentTime;
     audio.gain.gain.cancelScheduledValues(now);
     audio.gain.gain.setValueAtTime(Math.max(0.0001, audio.gain.gain.value), now);
-    audio.gain.gain.linearRampToValueAtTime(Math.max(0.0001, vol), now + ramp);
+    audio.gain.gain.linearRampToValueAtTime(Math.max(0.0001, to.vol), now + ramp);
+    // 필터를 샘플레이트의 절반에 두면 소리가 그대로 지나간다
+    const cut = audio.lowpass.frequency;
+    cut.cancelScheduledValues(now);
+    cut.setValueAtTime(cut.value, now);
+    cut.exponentialRampToValueAtTime(to.far ? AMBIENCE_FAR_HZ : audio.ctx.sampleRate / 2, now + ramp);
   }
-  // target level given user toggle + whether we're zoomed into the monitor
+  // target level and tone given user toggle + whether we're zoomed into the monitor
   function ambienceTarget() {
-    return audioOn && mode !== "screen" && mode !== "toScreen" ? AMBIENCE_VOL : 0.0001;
+    const far = mode === "screen" || mode === "toScreen";
+    return { vol: !audioOn ? 0.0001 : far ? AMBIENCE_FAR_VOL : AMBIENCE_VOL, far };
+  }
+  // 곡의 낮은 음(킥·베이스)이 평소보다 셀 때 0~1 로 올라갔다가 서서히 내려온다. 음악이 꺼져 있으면 0
+  const BEAT_OK = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let beatAvg = 0, beat = 0;
+  function ambienceBeat(dt) {
+    let hit = 0;
+    if (BEAT_OK && audio && audioOn) {
+      audio.analyser.getByteFrequencyData(audio.bins);
+      const low = (audio.bins[1] + audio.bins[2] + audio.bins[3]) / 765;
+      beatAvg += (low - beatAvg) * (1 - Math.exp(-dt / 1.5));
+      hit = Math.min(1, Math.max(0, (low - beatAvg) * 6));
+    }
+    beat = hit > beat ? hit : beat + (hit - beat) * (1 - Math.exp(-dt / 0.22));
+    return beat;
   }
   soundBtn.addEventListener("click", async () => {
     playClick();
@@ -709,6 +734,17 @@
     const gain = ctx.createGain();
     gain.gain.value = 0.0001;
     gain.connect(ctx.destination);
+    const lowpass = ctx.createBiquadFilter();
+    lowpass.type = "lowpass";
+    lowpass.Q.value = 0.7;
+    lowpass.frequency.value = ctx.sampleRate / 2;
+    lowpass.connect(gain);
+    // 조명 반응용. 음량·필터를 거치기 전의 곡을 본다
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 1024;
+    analyser.smoothingTimeConstant = 0.5;
+    analyser.minDecibels = -70;
+    analyser.maxDecibels = -10;
     const isDev = location.hostname === "localhost" || location.hostname === "127.0.0.1";
     const res = await fetch(assetUrl(AMBIENCE_URL) + (isDev ? "?t=" + Date.now() : ""));
     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -722,9 +758,10 @@
     src.loop = true;
     src.loopStart = lead;
     src.loopEnd = lead + snap(AMBIENCE_LOOP);
-    src.connect(gain);
+    src.connect(lowpass);
+    src.connect(analyser);
     src.start(0, lead);
-    return { ctx, gain };
+    return { ctx, gain, lowpass, analyser, bins: new Uint8Array(analyser.frequencyBinCount) };
   }
 
   // ============================================================
@@ -747,8 +784,11 @@
       alignCRT();
     }
     if (shelf) shelf.update(dt);
-    // gentle lamp flicker
-    lamp.intensity = 1.32 + Math.sin(clock.elapsedTime * 7.3) * 0.03 + Math.sin(clock.elapsedTime * 2.1) * 0.04;
+    // gentle lamp flicker. 음악이 켜져 있으면 박자에 맞춰 스탠드와 모니터가 조금 더 밝아진다
+    const pulse = ambienceBeat(dt);
+    lamp.intensity = (1.32 + Math.sin(clock.elapsedTime * 7.3) * 0.03 + Math.sin(clock.elapsedTime * 2.1) * 0.04) * (1 + 0.18 * pulse);
+    if (bulbMat) bulbMat.emissiveIntensity = 2.8 * (1 + 0.3 * pulse);
+    if (screenMat) screenMat.emissiveIntensity = 1 + 0.12 * pulse;
     renderer.render(scene, camera);
   }
   frame();

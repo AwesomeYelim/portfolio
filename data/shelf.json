@@ -762,16 +762,17 @@
               "GLB 모델로 꾸민 3D 방과 드래그 시점 회전",
               "모니터 클릭 시 카메라 줌인과 CRT 오버레이(스캔라인·플리커)",
               "아이콘·창·작업 표시줄이 있는 레트로 OS UI와 한/영 전환",
-              "Web Audio 로 합성한 효과음과 앰비언스, GitHub Actions 배포"
+              "녹음한 효과음과 배경 음악을 Web Audio 로 재생, GitHub Actions 배포"
             ],
             "en": [
               "A 3D room built from GLB models with drag-to-orbit.",
               "Click the monitor to zoom in behind a CRT overlay (scanlines, flicker).",
               "A retro OS UI with icons, windows and a taskbar, plus a Korean/English toggle.",
-              "Sound effects and ambience made with Web Audio, deployed by GitHub Actions."
+              "Recorded sound effects and background music played through Web Audio, deployed by GitHub Actions."
             ]
           },
           "links": {
+            "live": "https://jiran-ylhong.namo.site",
             "code": "https://github.com/AwesomeYelim/portfolio"
           }
         },
