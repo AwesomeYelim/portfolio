@@ -714,12 +714,14 @@
     if (!res.ok) throw new Error("HTTP " + res.status);
     const buf = await ctx.decodeAudioData(await res.arrayBuffer());
     // 브라우저가 빈 구간을 안 잘라 줬으면 건너뛰고 실제 길이만큼만 반복한다. 안 그러면 반복 지점에서 박자가 끊긴다
-    const lead = buf.duration - AMBIENCE_LOOP > 0.001 ? AMBIENCE_LEAD : 0;
+    // 구간은 버퍼의 샘플 경계에 맞춘다. 어긋나면 재생 내내 보간이 걸려 고음이 깎인다
+    const snap = (sec) => Math.round(sec * buf.sampleRate) / buf.sampleRate;
+    const lead = buf.duration - AMBIENCE_LOOP > 0.001 ? snap(AMBIENCE_LEAD) : 0;
     const src = ctx.createBufferSource();
     src.buffer = buf;
     src.loop = true;
     src.loopStart = lead;
-    src.loopEnd = lead + AMBIENCE_LOOP;
+    src.loopEnd = lead + snap(AMBIENCE_LOOP);
     src.connect(gain);
     src.start(0, lead);
     return { ctx, gain };
