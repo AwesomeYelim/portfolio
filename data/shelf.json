@@ -874,6 +874,41 @@
             "code": "https://github.com/AwesomeYelim/raccoon-quiz"
           },
           "updated": "2026.12"
+        },
+        {
+          "id": "questboard",
+          "title": "QUESTBOARD",
+          "year": 2026,
+          "period": "2026.10 –",
+          "era": "core",
+          "stack": [
+            "Python",
+            "JavaScript",
+            "Three.js"
+          ],
+          "summary": {
+            "ko": "할 일과 Claude Code 세션을 게임 화면처럼 한눈에 보고 폰에서도 조작하는 개인 관제 보드.",
+            "en": "A personal control board that shows tasks and Claude Code sessions as a game-like scene and works from a phone."
+          },
+          "points": {
+            "ko": [
+              "세션·기기·예약 작업 상태를 3D 하늘 섬의 캐릭터와 불빛으로 표시",
+              "파이썬 표준 라이브러리만으로 만든 서버와 Three.js 화면",
+              "항상 켜진 개인 서버에 비공개로 배포해 PC가 꺼져도 폰에서 확인",
+              "폰 웹 푸시 알림과 홈 화면 위젯"
+            ],
+            "en": [
+              "Sessions, devices and scheduled jobs shown as characters and lights on 3D sky islands.",
+              "A server built only on the Python standard library, with a Three.js view.",
+              "Deployed privately on an always-on server, so it works from a phone with the PC off.",
+              "Web push notifications and a home screen widget."
+            ]
+          },
+          "links": {},
+          "preview": {
+            "type": "video",
+            "src": "https://cdn.jsdelivr.net/gh/AwesomeYelim/portfolio@master/assets/preview/questboard.mp4"
+          }
         }
       ]
     }
