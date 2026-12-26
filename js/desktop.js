@@ -20,7 +20,7 @@
         body: `
         <div class="kicker">01 — Intro</div>
         <div class="h1">YELIM HONG<br><span class="dim" style="font-size:.62em;letter-spacing:.18em">홍예림</span></div>
-        <p class="lead">안녕하세요. <span class="em">Go로 보안 점검 프로그램을 만드는</span> 백엔드 개발자입니다.</p>
+        <p class="lead">안녕하세요. <span class="em">Go로 보안 점검 제품을 개발하는</span> 백엔드 개발자입니다.</p>
         <hr>
         <div class="contact-row"><span class="k">Based</span><span>Seoul, Korea</span></div>
         <div class="contact-row"><span class="k">Status</span><span class="em">▸ open to work</span></div>
@@ -28,15 +28,15 @@
       },
       about: {
         glyph: "02", label: "About.md", title: "about.md",
-        body: `<div class="kicker">02 — About</div><div class="h1">일단 끝까지<br>만듭니다</div>`
+        body: `<div class="kicker">02 — About</div><div class="h1">끝까지<br>완성합니다</div>`
       },
       stack: {
         glyph: "03", label: "Stack.cfg", title: "stack.cfg",
-        body: `<div class="kicker">03 — Stack</div><div class="h1">쓰는 기술</div>`
+        body: `<div class="kicker">03 — Stack</div><div class="h1">사용 기술</div>`
       },
       contact: {
         glyph: "04", label: "Contact", title: "contact.exe",
-        body: `<div class="kicker">04 — Contact</div><div class="big-cta">편하게<br>연락 주세요.</div>
+        body: `<div class="kicker">04 — Contact</div><div class="big-cta">언제든지<br>연락 주시기 바랍니다.</div>
         <div class="contact-row"><span class="k">Email</span><a href="mailto:uiop01900@gmail.com">uiop01900@gmail.com</a></div>
         <div class="contact-row"><span class="k">GitHub</span><a href="https://github.com/AwesomeYelim" target="_blank" rel="noopener">github.com/AwesomeYelim</a></div>`
       }
