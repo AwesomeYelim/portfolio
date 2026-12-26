@@ -521,6 +521,7 @@
 
   loadMgr.onLoad = () => {
     refreshHome();
+    renderer.render(scene, camera); // 입장 버튼을 켜기 전에 한 번 그려서, 누른 뒤에 멈칫하지 않게 한다
     setProgress(100);
     document.getElementById("status").textContent = "READY";
     const enter = document.getElementById("enterBtn");
@@ -809,7 +810,7 @@
   //  RENDER LOOP
   // ============================================================
   const clock = new THREE.Clock();
-  let stillAt = 0;
+  let stillAt = 0, covered = 0;
   function frame() {
     requestAnimationFrame(frame);
     const dt = clock.getDelta();
@@ -829,6 +830,8 @@
     lamp.intensity = TONE.lamp * (1 + 0.35 * pulse);
     bulbMat.emissiveIntensity = TONE.bulb * (1 + 0.5 * pulse);
     if (screenPic && screenPic.map) screenPic.color.setScalar(1 + 0.12 * pulse);
+    // 첫 화면이 방을 덮고 있는 동안에는 30장에 한 번만 그린다. 계속 그리면 모델을 받는 동안 기기가 밀린다
+    if (!entered && covered++ % 30) return;
     // 컴퓨터 화면을 볼 때는 뒤의 방이 흐릿하게 멈춰 있으므로 다시 그리지 않는다
     if (mode === "screen" && stillAt === innerWidth * 1e5 + innerHeight) return;
     stillAt = mode === "screen" ? innerWidth * 1e5 + innerHeight : 0;
