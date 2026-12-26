@@ -17,6 +17,9 @@
   - 모니터를 확대하면 음악을 끄지 않고 먹먹하게 줄인다(600Hz 아래만 남기고 음량 0.15 → 0.05). 돌아오면 원래대로 된다.
   - 음악이 켜져 있으면 스탠드 빛, 전구, 모니터 화면이 곡의 낮은 음(킥·베이스)에 맞춰 조금 밝아진다. '동작 줄이기'를 켠 방문자에게는 반응하지 않는다.
   - 음악을 처음 켠 직후에는 반응이 1초에 걸쳐 열린다. 예전에는 켠 뒤 약 3초 동안 조명이 최대 밝기에 붙어 있었다.
+- 컴퓨터 화면의 Projects 창과 Stack 창은 책장과 같은 목록을 쓴다. `js/shelf.js` 가 공개 레포까지 합친 목록을 `Desktop.setBooks` 로 넘기므로, 새 공개 레포는 책장과 창에 함께 나온다. 예전에는 7월에 적힌 6개만 나왔다. 2026-12-26 에 라이브에 올려 28개가 모두 나오는 것을 확인했다.
+  - Projects 창: `data/profile.web.json` 에 적힌 6개를 '대표 프로젝트'로 맨 위에 두고 나머지는 해마다 묶어 카드로 보여 준다. 카드를 누르면 줄인 설명이 펼쳐진다. 목록을 못 받으면 예전처럼 6개만 나온다.
+  - Stack 창: 두 권 이상에서 쓴 기술 중 위에 없는 것을 `PROJECTS` 줄로 더한다.
 - 책장의 PORTFOLIO 책에 LIVE 링크를 넣고 소리 설명 문장을 지금 사실에 맞게 고쳤다.
 - 책장은 사이트를 열 때마다 GitHub 공개 레포 목록을 바로 읽어 맞춘다(`js/shelf.js` 가 `js/shelf-merge.js` 의 `mergeRepos` 를 부른다). 새 공개 레포는 다음에 열 때 마지막 칸에 책으로 꽂히고, 기존 책은 마지막 push 달과 빈 LIVE, 빈 요약이 채워진다.
   - 목록을 못 받거나 2초를 넘기면 저장된 `data/shelf.json` 만 쓴다. 비공개 레포는 이 목록에 나오지 않으므로 아래 예약 작업이 넣는다.
@@ -28,7 +31,10 @@
 - 비공개 레포도 고른 것만 책으로 낼 수 있다. 예약 작업이 `SHELF_TOKEN`(Actions secret, 읽기 전용 토큰)으로 비공개 레포를 읽고, About 의 Topics 에 `portfolio` 가 달린 것만 책으로 만든다. LIVE 는 Website 주소를 쓰고 CODE 링크는 넣지 않는다. 토큰이 없거나 만료되면 공개 레포만 반영한다.
   - 가짜 GitHub 응답으로 확인했다: 새 책, 설명과 주소 변경, 토큰 없음, 만료된 토큰, 표시하지 않은 비공개 레포가 파일과 로그에 안 나오는 것. 실제 토큰으로는 아직 돌려 보지 못했다.
 - 비공개 프로젝트 QUESTBOARD 를 사용자 승인을 받아 책으로 넣었다. 본인만 접속하는 서버라 LIVE 와 CODE 링크 없이 시연 영상(`assets/preview/questboard.mp4`)과 설명만 둔다.
-- 공개 주소로 배포된 사이트는 모두 책으로 있다(19권). 빠져 있던 예전 포트폴리오를 `PORTFOLIO 2021` 로 넣었고, 다른 사이트로 연결되던 LLC 의 LIVE 를 실제 배포 주소(`https://dongnam-llc.vercel.app`)로 고쳤다.
+- 레포는 비공개지만 사이트가 공개된 FAITHSCORE 와 NATIVITY 를 사용자 지시로 책에 넣었다. LIVE 와 미리보기 영상이 있고 CODE 링크는 없다. 설명은 사이트에서 볼 수 있는 내용과 쓴 기술만 적었다.
+  - 예약 작업이 비공개 책의 사이트(페이지와 거기서 부르는 js, css)를 읽어 지난번과 다르면 `updated` 를 이번 달로 바꾼다(`followSites`). 지난번 상태는 Actions 캐시(`.sites.json`)에 두고, 캐시가 없는 첫 실행은 상태만 적는다. 로컬에서 가짜 사이트로 바뀜, 그대로, 접속 실패를 확인했다. LIVE 가 없는 QUESTBOARD 는 따라가지 않는다.
+  - 설명이 비어 있던 BIBLICAL VERSES, LYRICSPLAYER, AI MARKETER 의 요약과 특징을 레포 내용에 맞게 채웠다.
+- 공개 주소로 배포된 사이트가 책으로 있다(LIVE 21권). 빠져 있던 예전 포트폴리오를 `PORTFOLIO 2021` 로 넣었고, 다른 사이트로 연결되던 LLC 의 LIVE 를 실제 배포 주소(`https://dongnam-llc.vercel.app`)로 고쳤다.
 - `README.md` 에 새 방과 컴퓨터 화면, 책장, 사운드, 책장 자동 갱신(Bookshelf Sync 절), 로더 제출(Structure 와 Deploy 절), 모델·사진·글꼴 출처(Model & Image Credits 절)를 적었다. 맨 위 GIF 2개도 새 방으로 다시 찍었다.
 - 페이지에 들어가는 로더를 저장소에 넣었다(`site/loader.js`). `scripts/deploy.mjs` 는 이 파일이 바뀐 push 에서 로더를 SiteBuilder 의 Site JS 로 제출한다(`update_site_js`). 제출은 CSS·HTML 처럼 승인 대기로 들어간다.
   - 2026-12-25 에 사용자가 승인해 새 로더가 라이브에 나갔다. 코드와 소리를 최신 커밋 주소에서 받는 것과 방, 책장, 책, 음악이 정상인 것을 라이브에서 확인했다.
@@ -40,14 +46,14 @@
 
 ## 미완성 작업
 - 먹먹한 소리와 조명 반응은 사람이 직접 보고 듣는 확인을 아직 하지 않았다.
-- 비공개 레포 자동 반영은 사용자가 토큰을 넣고 레포에 `portfolio` 를 달아야 시작된다(다음 할 일 1번). QUESTBOARD 처럼 손으로 넣은 비공개 책은 내용이 따라가지 않는다.
+- 새 비공개 레포가 저절로 책이 되는 것은 사용자가 토큰을 넣고 레포에 `portfolio` 를 달아야 시작된다(다음 할 일 1번). Claude GitHub 앱에 준 권한은 세션에서 레포를 읽는 데만 쓰이고 예약 작업은 쓸 수 없다. 손으로 넣은 비공개 책은 `updated` 만 따라가고 설명은 손으로 고친다.
 - 예약 작업(`shelf.yml` 의 `schedule`)은 매시 17분으로 걸었지만 실제로는 몇 시간에 한 번 돈다(2026-12-25 15:42, 21:18 UTC 두 번 정상 실행, 바뀐 것 없음). GitHub 이 예약을 제때 돌리지 않는 것이라 여기서 고칠 수 없다. 공개 레포는 사이트가 직접 목록을 읽으므로 영향이 없고, 비공개 책만 그만큼 늦게 나온다.
 - llc 레포의 About Website 칸에 다른 사이트 주소(`https://llc-beta.vercel.app`)가 적혀 있다. 사용자가 GitHub 에서 `https://dongnam-llc.vercel.app` 으로 고쳐야 한다. 책의 LIVE 는 손으로 고쳤고, 스크립트는 이미 있는 값을 덮어쓰지 않는다.
 - `PORTFOLIO 2021` 의 연도는 담긴 작업이 모두 2021년 것이라 그렇게 적었다. 실제 제작 연도는 확인하지 못했다(레포에 남은 첫 기록은 2023-07).
 - `models/chair.glb`, `models/deskset.glb`, `models/tex/screen*` 는 새 방에서 쓰지 않는다. 브라우저에 예전 `scene.js` 가 남은 방문자가 있어서 아직 지우지 않았다.
 - 예전 배경음 정리: `assets/audio/ambience.wav`, `scripts/gen-ambience.mjs`, README 의 해당 줄은 아직 남아 있다. 브라우저 캐시에 예전 `scene.js` 가 남은 방문자가 예전 파일을 요청하기 때문이다. 2027-01-02 이후에 지운다.
 - Firefox, Safari 와 실제 휴대폰에서는 확인하지 못했다(이 환경에 없다). 배경음 반복 지점, 필터, 조명 반응, 새 방과 컴퓨터 화면 모두 해당한다.
-- `data/profile.web.json` 이 2026-07-06 생성본이라 내용이 오래됐다.
+- `data/profile.web.json` 이 2026-07-06 생성본이라 Intro, About, Work.log 창의 내용이 오래됐다. 원본이 사용자 PC 에만 있어 세션에서는 고칠 수 없다.
 - 원격 브랜치 `claude/portfolio-sfx` 는 내용이 master 에 모두 들어갔으니 지워도 된다(세션에서는 삭제가 거부됐다).
 
 ## 다음 할 일
@@ -63,12 +69,15 @@
 - `data/profile.web.json` 은 resume-engine 이 만든다. 여기서 직접 고치지 않는다. `data/shelf.json` 은 이 저장소에서 손으로 쓰고, 책장 자동 갱신이 빈 값과 새 책만 채운다.
 - `js/shelf-merge.js` 의 규칙
   - `auto: true` 인 책(자동으로 생긴 책)은 레포의 이름, 설명, Website, 언어를 그대로 따라간다. 손으로 다듬은 책은 `auto` 를 빼서 덮어쓰지 않게 한다.
-  - 마지막 묶음은 18권까지다(`ROW_MAX`. 세로 화면 선반 한 줄에 들어가는 권수다). 넘치면 나머지 새 레포는 꽂히지 않는다. 지금 8권이다.
+  - 마지막 묶음은 18권까지다(`ROW_MAX`. 세로 화면 선반 한 줄에 들어가는 권수다). 넘치면 나머지 새 레포는 꽂히지 않는다. 지금 10권이다.
   - 제외할 레포는 `EXCLUDE` 에 적는다. fork 와 archived 는 책으로 만들지 않는다.
   - 손으로 쓴 책은 빈 LIVE, 빈 요약, `updated` 만 채운다. 레포 안의 폴더를 가리키는 책은 건드리지 않고, 책을 지우거나 순서를 바꾸지 않는다.
   - 비공개 책은 CODE 링크 대신 `repo` 에 레포 이름을 적어 두고, 그 이름으로 같은 레포인지 알아본다. 지우면 다음 실행에서 같은 책이 또 생긴다.
 - 예약 작업(`scripts/sync-shelf.mjs`)은 사이트와 같은 규칙(`js/shelf-merge.js`)을 쓴다. 이 레포의 Actions 로그는 누구나 볼 수 있으므로 고르지 않은 비공개 레포의 이름은 찍지 않는다.
   - 로컬 확인: `REPOS_JSON=<레포 목록 json> DRY_RUN=1 node scripts/sync-shelf.mjs`.
+- Projects 창의 카드 모양(`CARD_CSS`)은 `js/desktop.js` 안에 있다. `css/` 는 SiteBuilder 승인을 거쳐야 라이브에 나가서 목록과 같이 두었다. 다음에 CSS 를 고칠 때 `css/desktop.css` 로 옮겨도 된다.
+- 비공개 레포를 책으로 넣기 전에는 사용자에게 먼저 묻는다. 넣지 않기로 한 것이 있고, 이 저장소는 공개라 그 이름을 적지 않는다.
+- 비공개 책의 미리보기 영상은 배포된 사이트를 헤드리스 Chromium 으로 열어 찍었다. 다시 찍을 때는 `/api` 요청을 가로채 가짜로 답한다. 실제 서비스에 계정이나 데이터를 만들지 않기 위해서다.
 - 컴퓨터 화면의 자리와 그림은 서로 맞물려 있다.
   - `case.webp` 는 `models/retro_computer.glb` 를 사이트의 확대 시점과 같은 카메라로 Blender 에서 렌더한 것이다. `js/scene.js` 의 `SCREEN_FILL`, `screenSize`, `HOLE`, 화면 기준점(`screenGroup.position`)이나 컴퓨터 위치를 바꾸면 틀과 유리가 어긋나므로 다시 렌더해야 한다. 렌더할 때는 압축하기 전 모델(커밋 `1e8a060` 의 같은 파일)을 쓴다. `css/desktop.css` 의 259, 209, 1210, 1029 는 그림 안에서 유리 구멍의 자리다.
   - `icons.webp` 는 6칸짜리 한 장이고 순서는 intro, about, stack, achievements, projects, contact 다. 앱이 늘면 그림과 `background-size:600%` 를 함께 바꾼다. 소품은 Blender 로 직접 만들었다.
@@ -117,7 +126,7 @@
 - `js/scene.js`: 씬(`TONE`, `LAYOUT`), 컴퓨터 화면 자리(`alignCRT`)와 사진(`dressCRT`), 대기 화면(`drawIdle`), 효과음 불러오기(`loadSfx`)와 재생(`playSfx`, `playClick`, `window.__click`), 배경음(`initAudio`, `fadeAmbience`, `ambienceTarget`, `AMBIENCE_*`), 조명 반응(`ambienceBeat`, 렌더 루프의 `pulse`)
 - `css/desktop.css`, `assets/os/`: 컴퓨터 화면의 모양과 사진
 - `css/room.css`: 색, 글꼴, 첫 화면, 버튼, 책 페이지
-- `js/desktop.js`: OS 화면. 아이콘·작업 표시줄·창 닫기·언어 전환에서 `window.__click` 호출
+- `js/desktop.js`: OS 화면. 창 내용은 `bodyHtml`, 책장 목록은 `setBooks`, `addProjects`, `addStack`. 아이콘·작업 표시줄·창 닫기·언어 전환에서 `window.__click` 호출
 - `js/shelf-merge.js`: 레포 목록을 책장 데이터에 합치는 규칙. 사이트와 예약 작업이 함께 쓴다
 - `js/shelf.js`, `data/shelf.json`: 책장. 책 소리는 `openBook` 과 `update` 에서 `ctx.playSfx` 호출, 책 페이지 내용과 `UPDATED` 줄은 `fill`
 - `js/sfx.js`, `assets/sfx/`: 효과음 라이브러리 복사본
@@ -126,4 +135,4 @@
 - `README.md`: 기능 목록, 구조, 배포, Bookshelf Sync, Sound Credits(녹음 출처와 라이선스), Model & Image Credits(컴퓨터 모델은 CC BY 4.0 이라 표기를 지우지 않는다)
 - `scripts/deploy.mjs`, `.github/workflows/deploy.yml`: 배포(CDN 퍼지, CSS·HTML·로더 제출)
 - `site/loader.js`: 페이지에 들어가는 로더(SiteBuilder 의 Site JS). 최신 커밋 주소에서 `js/desktop.js`, `js/scene.js` 를 받는다
-- `scripts/sync-shelf.mjs`, `.github/workflows/shelf.yml`: 저장된 책장 데이터를 갱신하고 고른 비공개 레포를 책으로 넣는 예약 작업
+- `scripts/sync-shelf.mjs`, `.github/workflows/shelf.yml`: 저장된 책장 데이터를 갱신하고, 고른 비공개 레포를 책으로 넣고, 비공개 책의 사이트가 바뀌었는지 보는 예약 작업

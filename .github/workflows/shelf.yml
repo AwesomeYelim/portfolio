@@ -32,8 +32,16 @@ jobs:
         with:
           node-version: 20
 
+      # 비공개 책의 사이트가 지난번에 어땠는지 다음 실행까지 남겨 둔다
+      - uses: actions/cache@v4
+        with:
+          path: .sites.json
+          key: sites-${{ github.run_id }}
+          restore-keys: sites-
+
       - name: Sync data/shelf.json
         env:
+          SITES_FILE: .sites.json
           GITHUB_TOKEN: ${{ github.token }}
           SHELF_TOKEN: ${{ secrets.SHELF_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
