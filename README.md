@@ -22,7 +22,7 @@ Three.js r128 로 만든 방을 둘러보는 포트폴리오.
 - **사운드** — ENTER 를 누르면 배경 음악이 시작되고 `♪` 버튼으로 켜고 끔. 배경 음악, 클릭음, 책장 책 효과음 모두 실제 녹음을 Web Audio 로 재생
   - 모니터를 확대하면 음악이 꺼지지 않고 먹먹하게 줄어듦
   - 음악이 켜져 있으면 스탠드·전구·모니터 화면이 박자에 맞춰 조금 밝아짐(`prefers-reduced-motion` 이면 반응하지 않음)
-- **데이터 구동** — 화면 내용은 `data/profile.web.json` 에서 읽음. 상대 경로 → jsDelivr CDN 순으로 시도하고, 둘 다 실패하면 `js/desktop.js` 안의 최소 내용으로 표시
+- **데이터 구동** — 화면 내용은 `data/profile.web.json` 에서 읽음. `js/` 와 같은 주소(라이브에서는 최신 커밋 주소) → jsDelivr `@master` 순으로 시도하고, 둘 다 실패하면 `js/desktop.js` 안의 최소 내용으로 표시
 
 ## Tech Stack
 

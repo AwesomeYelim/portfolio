@@ -106,7 +106,7 @@
 - 로더의 동작
   - `https://api.github.com/repos/AwesomeYelim/portfolio/commits/master`(Accept: `application/vnd.github.sha`)로 최신 커밋을 알아내 `@<커밋>` 주소에서 `js/desktop.js`, `js/scene.js` 를 받는다. scene.js 가 자기 주소를 기준으로 `js/shelf.js`, `js/sfx.js`, 소리 파일을 받으므로 코드와 소리는 한 커밋의 것으로 맞춰진다.
   - 2초 안에 알아내지 못하거나 응답이 40자리 16진수가 아니면 `@master` 에서 받는다. 모델과 텍스처는 계속 `@master` 다.
-  - `data/` 의 json 은 2026-12-26 부터 js 와 같은 주소(커밋 주소)에서 먼저 받고, 안 되면 `@master` 로 간다(`js/shelf.js`, `js/desktop.js` 의 `DATA_URLS`). 퍼지가 성공으로 끝나도 jsDelivr 가 `@master` 로 예전 파일을 다시 받아 와 10분 넘게 내준 일이 있어서 바꿨다. 올린 뒤에는 라이브 화면의 글까지 본다.
+  - `data/` 의 json 은 2026-12-26 부터 js 와 같은 주소(커밋 주소)에서 먼저 받고, 안 되면 `@master` 로 간다(`js/shelf.js`, `js/desktop.js` 의 `DATA_URLS`). 퍼지가 성공으로 끝나도 `@master` 는 예전 파일을 한참 내준다. GitHub 원본이 5분 동안 캐시되고, jsDelivr 가 두 회사 서버를 번갈아 써서 한쪽만 새 파일인 때도 있다. 그래서 `@master` 를 한 번 받아 보고 반영됐다고 판단하지 않는다. 라이브 화면을 열어 글까지 본다.
 - 로더(`site/loader.js`)는 SiteBuilder 의 Site JS 에 들어가는 코드다. 저장소에서 고치면 push 때 자동 제출되고 승인을 거쳐야 라이브에 나간다. SiteBuilder 편집기의 코드 보기(탭: Page HTML / Page CSS / Site CSS / Site JS)에서 직접 고치면 저장소와 어긋난다.
 - SiteBuilder 승인이 필요한 것은 CSS, 페이지 HTML, 로더뿐이다. 책장 데이터, js, 소리, 모델은 승인 없이 반영된다. SiteBuilder 의 'MCP 서버' 페이지에 'AI 도구의 변경 사항을 자동으로 적용' 스위치가 있지만 SiteBuilder 는 운영 사이트에서 꺼 두기를 권한다.
 - SiteBuilder MCP 도구는 `update_site_css {css}`, `update_page_html {pageId, html}`, `update_site_js {js}` 를 쓴다. `scripts/deploy.mjs` 의 `mcp()` 는 도구가 `isError` 로 답하면 실패로 처리한다(CSS, HTML 제출에도 적용).
