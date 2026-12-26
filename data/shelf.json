@@ -506,16 +506,26 @@
             "Next.js",
             "React",
             "TypeScript",
-            "Sass",
-            "styled-components"
+            "Three.js",
+            "Sass"
           ],
           "summary": {
-            "ko": "",
-            "en": ""
+            "ko": "이름을 적고 선물 상자를 열면 새해에 붙들 말씀 한 구절이 카드로 나오는 새해 성구 뽑기 페이지.",
+            "en": "A New Year verse draw: enter your name, open the gift box and receive one Bible verse on a card."
           },
           "points": {
-            "ko": [],
-            "en": []
+            "ko": [
+              "상자가 열리고 봉투의 리본이 풀리며 카드가 올라오는 약 7초의 3D 연출",
+              "카드를 이미지로 저장하거나 공유하고, 받는 사람이 선물 상자로 열어 보는 링크 복사",
+              "구절 251개, 11월부터 다음 해 카드로 자동 전환",
+              "이름은 서버에 저장하지 않고, 3D 를 못 쓰는 기기에서는 카드만 표시"
+            ],
+            "en": [
+              "A seven-second 3D sequence: the box opens, the ribbon unties and the card rises.",
+              "Save or share the card as an image, or copy a link that lets a friend open it as a gift.",
+              "251 verses, switching to the next year automatically from November.",
+              "Names never reach a server, and devices without 3D simply get the card."
+            ]
           },
           "links": {
             "live": "https://2024-biblical-verses.vercel.app",
@@ -664,17 +674,26 @@
           "stack": [
             "React",
             "TypeScript",
+            "Three.js",
             "Python",
             "Whisper",
             "yt-dlp"
           ],
           "summary": {
-            "ko": "",
-            "en": ""
+            "ko": "노래 영상에서 시간이 맞춰진 가사 파일(LRC)을 만들고, 재생에 맞춰 한 줄씩 보여 주는 가사 플레이어.",
+            "en": "Builds a time-synced lyric file (LRC) from a song video and shows it line by line as the song plays."
           },
           "points": {
-            "ko": [],
-            "en": []
+            "ko": [
+              "영상의 한국어 자막을 LRC 로 변환하고, 자막이 없으면 Whisper 로 음성을 인식",
+              "인식이 틀린 가사는 문장 임베딩으로 원래 가사와 비교해 교정",
+              "소리의 주파수에 맞춰 움직이는 Three.js 시각화"
+            ],
+            "en": [
+              "Converts Korean captions to LRC, falling back to Whisper speech recognition when there are none.",
+              "Corrects misheard lines by matching them to the original lyrics with sentence embeddings.",
+              "A Three.js visualiser driven by the audio spectrum."
+            ]
           },
           "links": {
             "code": "https://github.com/AwesomeYelim/lyricsPlayer"
@@ -731,12 +750,22 @@
             "Cobra"
           ],
           "summary": {
-            "ko": "",
-            "en": ""
+            "ko": "한 줄 요청으로 키워드 조사부터 콘텐츠 작성, 품질 평가, 성과 예측까지 이어지는 멀티 에이전트 SEO 파이프라인.",
+            "en": "A multi-agent SEO pipeline that turns a one-line request into keyword research, content, quality review and a performance forecast."
           },
           "points": {
-            "ko": [],
-            "en": []
+            "ko": [
+              "여섯 에이전트(조사·계획·기술 SEO·콘텐츠·품질 평가·분석)를 의존 관계에 따라 단계별로 실행",
+              "기술 SEO 와 콘텐츠 에이전트는 병렬로 실행하고, 품질 평가에서 걸리면 두 단계를 최대 2회 다시 실행",
+              "Go CLI(Cobra)와 Anthropic SDK, JSON 스키마로 받는 구조화된 출력",
+              "GitHub Actions 로 빌드·vet·테스트 자동 실행"
+            ],
+            "en": [
+              "Six agents (research, planning, technical SEO, content, quality review, analysis) run layer by layer along their dependencies.",
+              "Technical SEO and content run in parallel, and a failed quality review sends both back up to twice.",
+              "A Go CLI (Cobra) on the Anthropic SDK with structured output from JSON schemas.",
+              "Build, vet and tests run on GitHub Actions."
+            ]
           },
           "links": {
             "code": "https://github.com/AwesomeYelim/ai_marketer"
@@ -909,6 +938,86 @@
           "preview": {
             "type": "video",
             "src": "https://cdn.jsdelivr.net/gh/AwesomeYelim/portfolio@master/assets/preview/questboard.mp4"
+          }
+        },
+        {
+          "id": "nativity",
+          "title": "NATIVITY",
+          "year": 2026,
+          "period": "2026.12",
+          "era": "ui",
+          "stack": [
+            "JavaScript",
+            "Three.js",
+            "Vercel Functions",
+            "Redis"
+          ],
+          "summary": {
+            "ko": "별을 따라 베들레헴 마구간까지 가며, 그 밤의 인물들을 눌러 말씀으로 만나는 3D 성탄 이야기.",
+            "en": "A 3D Christmas story: follow the star to the stable in Bethlehem and tap each figure to read the verse behind it."
+          },
+          "points": {
+            "ko": [
+              "구유, 천사, 목자, 별, 박사 다섯 장면을 차례로 여는 퀘스트와 카메라 연출",
+              "마구간·양·예물은 모델 파일 없이 Three.js 도형으로 제작",
+              "방문자가 글을 적은 카드를 걸어 두는 예물 트리",
+              "빌드 도구 없이 동작하고 휴대폰 세로 화면까지 지원"
+            ],
+            "en": [
+              "Five scenes unlocked one by one with a directed camera.",
+              "Stable, sheep and gifts made in code.",
+              "A gift tree for visitors' own cards.",
+              "No build step; fits portrait phones."
+            ]
+          },
+          "links": {
+            "live": "https://nativity-five.vercel.app"
+          },
+          "repo": "nativity",
+          "updated": "2026.12",
+          "preview": {
+            "type": "video",
+            "src": "https://cdn.jsdelivr.net/gh/AwesomeYelim/portfolio@master/assets/preview/nativity.mp4"
+          }
+        },
+        {
+          "id": "faithscore",
+          "title": "FAITHSCORE",
+          "year": 2026,
+          "period": "2026.12 –",
+          "era": "ui",
+          "stack": [
+            "JavaScript",
+            "Three.js",
+            "Go",
+            "Supabase"
+          ],
+          "summary": {
+            "ko": "QT·기도·말씀 묵상·찬양을 하면 양이 목자 예수님께 한 걸음씩 가까워지는 작은 행성 위의 신앙 습관 웹앱.",
+            "en": "A daily devotion web app on a tiny planet: quiet time, prayer, meditation and hymns walk your sheep closer to the Shepherd."
+          },
+          "points": {
+            "ko": [
+              "하루 네 가지 미션과 거리 점수. 함께 걸은 날이 쌓이면 양과 숲이 자람",
+              "지금 시각에 맞춰 하늘이 바뀌는 행성. 양·목자·나무는 코드로 빚은 모델",
+              "유혹을 피하는 미니게임과 달란트 가게",
+              "Go 표준 라이브러리만으로 만든 서버"
+            ],
+            "en": [
+              "Four daily missions and a distance score that grow your sheep.",
+              "The sky follows the real time of day; every model is sculpted in code.",
+              "A temptation mini game and a shop.",
+              "A Go server, standard library only."
+            ]
+          },
+          "links": {
+            "live": "https://faithscore-one.vercel.app"
+          },
+          "repo": "faithscore",
+          "updated": "2026.12",
+          "preview": {
+            "type": "video",
+            "src": "https://cdn.jsdelivr.net/gh/AwesomeYelim/portfolio@master/assets/preview/faithscore.mp4"
           }
         }
       ]
