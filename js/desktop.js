@@ -54,8 +54,73 @@
     return v[lang] || v.ko || v.en || "";
   }
 
-  // 가운뎃점으로 길게 이은 영문은 점 뒤에서 줄이 바뀌게 한다
-  function bodyHtml(a, lang) { return L(a.body, lang).split("·").join("·\u200b"); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  // 책장과 같은 프로젝트 목록. js/shelf.js 가 공개 레포까지 합친 뒤 넘겨준다
+  let books = null;
+  function setBooks(shelves) {
+    if (!books) document.head.appendChild(el("style", "", CARD_CSS));
+    books = shelves.flatMap(s => s.books || []).filter(b => b.kind !== "chapter");
+    setLang(currentLang);
+  }
+
+  // 창 내용. 프로젝트 창과 기술 창에는 책장에 있는 것을 더한다
+  function bodyHtml(id, lang) {
+    const box = el("div", "", L(MODEL.apps[id].body, lang));
+    if (books && id === "projects") addProjects(box, lang);
+    if (books && id === "stack") addStack(box);
+    // 가운뎃점으로 길게 이은 영문은 점 뒤에서 줄이 바뀌게 한다
+    return box.innerHTML.split("·").join("·\u200b");
+  }
+
+  // 카드 모양. css 파일은 사이트빌더 승인을 거쳐야 바뀌어서 목록과 같이 여기에 둔다
+  const CARD_CSS = `
+    .prj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(11em,1fr));gap:.6em;}
+    .prj{display:flex;flex-direction:column;gap:.4em;padding:.75em .85em;border-radius:10px;font-size:.82em;line-height:1.5;
+      background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 .5px rgba(38,42,46,.24);}
+    .prj b,.prj small{line-height:1.35;}
+    .prj small{font-size:.9em;}
+    .prj p{margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;}
+    .prj.open p{-webkit-line-clamp:none;}
+    .prj div{display:flex;gap:.8em;margin-top:auto;font-size:.9em;}
+    .prj div span{margin-left:auto;}
+    #crt-screen .prj,#crt-screen .prj *{cursor:pointer;}`;
+
+  // profile.web.json 에 적힌 프로젝트를 대표로 먼저 놓고, 나머지는 최근 것부터 해마다 묶는다
+  function addProjects(box, lang) {
+    const list = box.querySelector(".list");
+    if (!list) return;
+    // 레포 안의 폴더를 가리키는 책은 이름이 같아도 그 레포의 책이 아니다
+    const repoOf = b => (b.repo || (String((b.links || {}).code).match(/github\.com\/[^/]+\/([^/]+)$/) || [])[1] || "").toLowerCase();
+    const picked = [], groups = new Map([[lang === "en" ? "Featured" : "대표 프로젝트", picked]]);
+    [...list.children].forEach(li => {
+      const name = li.querySelector(".em"), b = name && books.find(x => repoOf(x) === name.textContent.trim().toLowerCase());
+      if (b) { picked.push(b); li.remove(); }
+    });
+    books.filter(b => !picked.includes(b)).sort((a, b) => String(b.period).localeCompare(String(a.period)))
+      .forEach(b => groups.set(b.year, (groups.get(b.year) || []).concat(b)));
+
+    const link = (href, text) => href ? `<a href="${esc(href)}" class="em" target="_blank" rel="noopener">${text} ↗</a>` : "";
+    const card = b => {
+      const lk = b.links || {}, longest = Math.max(...String(b.title).split(/[\s-]+/).map(w => w.length));
+      return `<div class="prj"><b style="font-size:${Math.min(1.05, 16.4 / longest).toFixed(2)}em">${esc(b.title)}</b>` +
+        `<small class="dim">${esc((b.stack || []).slice(0, 3).join(" · "))}</small><p>${esc(L(b.summary, lang))}</p>` +
+        `<div>${link(lk.live, "LIVE")}${link(lk.code, "CODE")}<span class="dim">${esc(String(b.period || b.year || "").slice(0, 7))}</span></div></div>`;
+    };
+    list.insertAdjacentHTML("beforebegin", [...groups].filter(([, items]) => items.length)
+      .map(([name, items]) => `<div class="h2">${name}</div><div class="prj-grid">${items.map(card).join("")}</div>`).join(""));
+    if (!list.children.length) list.remove();
+  }
+
+  // 두 권 이상에서 쓴 기술 중 위에 없는 것을 많이 쓴 순서로 더한다
+  function addStack(box) {
+    const known = [...box.querySelectorAll(".chip")].map(n => n.textContent), used = new Map();
+    books.forEach(b => (b.stack || []).forEach(s => used.set(s, (used.get(s) || 0) + 1)));
+    const more = [...used].filter(([s, n]) => n > 1 && !known.includes(s)).sort((a, b) => b[1] - a[1]);
+    if (more.length) box.insertAdjacentHTML("beforeend", `<div class="stack-grp"><div class="lbl">Projects</div><div class="chips">${more.map(([s]) => `<span class="chip">${esc(s)}</span>`).join("")}</div></div>`);
+  }
 
   // expose identity to scene.js idle labels (it falls back to its own strings if absent).
   function publishIdentity(identity) {
@@ -188,7 +253,7 @@
       const a = MODEL.apps[id], w = openWins[id];
       if (!a || !w) return;
       const body = w.querySelector(".win-body");
-      if (body) body.innerHTML = bodyHtml(a, lang);
+      if (body) body.innerHTML = bodyHtml(id, lang);
     });
   }
 
@@ -228,12 +293,14 @@
     w.style.width = "var(--win-w, 71%)"; w.style.maxHeight = "var(--win-h, 80%)";
     w.innerHTML =
       `<div class="win-bar"><span class="win-title">${a.title}</span><span class="win-bar-sp"></span><span class="win-close">×</span></div>
-       <div class="win-body">${bodyHtml(a, currentLang)}</div>`;
+       <div class="win-body">${bodyHtml(id, currentLang)}</div>`;
     winLayer.appendChild(w);
     openWins[id] = w;
     if (taskItems[id]) taskItems[id].classList.add("on");
     w.querySelector(".win-close").addEventListener("click", e => { e.stopPropagation(); window.__click && window.__click(); closeWindow(id); });
     w.addEventListener("pointerdown", () => focusWindow(id));
+    // 카드를 누르면 줄인 설명을 다 보여 준다
+    w.addEventListener("click", e => { const card = !e.target.closest("a") && e.target.closest(".prj"); if (card) card.classList.toggle("open"); });
     makeDraggable(w, w.querySelector(".win-bar"));
     focusWindow(id);
     // open animation
@@ -324,5 +391,5 @@
     nextLine();
   }
 
-  window.Desktop = { mount, boot, openWindow, setLang, getLang: () => currentLang, isBooted: () => booted };
+  window.Desktop = { mount, boot, openWindow, setLang, setBooks, getLang: () => currentLang, isBooted: () => booted };
 })();

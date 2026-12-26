@@ -70,6 +70,7 @@
       if (!d) return null;
       try { if (live && Array.isArray(live[1])) live[0].mergeRepos(d, live[1]); }
       catch (e) { console.warn("shelf merge failed:", e); }
+      if (window.Desktop && Desktop.setBooks) Desktop.setBooks(d.shelves);
       return build(ctx, d);
     });
   }
