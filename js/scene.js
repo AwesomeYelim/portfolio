@@ -37,6 +37,7 @@
 
   // 세로로 긴 화면(휴대폰)과 가로 화면의 첫 구도. 책장은 js/shelf.js 가 같은 기준으로 폭을 바꾼다
   const isTall = () => innerWidth < innerHeight;
+  const TOUCH = matchMedia("(pointer: coarse)").matches;
   const LAYOUT = {
     wide: { pos: [0.75, 1.86, 3.5], target: [0.14, 1.4, -0.3], far: 4.2, stool: [-0.34, 0.44], plant: [-1.68, -0.1, 0.96] },
     tall: { pos: [0.36, 2.05, 3.75], target: [0.02, 1.6, -0.4], far: 4.6, stool: [1.35, 0.9], plant: [-0.58, 0.42, 0.62] },
@@ -533,6 +534,7 @@
     });
     if (location.hash.indexOf("auto") >= 0) setTimeout(enterScene, 60);
     loadShelf();
+    loadAudio();
   };
 
   // ============================================================
@@ -554,7 +556,8 @@
 
   function enterScene() {
     if (entered) return; entered = true;
-    loadSfx();
+    setMusic(true);
+    playClick();
     document.getElementById("loader").classList.add("gone");
     document.body.classList.add("entered");
     if (location.hash.indexOf("auto") >= 0) {       // verification helper
@@ -633,24 +636,43 @@
   const ndc = new THREE.Vector2();
   let downXY = null;
 
-  // 효과음은 공용 라이브러리(js/sfx.js)의 실제 녹음을 쓴다. 입장할 때 한 번 불러온다
-  const SFX_VOL = 0.3;
-  let sfxCtx = null, sfx = null;
+  // 효과음과 배경음이 같이 쓰는 소리 장치. 사용자가 누르기 전에는 멈춰 있고, 누르는 동작 안에서 wakeSound 로 깨운다
+  let soundCtx = null, soundStale = false;
+  function openSound() {
+    if (!soundCtx) { soundCtx = new (window.AudioContext || window.webkitAudioContext)(); soundCtx.onstatechange = showMusic; }
+    return soundCtx;
+  }
+  function wakeSound() {
+    if (!soundCtx || document.hidden) return;
+    // 아이폰은 다른 앱에 다녀오면 켜져 있다고 하면서 소리를 안 내기도 한다. 그때는 껐다가 다시 켠다
+    if (soundStale) { soundStale = false; soundCtx.suspend().catch(() => {}); } else if (soundCtx.state === "running") return;
+    soundCtx.resume().catch(() => {});
+  }
+  ["pointerup", "touchend", "click", "keydown"].forEach(type => addEventListener(type, wakeSound, { capture: true, passive: true }));
+  // 휴대폰에서는 화면이 가려지면 멈추고, 돌아오면 바로 한 번, 처음 만질 때 한 번 더 깨운다
+  if (TOUCH) document.addEventListener("visibilitychange", () => {
+    if (!soundCtx) return;
+    if (document.hidden) soundCtx.suspend().catch(() => {}); else { soundStale = true; wakeSound(); soundStale = true; }
+  });
+
+  // 효과음은 공용 라이브러리(js/sfx.js)의 실제 녹음을 쓴다. 첫 화면에서 미리 받아 두어 ENTER 부터 소리가 난다
+  const SFX_VOL = TOUCH ? 0.9 : 0.3;
+  let sfx = null, sfxLoading = false;
   async function loadSfx() {
-    if (sfxCtx) return;
+    if (sfxLoading) return; sfxLoading = true;
     try {
-      sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const out = sfxCtx.createGain(); out.gain.value = SFX_VOL; out.connect(sfxCtx.destination);
+      const ctx = openSound();
+      const out = ctx.createGain(); out.gain.value = SFX_VOL; out.connect(ctx.destination);
       const { createSfx } = await import(assetUrl("js/sfx.js"));
-      const kit = createSfx(sfxCtx, out, assetUrl("assets/sfx/"));
+      const kit = createSfx(ctx, out, assetUrl("assets/sfx/"));
       await kit.ready;
       sfx = kit;
     } catch (e) { console.warn("sfx load failed:", e); }
   }
   function playSfx(name, vol = 0.5) {
     if (!sfx) return;
-    if (sfxCtx.state !== "running") sfxCtx.resume();
-    sfx.play(name, sfxCtx.currentTime + 0.02, { vol });
+    wakeSound();
+    sfx.play(name, soundCtx.currentTime + 0.02, { vol });
   }
   function playClick() { playSfx("uiClick"); }
   window.__click = playClick;
@@ -659,7 +681,7 @@
     if (!downXY) return;
     const moved = Math.hypot(e.clientX - downXY[0], e.clientY - downXY[1]);
     downXY = null;
-    if (moved > 6) return;                              // it was a drag
+    if (moved > (TOUCH ? 12 : 6)) return;               // it was a drag
     if (mode !== "shelf" && mode !== "book") playClick(); // 책장 앞에서는 shelf.js 가 책 소리를 낸다
     if (mode !== "orbit" || !comp) { if (shelf) shelf.pointerUp(e); return; }
     ndc.x = (e.clientX / innerWidth) * 2 - 1;
@@ -706,6 +728,7 @@
     s.src = assetUrl("js/shelf.js"); s.onload = done; s.onerror = fail;
     document.head.appendChild(s);
   });
+  loadSfx();
   function loadShelf() {
     shelfCode.then(() => window.Shelf.init({
       scene, camera, controls, renderer, backBtn, HOME, startTween, playSfx, isTall, MAT, WALL_Z, makeKit, canvasTex, lathe, vines,
@@ -716,10 +739,11 @@
   const AMBIENCE_URL = "assets/audio/funked-up.mp3";
   // 이 mp3 는 앞 528샘플, 뒤 2372샘플이 인코더가 붙인 빈 구간이고 그 사이가 실제 곡이다
   const AMBIENCE_LEAD = 528 / 44100, AMBIENCE_LOOP = 2919724 / 44100;
-  const AMBIENCE_VOL = 0.15;
+  // 휴대폰 스피커는 낮은 음을 거의 못 내서 PC 음량으로는 안 들린다
+  const AMBIENCE_VOL = TOUCH ? 0.5 : 0.15;
   // 모니터 화면을 볼 때는 끄지 않고, 방 너머에서 들리듯 낮은 음만 작게 남긴다
-  const AMBIENCE_FAR_VOL = 0.05, AMBIENCE_FAR_HZ = 600;
-  let audio = null, audioOn = false, audioLoading = false;
+  const AMBIENCE_FAR_VOL = TOUCH ? 0.25 : 0.05, AMBIENCE_FAR_HZ = TOUCH ? 1800 : 600;
+  let audio = null, audioOn = false, audioJob = null;
   // ramp the ambience bus toward a target volume and tone (no-op until audio is loaded)
   function fadeAmbience(to, ramp = 0.8) {
     if (!audio) return;
@@ -755,24 +779,30 @@
     beat = hit > beat ? hit : beat + (hit - beat) * (1 - Math.exp(-dt / 0.22));
     return beat;
   }
-  soundBtn.addEventListener("click", async () => {
-    playClick();
-    if (!audio) {
-      if (audioLoading) return;
-      audioLoading = true;
-      try { audio = await initAudio(); }
-      catch (e) { console.warn("ambience load failed:", e); audioLoading = false; return; }
-      audioLoading = false;
-    }
-    if (audio.ctx.state === "suspended") await audio.ctx.resume();
-    audioOn = !audioOn;
+  // 음악 파일은 한 번만 받는다. 실패하면 OFF 로 돌리고 다음에 누를 때 다시 받는다
+  function loadAudio() {
+    return audioJob || (audioJob = initAudio().then(a => { audio = a; }, e => {
+      console.warn("ambience load failed:", e); audioJob = null; setMusic(false);
+    }));
+  }
+  function setMusic(on) {
+    audioOn = on;
+    // 아이폰은 무음 모드에서 웹 페이지 소리를 막는다. 음악을 켠 동안에는 음악 앱처럼 재생이라고 알려서 들리게 한다
+    if (navigator.audioSession) navigator.audioSession.type = on ? "playback" : "auto";
+    wakeSound();
+    if (on && !audio) loadAudio().then(showMusic);
+    showMusic();
+  }
+  function showMusic() {
     fadeAmbience(ambienceTarget());
-    soundBtn.querySelector("span").textContent = audioOn ? "ON" : "OFF";
-  });
+    // 실제로 소리가 나갈 때만 ON 으로 보여 준다
+    soundBtn.querySelector("span").textContent = !audioOn ? "OFF" : audio && soundCtx.state === "running" ? "ON" : "···";
+  }
+  soundBtn.addEventListener("click", () => { setMusic(!audioOn); playClick(); });
   // expose so the zoom transitions can mute/restore the room ambience
   window.__fadeAmbience = () => fadeAmbience(ambienceTarget());
   async function initAudio() {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const ctx = openSound();
     const gain = ctx.createGain();
     gain.gain.value = 0.0001;
     gain.connect(ctx.destination);
