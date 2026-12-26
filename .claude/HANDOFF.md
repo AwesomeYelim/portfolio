@@ -83,7 +83,7 @@
   - 비공개 책은 CODE 링크 대신 `repo` 에 레포 이름을 적어 두고, 그 이름으로 같은 레포인지 알아본다. 지우면 다음 실행에서 같은 책이 또 생긴다.
 - 예약 작업(`scripts/sync-shelf.mjs`)은 사이트와 같은 규칙(`js/shelf-merge.js`)을 쓴다. 이 레포의 Actions 로그는 누구나 볼 수 있으므로 고르지 않은 비공개 레포의 이름은 찍지 않는다.
   - 로컬 확인: `REPOS_JSON=<레포 목록 json> DRY_RUN=1 node scripts/sync-shelf.mjs`.
-- Projects 창의 카드 모양(`CARD_CSS`)은 `js/desktop.js` 안에 있다. `css/` 는 SiteBuilder 승인을 거쳐야 라이브에 나가서 목록과 같이 두었다. 다음에 CSS 를 고칠 때 `css/desktop.css` 로 옮겨도 된다.
+- Projects 창의 카드 모양과 휴대폰 메뉴 막대의 글자 간격(`CARD_CSS`)은 `js/desktop.js` 안에 있다. 이 간격을 빼면 영어 모드의 폭 375~393px 휴대폰에서 글자가 두 줄로 꺾인다. `css/` 는 SiteBuilder 승인을 거쳐야 라이브에 나가서 목록과 같이 두었다. 다음에 CSS 를 고칠 때 `css/desktop.css` 로 옮겨도 된다.
 - 비공개 레포를 책으로 넣기 전에는 사용자에게 먼저 묻는다. 넣지 않기로 한 것이 있고, 이 저장소는 공개라 그 이름을 적지 않는다.
 - 비공개 책의 미리보기 영상은 배포된 사이트를 헤드리스 Chromium 으로 열어 찍었다. 다시 찍을 때는 `/api` 요청을 가로채 가짜로 답한다. 실제 서비스에 계정이나 데이터를 만들지 않기 위해서다.
 - 컴퓨터 화면의 자리와 그림은 서로 맞물려 있다.

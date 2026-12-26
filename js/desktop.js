@@ -75,7 +75,10 @@
   }
 
   // 카드 모양. css 파일은 사이트빌더 승인을 거쳐야 바뀌어서 목록과 같이 여기에 둔다
+  // 맨 위 두 줄은 영어 모드 휴대폰에서 메뉴 막대 글자가 꺾이는 걸 막는다
   const CARD_CSS = `
+    .menubar span{white-space:nowrap;}
+    #crt.full .menubar{gap:.8em;}
     .prj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(11em,1fr));gap:.6em;}
     .prj{display:flex;flex-direction:column;gap:.4em;padding:.75em .85em;border-radius:10px;font-size:.82em;line-height:1.5;
       background:rgba(255,255,255,.62);box-shadow:inset 0 0 0 .5px rgba(38,42,46,.24);}
