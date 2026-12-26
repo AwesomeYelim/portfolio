@@ -15,17 +15,17 @@
             "CSS"
           ],
           "summary": {
-            "ko": "혼자 떠나는 여행을 주제로 한 여행 브랜드 HOLO 를 기획하고 웹페이지로 구현한 3인 팀 프로젝트.",
-            "en": "A three-person team project that planned a solo-travel brand, HOLO, and built its web pages."
+            "ko": "“여행은 혼자서도 가능하다!”에서 시작한 여행 브랜드입니다. 셋이서 기획하고 웹페이지까지 만들었습니다.",
+            "en": "A travel brand that starts from one line: you can travel alone. Three of us planned it and built the web pages."
           },
           "points": {
             "ko": [
-              "브랜딩 전반과 UI 디자인 담당",
-              "sub 페이지(스토리보드) 제작"
+              "브랜딩과 UI 디자인 담당",
+              "스토리보드 페이지 제작"
             ],
             "en": [
-              "Led the overall branding and UI design.",
-              "Built the sub page (storyboard)."
+              "I did the branding and UI design.",
+              "I built the storyboard page."
             ]
           },
           "links": {
@@ -43,21 +43,23 @@
             "CSS"
           ],
           "summary": {
-            "ko": "쉐이크쉑 웹사이트를 반응형으로 다시 구성한 2인 팀 리뉴얼 프로젝트.",
-            "en": "A two-person team project that redesigned the Shake Shack website as a responsive site."
+            "ko": "배치가 아쉽고 읽기 불편했던 쉐이크쉑 홈페이지를 둘이서 다시 만들어 봤습니다.",
+            "en": "The Shake Shack website was hard to read, so two of us rebuilt it."
           },
           "points": {
             "ko": [
-              "전반적인 UI/UX 디자인 담당",
-              "Location, Food & Drink, Delivery 페이지 제작",
-              "브랜드 스토리와 매장 위치 정보를 동적 화면으로 재구성",
-              "5주년 이벤트 페이지 추가 제작"
+              "전체 UI/UX 디자인, 휴대폰 화면 지원",
+              "매장 위치가 한눈에 들어오게 다시 배치",
+              "메뉴는 누르는 대로 한 화면에서 바로 표시",
+              "브랜드 스토리에 움직임 추가",
+              "5주년 이벤트 페이지 제작"
             ],
             "en": [
-              "Owned the overall UI/UX design.",
-              "Built the Location, Food & Drink and Delivery pages.",
-              "Reworked the brand story and store locations into animated pages.",
-              "Added a 5th-anniversary event page."
+              "Overall UI/UX design, phones included.",
+              "Store locations you can take in at a glance.",
+              "Menus switch on one screen without changing pages.",
+              "Motion added to the brand story.",
+              "A 5th-anniversary event page."
             ]
           },
           "links": {
@@ -76,17 +78,17 @@
             "CSS"
           ],
           "summary": {
-            "ko": "크로우캐니언 랜딩 페이지를 반응형으로 제작.",
-            "en": "A responsive landing page for Crow Canyon."
+            "ko": "크로우캐니언 랜딩 페이지를 하루 만에 만들어 봤습니다. 라이브러리는 쓰지 않았습니다.",
+            "en": "A landing page for Crow Canyon, made in one day without any library."
           },
           "points": {
             "ko": [
-              "스크롤 이벤트 구현",
-              "클릭 시 해당 위치로 스크롤 이동"
+              "스크롤에 맞춰 움직이는 화면",
+              "누르면 그 위치로 스크롤 이동"
             ],
             "en": [
-              "Scroll-driven events.",
-              "Click to scroll to a section."
+              "The page moves as you scroll.",
+              "Click to jump to a section."
             ]
           },
           "links": {
@@ -109,21 +111,19 @@
             "CSS"
           ],
           "summary": {
-            "ko": "젠틀몬스터 시즌 이벤트 페이지와 메인 페이지를 반응형으로 제작.",
-            "en": "A responsive seasonal event page and main page for Gentle Monster."
+            "ko": "젠틀몬스터 시즌 이벤트 페이지와 메인 페이지를 이틀 동안 만들었습니다. 이것도 라이브러리 없이 했습니다.",
+            "en": "A seasonal event page and a main page for Gentle Monster, made in two days, again without a library."
           },
           "points": {
             "ko": [
-              "스크롤 이벤트와 perspective 를 이용한 화면 전환",
-              "타이핑 효과",
-              "클릭 시 스크롤 이동",
-              "여러 CSS 애니메이션 구현"
+              "스크롤하면 화면이 입체로 넘어가는 효과(CSS perspective)",
+              "글자가 타이핑되는 효과",
+              "누르면 그 위치로 스크롤 이동"
             ],
             "en": [
-              "Scroll events combined with CSS perspective.",
+              "Screens turn in 3D as you scroll (CSS perspective).",
               "A typing effect.",
-              "Click to scroll to a section.",
-              "Several CSS animations."
+              "Click to jump to a section."
             ]
           },
           "links": {
@@ -147,17 +147,19 @@
             "SVG"
           ],
           "summary": {
-            "ko": "LUSH 메인 페이지를 반응형으로 제작.",
-            "en": "A responsive main page for LUSH."
+            "ko": "LUSH 메인 페이지를 하루 만에 만들었습니다. 움직임은 전부 CSS와 SVG로 했습니다.",
+            "en": "A main page for LUSH, made in one day. All the motion is plain CSS and SVG."
           },
           "points": {
             "ko": [
-              "CSS 애니메이션 구현",
-              "SVG 애니메이션 구현"
+              "CSS 애니메이션",
+              "SVG 애니메이션",
+              "휴대폰 화면 지원"
             ],
             "en": [
               "CSS animations.",
-              "SVG animations."
+              "SVG animations.",
+              "Works on phones."
             ]
           },
           "links": {
@@ -181,21 +183,19 @@
             "localStorage"
           ],
           "summary": {
-            "ko": "바닐라 JS 챌린지 졸업 과제로 만든 먹을 것 목록(To eat list) 페이지.",
-            "en": "A to-eat list page built as the final project of a vanilla JS challenge."
+            "ko": "노마드코더 바닐라 JS 챌린지 졸업 작품입니다. 할 일 대신 먹을 것을 적는 목록입니다.",
+            "en": "My final project for the Nomad Coders vanilla JS challenge. Instead of to-dos, you list things to eat."
           },
           "points": {
             "ko": [
-              "날씨·지역·기온 API 연결",
-              "localStorage 로 목록 저장",
-              "현재 시각 표시",
-              "배경 이미지 무작위 변경"
+              "지금 있는 곳의 날씨와 기온 표시",
+              "적은 목록은 새로고침해도 그대로(localStorage)",
+              "현재 시각과, 열 때마다 바뀌는 배경 사진"
             ],
             "en": [
-              "Shows weather, location and temperature from a weather API.",
-              "Saves the list in localStorage.",
-              "Shows the current time.",
-              "Picks a random background image."
+              "Shows the weather and temperature where you are.",
+              "The list survives a refresh (localStorage).",
+              "A clock, and a new background each time you open it."
             ]
           },
           "links": {
@@ -214,19 +214,19 @@
             "GSAP"
           ],
           "summary": {
-            "ko": "인형이 앞을 보는 동안 움직이면 지는 규칙을 three.js 로 구현한 미니 게임.",
-            "en": "A three.js mini game where you lose if you move while the doll is facing you."
+            "ko": "오징어 게임을 three.js로 만들었습니다. 인형이 이쪽을 볼 때 움직이면 집니다.",
+            "en": "The Squid Game doll in three.js. Move while it is looking at you and you lose."
           },
           "points": {
             "ko": [
-              "GLTF 인형 모델이 무작위 간격으로 앞뒤를 돌아보는 동작(GSAP)",
-              "방향키 ↑ 로 이동, 10초 제한 시간과 진행 바",
-              "승리·패배·시간 초과 판정"
+              "인형이 언제 돌아볼지는 무작위(GSAP)",
+              "방향키 ↑로 이동, 제한 시간 10초",
+              "이기거나, 지거나, 시간이 지나면 끝"
             ],
             "en": [
-              "A GLTF doll turns back and forth at random intervals (GSAP).",
-              "Move with the up arrow key against a 10-second timer and progress bar.",
-              "Win, lose and time-out checks."
+              "The doll turns around at random (GSAP).",
+              "Move with the up arrow key. You have 10 seconds.",
+              "It ends when you win, lose or run out of time."
             ]
           },
           "links": {
@@ -250,17 +250,17 @@
             "GSAP"
           ],
           "summary": {
-            "ko": "같은 규칙의 three.js 미니 게임을 레고 모델로 바꾼 버전.",
-            "en": "A version of the same three.js mini game using a LEGO model."
+            "ko": "오징어 게임의 인형을 레고로 바꿔 본 버전입니다. 규칙은 같습니다.",
+            "en": "The same game with the doll swapped for a LEGO model. The rules are the same."
           },
           "points": {
             "ko": [
-              "GLTF 레고 모델과 GSAP 회전 동작",
-              "방향키 ← 로 이동, 10초 제한 시간"
+              "레고 모델이 도는 동작은 GSAP으로 처리",
+              "방향키 ←로 이동, 제한 시간 10초"
             ],
             "en": [
-              "A GLTF LEGO model animated with GSAP.",
-              "Move with the left arrow key against a 10-second timer."
+              "The LEGO model turns with GSAP.",
+              "Move with the left arrow key. You have 10 seconds."
             ]
           },
           "links": {
@@ -284,15 +284,17 @@
             "GSAP"
           ],
           "summary": {
-            "ko": "공룡 정보를 전달하는 반응형 랜딩 페이지.",
-            "en": "A responsive landing page about dinosaurs."
+            "ko": "공룡을 소개하는 랜딩 페이지입니다. 이틀 만에 만들었습니다.",
+            "en": "A landing page about dinosaurs, made in two days."
           },
           "points": {
             "ko": [
-              "ScrollMagic 과 GSAP(TweenMax)으로 스크롤 애니메이션 구현"
+              "스크롤에 맞춰 움직이는 화면(ScrollMagic, GSAP)",
+              "휴대폰 화면 지원"
             ],
             "en": [
-              "Scroll animations with ScrollMagic and GSAP (TweenMax)."
+              "The page moves as you scroll (ScrollMagic, GSAP).",
+              "Works on phones."
             ]
           },
           "links": {
@@ -316,17 +318,17 @@
             "Swiper"
           ],
           "summary": {
-            "ko": "2021년에 만든 웹 작업을 모아 둔 예전 포트폴리오 페이지.",
-            "en": "An earlier portfolio page that collects the web work from 2021."
+            "ko": "2021년에 쓰던 포트폴리오입니다. 그해 만든 것들을 영상으로 모아 뒀습니다.",
+            "en": "The portfolio I used in 2021. It collects videos of what I made that year."
           },
           "points": {
             "ko": [
-              "작업 영상이 자동으로 넘어가는 2D·3D 슬라이드",
-              "영상을 누르면 해당 사이트로 이동"
+              "저절로 넘어가는 2D, 3D 영상 슬라이드",
+              "영상을 누르면 그 사이트로 이동"
             ],
             "en": [
-              "Auto-playing 2D and 3D slides of project videos.",
-              "Each video links to its site."
+              "2D and 3D video slides that move on their own.",
+              "Click a video to open its site."
             ]
           },
           "links": {
@@ -351,23 +353,23 @@
             "JavaScript"
           ],
           "summary": {
-            "ko": "상품 홍보와 일상 공유를 함께 하는 SNS 바나나마켓을 만든 5인 팀 프로젝트.",
-            "en": "A five-person team project building Banana Market, a social network for promoting products and sharing posts."
+            "ko": "다섯 명이 같이 만든 SNS입니다. 파는 물건을 올려 홍보해도 되고, 일상만 올려도 됩니다.",
+            "en": "A social network made by five of us. Post what you sell, or just post your day."
           },
           "points": {
             "ko": [
-              "전반적인 UI/UX 정리와 프로젝트 로고·컨셉 기획",
-              "채팅 페이지와 전체 모달창 마크업 및 기능 구현",
-              "포스팅 마크업과 댓글·좋아요 기능 구현",
-              "검색 기능 API 연결",
-              "프로젝트 전체 CSS 최적화"
+              "로고와 콘셉트 기획, 전체 UI/UX 정리",
+              "채팅 페이지와 모든 모달창 제작",
+              "게시글 화면, 댓글, 좋아요 제작",
+              "검색 API 연결",
+              "전체 CSS 최적화"
             ],
             "en": [
-              "Tidied the overall UI/UX and planned the logo and concept.",
-              "Built the chat page and all modal dialogs.",
-              "Built post markup with comments and likes.",
-              "Connected the search feature to the API.",
-              "Optimized the project-wide CSS."
+              "Planned the logo and concept and tidied the overall UI/UX.",
+              "Built the chat page and every modal.",
+              "Built posts, comments and likes.",
+              "Connected the search API.",
+              "Optimized the CSS."
             ]
           },
           "links": {
@@ -398,21 +400,21 @@
             "Firebase"
           ],
           "summary": {
-            "ko": "Next.js(App Router)와 Firebase 로 만든 개인 개발 블로그. 기획·프런트·백엔드를 혼자 맡음.",
-            "en": "A personal dev blog built with Next.js (App Router) and Firebase, planned and built solo."
+            "ko": "공부한 걸 적어 두는 블로그입니다. 검색에 잘 걸리게 하고 싶어서 Next.js로 만들었습니다. 기획부터 서버까지 혼자 했습니다.",
+            "en": "The blog where I write down what I study. I used Next.js because I wanted it to show up in search. I did everything from planning to the server."
           },
           "points": {
             "ko": [
-              "마크다운 글을 태그·아카이브(연·월)로 모아 보기",
-              "GitHub·Google 로그인 후 좋아요·댓글, 답글이 달리면 메일 알림",
-              "코드 하이라이트와 제목 기반 목차가 있는 글 상세",
-              "다크 모드, sitemap·robots 생성, Vercel 배포"
+              "마크다운으로 쓴 글을 태그나 연월별로 모아 보기",
+              "GitHub, Google로 로그인하면 좋아요와 댓글",
+              "답글이 달리면 메일 알림",
+              "코드 색상, 목차, 다크 모드"
             ],
             "en": [
-              "Markdown posts grouped by tag and by year/month archive.",
-              "Likes and comments after GitHub/Google sign-in, with email alerts on replies.",
-              "Post pages with code highlighting and a heading-based table of contents.",
-              "Dark mode, sitemap and robots generation, deployed on Vercel."
+              "Markdown posts, grouped by tag or by month.",
+              "Likes and comments after signing in with GitHub or Google.",
+              "An email when someone replies to you.",
+              "Code highlighting, a table of contents and dark mode."
             ]
           },
           "links": {
@@ -435,21 +437,21 @@
             "styled-components"
           ],
           "summary": {
-            "ko": "중고장터 통합 검색 웹앱. 번개장터·당근·중고나라 매물을 검색어 하나로 한 번에 찾음.",
-            "en": "A unified second-hand marketplace search across Bunjang, Daangn and Joonggonara."
+            "ko": "제가 필요해서 만든 중고 물건 검색기입니다. 번장, 당근, 중나를 한 번에 검색합니다.",
+            "en": "A second-hand search I made because I needed it. It looks through Bunjang, Daangn and Joonggonara at once."
           },
           "points": {
             "ko": [
-              "여러 마켓 결과를 하나로 합쳐 최신순 정렬, 한 곳이 실패해도 나머지 결과 표시",
-              "가격·지역·경과 시간을 보여 주는 결과 카드와 무한 스크롤",
-              "CORS 로 막힌 당근마켓은 블로그 서버의 프록시 API 를 거쳐 조회",
-              "GitHub Pages 배포"
+              "세 곳 결과를 합쳐서 최신순으로 정렬",
+              "한 곳이 막혀도 나머지 결과는 그대로 표시",
+              "가격, 지역, 올라온 시간이 보이는 카드와 무한 스크롤",
+              "브라우저에서 막히는 당근은 블로그 서버를 거쳐서 조회"
             ],
             "en": [
-              "Merges results from several markets in latest-first order and still shows the rest if one fails.",
-              "Result cards with price, location and elapsed time, plus infinite scroll.",
-              "Reads Daangn, which blocks CORS, through a proxy API on the blog server.",
-              "Deployed on GitHub Pages."
+              "Merges the three results, newest first.",
+              "If one site fails, the others still show.",
+              "Cards with price, area and time, plus infinite scroll.",
+              "Daangn blocks browsers, so it goes through my blog server."
             ]
           },
           "links": {
@@ -473,21 +475,21 @@
             "Sass"
           ],
           "summary": {
-            "ko": "영어 어근(etymology)별로 단어를 묶어 보여 주는 영단어 학습 서비스.",
-            "en": "An English vocabulary learning service that groups words by their roots."
+            "ko": "영단어를 어근별로 묶어서 보는 학습 사이트입니다. 어근 하나를 열면 딸린 단어가 같이 나옵니다.",
+            "en": "A vocabulary site that groups English words by their roots. Open one root and its words come with it."
           },
           "points": {
             "ko": [
-              "A~Z 알파벳별 어근 목록과 뜻·출처·예시 단어 상세",
-              "오늘의 숙어 카드(고정·음성 읽기)와 단어장별 오늘의 목표 단어",
-              "영어 텍스트를 드래그하면 발음과 한국어 뜻 툴팁 표시",
-              "단어 조회 API 를 제공해 크롬 확장에서도 사용"
+              "A부터 Z까지 어근 목록, 뜻과 예시 단어",
+              "오늘의 숙어 카드와 오늘 외울 단어",
+              "영어 문장을 드래그하면 발음과 뜻 표시",
+              "단어 검색은 크롬 확장에서도 같이 사용"
             ],
             "en": [
-              "Root lists for A to Z with meaning, origin and example words.",
-              "A daily idiom card (pin and read aloud) and daily target words per word list.",
-              "Drag English text to hear it and see a Korean meaning tooltip.",
-              "Provides a word lookup API that the Chrome extension also uses."
+              "Roots from A to Z with meanings and example words.",
+              "An idiom of the day and words to learn today.",
+              "Drag over English text to hear it and see the meaning.",
+              "My Chrome extension uses the same word lookup."
             ]
           },
           "links": {
@@ -510,21 +512,21 @@
             "Sass"
           ],
           "summary": {
-            "ko": "이름을 적고 선물 상자를 열면 새해에 붙들 말씀 한 구절이 카드로 나오는 새해 성구 뽑기 페이지.",
-            "en": "A New Year verse draw: enter your name, open the gift box and receive one Bible verse on a card."
+            "ko": "새해에 말씀 한 구절을 뽑는 페이지입니다. 이름을 적고 선물 상자를 열면 카드가 나옵니다.",
+            "en": "Draw one Bible verse for the new year. Enter your name, open the gift box and a card comes out."
           },
           "points": {
             "ko": [
-              "상자가 열리고 봉투의 리본이 풀리며 카드가 올라오는 약 7초의 3D 연출",
-              "카드를 이미지로 저장하거나 공유하고, 받는 사람이 선물 상자로 열어 보는 링크 복사",
-              "구절 251개, 11월부터 다음 해 카드로 자동 전환",
-              "이름은 서버에 저장하지 않고, 3D 를 못 쓰는 기기에서는 카드만 표시"
+              "상자가 열리고 카드가 올라오는 7초짜리 3D 장면",
+              "카드를 저장하거나, 상자부터 열어 보는 링크로 선물",
+              "구절 251개, 11월부터는 다음 해 카드",
+              "이름은 서버에 저장하지 않음"
             ],
             "en": [
-              "A seven-second 3D sequence: the box opens, the ribbon unties and the card rises.",
-              "Save or share the card as an image, or copy a link that lets a friend open it as a gift.",
-              "251 verses, switching to the next year automatically from November.",
-              "Names never reach a server, and devices without 3D simply get the card."
+              "A seven-second 3D scene: the box opens and the card rises.",
+              "Save the card, or send a link so a friend opens the box first.",
+              "251 verses. From November it draws for the next year.",
+              "Names are never stored on a server."
             ]
           },
           "links": {
@@ -548,17 +550,19 @@
             "Go"
           ],
           "summary": {
-            "ko": "2024년 초, UI 개발에서 core 개발로 전환.",
-            "en": "Early 2024: moved from UI development to core development."
+            "ko": "2024년 1월에 UI 개발에서 코어 개발로 팀을 옮겼습니다. 정말 하고 싶던 일을 지금이라도 해 보고 싶었습니다.",
+            "en": "In January 2024 I moved from UI to core development. Late or not, I wanted to do the work I really wanted."
           },
           "points": {
             "ko": [
-              "이전: 화면·인터랙션 중심의 UI 개발",
-              "이후: Go 로 보안 점검 에이전트의 수집 모듈 개발"
+              "전: 화면과 인터랙션을 만드는 UI 개발",
+              "후: Go로 보안 점검 에이전트의 수집 모듈 개발",
+              "화면은 지금도 개인 프로젝트로 계속"
             ],
             "en": [
-              "Before: UI development centred on screens and interaction",
-              "After: collection modules for a security audit agent, written in Go"
+              "Before: UI, screens and interaction",
+              "After: collection modules for a security agent, in Go",
+              "Still building screens in my own projects"
             ]
           }
         },
@@ -575,19 +579,19 @@
             "webpack"
           ],
           "summary": {
-            "ko": "번역 기능을 제공하는 크롬 확장 프로그램. 웹페이지의 영어 단어를 선택하면 뜻을 바로 보여 줌.",
-            "en": "A Chrome extension that provides translation, showing the meaning of English words you select on a page."
+            "ko": "웹페이지에서 모르는 영어 단어를 드래그하면 뜻이 바로 뜨는 크롬 확장입니다.",
+            "en": "A Chrome extension: drag over an English word you don’t know and the meaning pops up."
           },
           "points": {
             "ko": [
-              "선택한 텍스트의 언어를 감지(franc)해 한국어가 아니면 툴팁 표시",
-              "vocanism 의 단어 조회 API 로 뜻을 받아 툴팁에 표시",
-              "선택한 단어를 브라우저 음성으로 읽기"
+              "한국어가 아닐 때만 표시(franc로 언어 감지)",
+              "뜻은 vocanism에서 가져옴",
+              "발음 듣기"
             ],
             "en": [
-              "Detects the language of the selection (franc) and shows a tooltip for non-Korean text.",
-              "Fetches meanings from the vocanism lookup API into the tooltip.",
-              "Reads the selected word aloud with browser speech."
+              "Shows up only when the text isn’t Korean (franc).",
+              "Meanings come from vocanism.",
+              "Reads the word aloud."
             ]
           },
           "links": {
@@ -610,23 +614,23 @@
             "Tailwind CSS"
           ],
           "summary": {
-            "ko": "교회 예배 준비(주보·찬양 PPT·성경 자막·방송 송출)의 반복 작업을 자동화한 풀스택 제품. Go 백엔드, Next.js 프런트엔드, 데스크톱 앱까지 혼자 설계·개발.",
-            "en": "A guide and helper for quick preparations before worship: a full-stack product with a Go backend, a Next.js front end and a desktop app, designed and built solo."
+            "ko": "교회 예배 준비를 빨리 끝내려고 만든 프로그램입니다. 주보, 찬양 PPT, 성경 자막, 방송 송출을 한곳에서 합니다. 서버부터 데스크톱 앱까지 혼자 만들었습니다.",
+            "en": "Made to get worship preparation done quickly: bulletins, lyric slides, Bible captions and streaming in one place. I built everything from the server to the desktop app."
           },
           "points": {
             "ko": [
-              "예배 순서를 고르면 주보 PDF(인쇄용·발표용) 생성",
-              "찬송 645곡·성경 7개 번역판 내장, 가사 슬라이드 자동 생성",
-              "프로젝터 화면 진행과 QR 로 여는 폰 리모컨",
-              "OBS 씬·PTZ 카메라 전환과 YouTube 송출 자동화",
-              "Wails 데스크톱 앱(Windows·macOS)과 GitHub Actions 릴리즈 빌드"
+              "예배 순서를 고르면 주보 PDF 완성(인쇄용, 발표용)",
+              "찬송 645곡과 성경 7개 번역판 내장, 가사 슬라이드 자동",
+              "프로젝터 화면은 QR로 연 휴대폰으로 넘기기",
+              "OBS 장면과 카메라 전환, YouTube 송출도 자동",
+              "Windows, macOS 앱"
             ],
             "en": [
-              "Builds the bulletin PDF (print and presentation) from the chosen order of worship.",
-              "Ships 645 hymns and 7 Bible translations and generates lyric slides.",
-              "Runs the projector display, with a phone remote opened by QR code.",
-              "Automates OBS scene and PTZ camera switching and YouTube streaming.",
-              "Wails desktop app (Windows and macOS) with release builds on GitHub Actions."
+              "Pick the order of worship and the bulletin PDF is done.",
+              "645 hymns, 7 Bible translations and automatic lyric slides.",
+              "Change projector slides from a phone opened by QR code.",
+              "Switches OBS scenes, cameras and the YouTube stream for you.",
+              "Windows and macOS apps."
             ]
           },
           "links": {
@@ -647,8 +651,8 @@
             "TypeScript"
           ],
           "summary": {
-            "ko": "Next.js(App Router)로 만든 간단한 정적 페이지.",
-            "en": "A simple static site built with Next.js (App Router)."
+            "ko": "졸업 작품용으로 만든 간단한 정적 페이지입니다.",
+            "en": "A simple static page made for a graduation project."
           },
           "points": {
             "ko": [],
@@ -680,19 +684,19 @@
             "yt-dlp"
           ],
           "summary": {
-            "ko": "노래 영상에서 시간이 맞춰진 가사 파일(LRC)을 만들고, 재생에 맞춰 한 줄씩 보여 주는 가사 플레이어.",
-            "en": "Builds a time-synced lyric file (LRC) from a song video and shows it line by line as the song plays."
+            "ko": "노래에 맞춰 가사가 한 줄씩 나오는 플레이어입니다. 노래 영상만 있으면 가사 파일(LRC)도 만들어 줍니다.",
+            "en": "A player that shows lyrics line by line as the song plays. Give it a song video and it makes the lyric file (LRC) too."
           },
           "points": {
             "ko": [
-              "영상의 한국어 자막을 LRC 로 변환하고, 자막이 없으면 Whisper 로 음성을 인식",
-              "인식이 틀린 가사는 문장 임베딩으로 원래 가사와 비교해 교정",
-              "소리의 주파수에 맞춰 움직이는 Three.js 시각화"
+              "영상에 한국어 자막이 있으면 그걸 쓰고, 없으면 Whisper로 받아 적기",
+              "잘못 들은 가사는 원래 가사와 비교해서 교정",
+              "소리에 맞춰 움직이는 Three.js 화면"
             ],
             "en": [
-              "Converts Korean captions to LRC, falling back to Whisper speech recognition when there are none.",
-              "Corrects misheard lines by matching them to the original lyrics with sentence embeddings.",
-              "A Three.js visualiser driven by the audio spectrum."
+              "Uses the video’s Korean captions, or Whisper when there are none.",
+              "Fixes misheard lines by comparing them with the real lyrics.",
+              "A Three.js view that moves with the sound."
             ]
           },
           "links": {
@@ -716,21 +720,21 @@
             "VexFlow"
           ],
           "summary": {
-            "ko": "노래 녹음이나 오디오 파일을 악보로 바꾸고 원하는 키로 변조하는 웹앱. Whisper 기반 가사 추출과 music21 악보 처리를 사용.",
-            "en": "A web app that turns sung recordings or audio files into sheet music and transposes it, using Whisper-based lyric extraction and music21."
+            "ko": "노래를 녹음하면 악보로 바꿔 주는 앱입니다. 키도 원하는 대로 바꿀 수 있습니다.",
+            "en": "Record a song and it turns into sheet music. You can change the key, too."
           },
           "points": {
             "ko": [
-              "오디오에서 음표·코드·가사·조성·BPM 을 뽑는 전사 파이프라인(Basic Pitch, librosa, WhisperX)",
-              "VexFlow 오선보 렌더링, Web Audio 재생, PNG·MIDI 내보내기",
-              "MIDI 파일을 목표 키로 변조",
-              "FastAPI 백엔드와 Expo(React Native) 앱, GitHub Actions 서버 배포"
+              "음표, 코드, 가사, 조, BPM까지 뽑아냄(Basic Pitch, librosa, WhisperX)",
+              "악보를 보면서 재생, PNG와 MIDI로 저장",
+              "MIDI 파일 키 바꾸기",
+              "서버는 FastAPI, 앱은 Expo(React Native)"
             ],
             "en": [
-              "A transcription pipeline that extracts notes, chords, lyrics, key and BPM (Basic Pitch, librosa, WhisperX).",
-              "Staff rendering with VexFlow, Web Audio playback, PNG and MIDI export.",
-              "Transposes MIDI files to a target key.",
-              "FastAPI backend and an Expo (React Native) app, deployed to a server by GitHub Actions."
+              "Pulls out notes, chords, lyrics, key and BPM (Basic Pitch, librosa, WhisperX).",
+              "Play the score as you read it. Save it as PNG or MIDI.",
+              "Changes the key of MIDI files.",
+              "FastAPI server and an Expo (React Native) app."
             ]
           },
           "links": {
@@ -750,21 +754,21 @@
             "Cobra"
           ],
           "summary": {
-            "ko": "한 줄 요청으로 키워드 조사부터 콘텐츠 작성, 품질 평가, 성과 예측까지 이어지는 멀티 에이전트 SEO 파이프라인.",
-            "en": "A multi-agent SEO pipeline that turns a one-line request into keyword research, content, quality review and a performance forecast."
+            "ko": "한 줄만 적으면 키워드 조사부터 글쓰기, 검수, 성과 예측까지 알아서 하는 SEO 도구입니다.",
+            "en": "Type one line and this SEO tool does the rest: keyword research, writing, review and a performance forecast."
           },
           "points": {
             "ko": [
-              "여섯 에이전트(조사·계획·기술 SEO·콘텐츠·품질 평가·분석)를 의존 관계에 따라 단계별로 실행",
-              "기술 SEO 와 콘텐츠 에이전트는 병렬로 실행하고, 품질 평가에서 걸리면 두 단계를 최대 2회 다시 실행",
-              "Go CLI(Cobra)와 Anthropic SDK, JSON 스키마로 받는 구조화된 출력",
-              "GitHub Actions 로 빌드·vet·테스트 자동 실행"
+              "에이전트 여섯 개가 조사, 계획, 글쓰기, 검수를 나눠서 담당",
+              "검수에서 떨어지면 최대 두 번까지 다시 작성",
+              "Go로 만든 명령줄 프로그램(Cobra, Anthropic SDK)",
+              "빌드와 테스트는 GitHub Actions"
             ],
             "en": [
-              "Six agents (research, planning, technical SEO, content, quality review, analysis) run layer by layer along their dependencies.",
-              "Technical SEO and content run in parallel, and a failed quality review sends both back up to twice.",
-              "A Go CLI (Cobra) on the Anthropic SDK with structured output from JSON schemas.",
-              "Build, vet and tests run on GitHub Actions."
+              "Six agents split the research, planning, writing and review.",
+              "If the review fails, it rewrites up to twice.",
+              "A command-line program in Go (Cobra, Anthropic SDK).",
+              "Builds and tests run on GitHub Actions."
             ]
           },
           "links": {
@@ -789,21 +793,21 @@
             "Tiptap"
           ],
           "summary": {
-            "ko": "교회 콘텐츠(설교 영상·찬양 콘티·주보·설교 원고·갤러리)를 관리하고 제공하는 교회 홈페이지 풀스택 웹 애플리케이션.",
-            "en": "A full-stack church website for managing and serving sermons, worship sets, bulletins, columns and a gallery."
+            "ko": "교회 홈페이지입니다. 설교 영상, 찬양 콘티, 주보, 갤러리를 교회에서 직접 올리고 고칠 수 있습니다.",
+            "en": "A church website where the church can post and edit sermons, worship sets, bulletins and photos itself."
           },
           "points": {
             "ko": [
-              "설교·칼럼·찬양 콘티·주보·갤러리·일정·기도 요청 관리자 CRUD",
-              "YouTube·블로그·Keynote 자료 자동 동기화",
-              "설교·칼럼·찬양 통합 검색과 QR 코드 다운로드",
-              "관리자 대시보드 방문자 차트, 사이트맵·JSON-LD 등 SEO"
+              "관리자 화면에서 설교, 칼럼, 주보, 일정, 기도 요청 관리",
+              "YouTube, 블로그, Keynote 자료는 자동으로 가져오기",
+              "설교, 칼럼, 찬양을 한 번에 검색",
+              "방문자 차트와 검색 노출(SEO) 설정"
             ],
             "en": [
-              "Admin CRUD for sermons, columns, worship sets, bulletins, gallery, calendar and prayer requests.",
-              "Automatic sync from YouTube, a blog and Keynote.",
-              "Unified search across sermons, columns and worship sets, with QR code downloads.",
-              "Visitor charts on the admin dashboard and SEO with sitemap and JSON-LD."
+              "An admin page for sermons, columns, bulletins, the calendar and prayer requests.",
+              "Pulls in YouTube, blog and Keynote material automatically.",
+              "One search for sermons, columns and songs.",
+              "Visitor charts and SEO settings."
             ]
           },
           "links": {
@@ -826,21 +830,21 @@
             "Web Audio API"
           ],
           "summary": {
-            "ko": "Three.js·WebGL 기반 3D 인터랙티브 포트폴리오. 레트로 방에서 CRT 모니터로 줌인해 레트로 OS 화면으로 들어감.",
-            "en": "A Three.js/WebGL 3D interactive portfolio: zoom into a CRT monitor in a retro room to enter a retro OS."
+            "ko": "지금 보고 계신 이 사이트입니다. 방 안의 컴퓨터를 누르면 제 소개가, 책장을 누르면 만든 것들이 나옵니다.",
+            "en": "The site you are looking at. Click the computer in the room for my introduction, or the bookshelf for what I have made."
           },
           "points": {
             "ko": [
-              "GLB 모델로 꾸민 3D 방과 드래그 시점 회전",
-              "모니터 클릭 시 카메라 줌인과 CRT 오버레이(스캔라인·플리커)",
-              "아이콘·창·작업 표시줄이 있는 레트로 OS UI와 한/영 전환",
-              "녹음한 효과음과 배경 음악을 Web Audio 로 재생, GitHub Actions 배포"
+              "빌드 도구 없이 Three.js로 만든 3D 방",
+              "컴퓨터 안에서 창을 열고, 한국어와 영어 전환",
+              "새 레포를 올리면 책장에 책이 저절로 추가",
+              "효과음은 실제 녹음, 음악은 ♪ 버튼으로 켜고 끄기"
             ],
             "en": [
-              "A 3D room built from GLB models with drag-to-orbit.",
-              "Click the monitor to zoom in behind a CRT overlay (scanlines, flicker).",
-              "A retro OS UI with icons, windows and a taskbar, plus a Korean/English toggle.",
-              "Recorded sound effects and background music played through Web Audio, deployed by GitHub Actions."
+              "A 3D room made with Three.js and no build tools.",
+              "Open windows inside the computer, in Korean or English.",
+              "Push a new repo and a book appears on the shelf by itself.",
+              "Recorded sound effects, and a ♪ button for the music."
             ]
           },
           "links": {
@@ -860,19 +864,19 @@
             "JavaScript"
           ],
           "summary": {
-            "ko": "사내 식사·커피챗 모임을 AI가 모집부터 예약·정산까지 처리하는 서비스를 기획한 해커톤 팀 프로젝트의 프로토타입.",
-            "en": "A hackathon team prototype for a service where AI handles workplace lunch and coffee-chat meetups from recruiting to booking and settling the bill."
+            "ko": "해커톤에서 팀으로 만든 시제품입니다. 회사에서 같이 밥 먹을 사람을 AI가 모으고, 예약과 정산까지 해 주는 서비스를 그려 봤습니다.",
+            "en": "A hackathon prototype made with a team. We pictured a service where AI finds people at work to eat with, then handles the booking and the bill."
           },
           "points": {
             "ko": [
-              "자연어 한 줄로 모임 개설 → AI 파싱 → 매칭 확정까지 동작하는 라이브 데모",
-              "부서 단위 집계만 보여 주는 HR 콘솔 시뮬레이터",
-              "매칭 플로우·사용자 여정 목업 페이지"
+              "한 줄로 적으면 모임이 열리고 매칭까지 되는 데모",
+              "인사팀 화면에는 부서 단위 숫자만 표시",
+              "매칭 과정과 사용 흐름을 보여 주는 화면 목업"
             ],
             "en": [
-              "A live demo from a one-line meetup request through AI parsing to a confirmed match.",
-              "An HR console simulator that shows only department-level aggregates.",
-              "Mockup pages for the matching flow and the user journey."
+              "A demo that opens a meetup from one line and finds a match.",
+              "The HR screen shows department totals only.",
+              "Mockups of the matching steps and the user journey."
             ]
           },
           "links": {
@@ -888,22 +892,33 @@
           "period": "2026.12",
           "era": "ui",
           "stack": [
-            "HTML"
+            "HTML",
+            "CSS",
+            "JavaScript"
           ],
           "summary": {
-            "ko": "정보보안기사 필기 퀴즈 게임",
-            "en": "정보보안기사 필기 퀴즈 게임"
+            "ko": "정보보안기사 필기를 게임으로 공부하는 퀴즈입니다. 문제를 풀어서 서버를 노리는 너구리를 막습니다.",
+            "en": "A quiz game for Korea’s information security engineer exam. Answer questions to keep the raccoon away from the server."
           },
           "points": {
-            "ko": [],
-            "en": []
+            "ko": [
+              "설명 카드 3장 읽고 5문제, 세 번 틀리면 서버가 뚫림",
+              "틀린 문제는 다음 날 복습에 다시 나옴",
+              "30분짜리 과목별 모의고사",
+              "설치도 로그인도 필요 없음"
+            ],
+            "en": [
+              "Read three cards, answer five questions. Miss three and the raccoon gets in.",
+              "Missed questions come back the next day.",
+              "A 30-minute mock exam for each subject.",
+              "Nothing to install, no sign-in."
+            ]
           },
           "links": {
             "live": "https://raccoon-quiz.vercel.app",
             "code": "https://github.com/AwesomeYelim/raccoon-quiz"
           },
-          "updated": "2026.12",
-          "auto": true
+          "updated": "2026.12"
         },
         {
           "id": "questboard",
@@ -917,21 +932,21 @@
             "Three.js"
           ],
           "summary": {
-            "ko": "할 일과 Claude Code 세션을 게임 화면처럼 한눈에 보고 폰에서도 조작하는 개인 관제 보드.",
-            "en": "A personal control board that shows tasks and Claude Code sessions as a game-like scene and works from a phone."
+            "ko": "할 일과 Claude Code 작업을 게임 화면처럼 보는 제 상황판입니다. 휴대폰에서도 봅니다.",
+            "en": "My own control board. It shows my tasks and Claude Code sessions like a game, and I check it from my phone too."
           },
           "points": {
             "ko": [
-              "세션·기기·예약 작업 상태를 3D 하늘 섬의 캐릭터와 불빛으로 표시",
-              "파이썬 표준 라이브러리만으로 만든 서버와 Three.js 화면",
-              "항상 켜진 개인 서버에 비공개로 배포해 PC가 꺼져도 폰에서 확인",
-              "폰 웹 푸시 알림과 홈 화면 위젯"
+              "작업 하나하나가 하늘 섬의 캐릭터와 불빛으로 보임",
+              "서버는 파이썬 기본 기능만으로, 화면은 Three.js로 제작",
+              "개인 서버에 올려서 PC를 꺼도 휴대폰으로 확인",
+              "휴대폰 알림과 홈 화면 위젯"
             ],
             "en": [
-              "Sessions, devices and scheduled jobs shown as characters and lights on 3D sky islands.",
-              "A server built only on the Python standard library, with a Three.js view.",
-              "Deployed privately on an always-on server, so it works from a phone with the PC off.",
-              "Web push notifications and a home screen widget."
+              "Each job is a character or a light on a floating island.",
+              "The server uses only the Python standard library, the view is Three.js.",
+              "It runs on a private server, so it works with the PC off.",
+              "Phone notifications and a home screen widget."
             ]
           },
           "links": {},
@@ -953,21 +968,21 @@
             "Redis"
           ],
           "summary": {
-            "ko": "별을 따라 베들레헴 마구간까지 가며, 그 밤의 인물들을 눌러 말씀으로 만나는 3D 성탄 이야기.",
-            "en": "A 3D Christmas story: follow the star to the stable in Bethlehem and tap each figure to read the verse behind it."
+            "ko": "별을 따라 베들레헴 마구간까지 가는 3D 성탄 이야기입니다. 만나는 사람을 누르면 말씀이 나옵니다.",
+            "en": "A 3D Christmas story. Follow the star to the stable in Bethlehem and tap the people you meet to read a verse."
           },
           "points": {
             "ko": [
-              "구유, 천사, 목자, 별, 박사 다섯 장면을 차례로 여는 퀘스트와 카메라 연출",
-              "마구간·양·예물은 모델 파일 없이 Three.js 도형으로 제작",
-              "방문자가 글을 적은 카드를 걸어 두는 예물 트리",
-              "빌드 도구 없이 동작하고 휴대폰 세로 화면까지 지원"
+              "구유, 천사, 목자, 별, 박사 다섯 장면을 차례로 열기",
+              "마구간과 양, 예물은 모델 파일 없이 코드로 제작",
+              "방문자가 카드를 걸어 두는 예물 트리",
+              "휴대폰 세로 화면 지원"
             ],
             "en": [
-              "Five scenes unlocked one by one with a directed camera.",
-              "Stable, sheep and gifts made in code.",
-              "A gift tree for visitors' own cards.",
-              "No build step; fits portrait phones."
+              "Five scenes that open one after another.",
+              "The stable, the sheep and the gifts are made in code.",
+              "A gift tree where visitors hang their cards.",
+              "Works in portrait on phones."
             ]
           },
           "links": {
@@ -993,20 +1008,20 @@
             "Supabase"
           ],
           "summary": {
-            "ko": "QT·기도·말씀 묵상·찬양을 하면 양이 목자 예수님께 한 걸음씩 가까워지는 작은 행성 위의 신앙 습관 웹앱.",
-            "en": "A daily devotion web app on a tiny planet: quiet time, prayer, meditation and hymns walk your sheep closer to the Shepherd."
+            "ko": "QT, 기도, 말씀 묵상, 찬양을 할 때마다 양이 목자에게 한 걸음씩 가까워지는 신앙 습관 앱입니다.",
+            "en": "A daily devotion app. Quiet time, prayer, Scripture and hymns each walk your sheep a step closer to the Shepherd."
           },
           "points": {
             "ko": [
-              "하루 네 가지 미션과 거리 점수. 함께 걸은 날이 쌓이면 양과 숲이 자람",
-              "지금 시각에 맞춰 하늘이 바뀌는 행성. 양·목자·나무는 코드로 빚은 모델",
+              "하루 미션 네 가지, 함께 걸은 날이 쌓이면 양과 숲이 자람",
+              "지금 시각에 맞춰 하늘이 바뀌는 작은 행성",
               "유혹을 피하는 미니게임과 달란트 가게",
-              "Go 표준 라이브러리만으로 만든 서버"
+              "서버는 Go 표준 라이브러리만으로 제작"
             ],
             "en": [
-              "Four daily missions and a distance score that grow your sheep.",
-              "The sky follows the real time of day; every model is sculpted in code.",
-              "A temptation mini game and a shop.",
+              "Four missions a day. As days add up, your sheep and forest grow.",
+              "A tiny planet whose sky follows the real time.",
+              "A temptation-dodging mini game and a shop.",
               "A Go server, standard library only."
             ]
           },
