@@ -13,7 +13,7 @@
   - 클릭: `uiClick`(전등 스위치 달칵).
   - 책장: 책을 꺼낼 때 `pageFlip`, 표지가 열릴 때 `pageOpen`, 다시 꽂힐 때 `thud`. 책장 앞에서는 클릭음을 내지 않는다.
   - 배경음(♪ 버튼): Joth 의 "Funked Up"(CC0, 66초 반복), `assets/audio/funked-up.mp3`. 2026-12-26 부터 ENTER 를 누르면 바로 시작한다(사용자 결정).
-- 2026-12-26 에 사용자가 아이폰(소리 켠 상태)에서 음악과 효과음이 하나도 안 난다고 알려 와서 고쳤다. 이 환경에는 사파리가 없어 실제 아이폰에서 나는지는 사용자 확인을 기다린다.
+- 2026-12-26 에 사용자가 아이폰(소리 켠 상태)에서 음악과 효과음이 하나도 안 난다고 알려 와서 고쳤고, 같은 날 사용자가 아이폰에서 들린다고 확인했다.
   - 사파리는 터치가 끝나는 순간에만 소리를 켜게 해 준다. 예전 코드는 음악 파일을 받은 뒤에 켜 달라고 해서, 거부되면 ♪ 가 OFF 에 머물렀다(규칙을 흉내 내 재현했다). 지금은 소리 장치 하나를 첫 화면에서 만들어 두고 누를 때마다 `wakeSound` 로 깨운다.
   - 다른 앱에 다녀오면 켜져 있다고 하면서 소리를 안 내는 경우가 있어, 휴대폰에서는 가려질 때 멈추고 돌아오면 껐다 켠다(`soundStale`).
   - 휴대폰(`TOUCH`)은 음량을 따로 둔다. PC 값으로는 휴대폰 스피커에서 -37 LUFS 라 거의 안 들렸다.
@@ -24,9 +24,12 @@
   - 음악이 켜져 있으면 스탠드 빛, 전구, 모니터 화면이 곡의 낮은 음(킥·베이스)에 맞춰 조금 밝아진다. '동작 줄이기'를 켠 방문자에게는 반응하지 않는다.
   - 음악을 처음 켠 직후에는 반응이 1초에 걸쳐 열린다. 예전에는 켠 뒤 약 3초 동안 조명이 최대 밝기에 붙어 있었다.
 - 컴퓨터 화면의 Projects 창과 Stack 창은 책장과 같은 목록을 쓴다. `js/shelf.js` 가 공개 레포까지 합친 목록을 `Desktop.setBooks` 로 넘기므로, 새 공개 레포는 책장과 창에 함께 나온다. 예전에는 7월에 적힌 6개만 나왔다. 2026-12-26 에 라이브에 올려 28개가 모두 나오는 것을 확인했다.
-  - Projects 창: `data/profile.web.json` 에 적힌 6개를 '대표 프로젝트'로 맨 위에 두고 나머지는 해마다 묶어 카드로 보여 준다. 카드를 누르면 줄인 설명이 펼쳐진다. 목록을 못 받으면 예전처럼 6개만 나온다.
+  - Projects 창: `data/profile.web.json` 에 적힌 7개를 '대표 프로젝트'로 맨 위에 두고 나머지는 해마다 묶어 카드로 보여 준다. 카드를 누르면 줄인 설명이 펼쳐진다. 목록을 못 받으면 이 7개만 나온다.
   - Stack 창: 두 권 이상에서 쓴 기술 중 위에 없는 것을 `PROJECTS` 줄로 더한다.
-- 책장의 PORTFOLIO 책에 LIVE 링크를 넣고 소리 설명 문장을 지금 사실에 맞게 고쳤다.
+- 2026-12-26 에 컴퓨터 창 6개와 책 29권의 문장을 사용자 말투로 새로 썼다(한국어와 영어, 사용자 지시와 확인). 창은 라이브에서 PC 와 휴대폰 크기로, 책은 같은 파일로 두 언어 모두 넘치지 않는 것을 확인했다.
+  - 말투 기준: 합니다체, 짧은 문장, 왜 만들었는지를 먼저, 안 됐던 것도 그대로 적는다. 줄표, 가운뎃점으로 길게 이은 나열, '한글 (English)' 병기, '구조화·확장성·관점' 같은 추상어는 쓰지 않는다. 책의 특징 줄은 짧은 명사형으로 쓴다.
+  - 창 문장의 원본은 resume-engine 의 `tools/data/portfolio.text.json` 이고, `tools/generate-portfolio.mjs` 가 `data/profile.web.json` 을 만든다. 책 문장은 `data/shelf.json` 에서 고친다.
+  - RACCOON-QUIZ 책은 `auto` 를 빼서 손으로 쓴 문장이 덮어써지지 않는다. 앞으로 저절로 생기는 책은 레포의 About 설명을 그대로 쓰므로, 말투를 맞추려면 문장을 고치고 `auto` 를 뺀다.
 - 책장은 사이트를 열 때마다 GitHub 공개 레포 목록을 바로 읽어 맞춘다(`js/shelf.js` 가 `js/shelf-merge.js` 의 `mergeRepos` 를 부른다). 새 공개 레포는 다음에 열 때 마지막 칸에 책으로 꽂히고, 기존 책은 마지막 push 달과 빈 LIVE, 빈 요약이 채워진다.
   - 목록을 못 받거나 2초를 넘기면 저장된 `data/shelf.json` 만 쓴다. 비공개 레포는 이 목록에 나오지 않으므로 아래 예약 작업이 넣는다.
   - 새 레포, 새 push, Website 추가, 레포 14개 추가, 이상한 설명, 한도 초과, 접속 실패, 응답 없음 등 15가지를 헤드리스 Chromium 에서 확인했다.
@@ -58,8 +61,7 @@
 - `PORTFOLIO 2021` 의 연도는 담긴 작업이 모두 2021년 것이라 그렇게 적었다. 실제 제작 연도는 확인하지 못했다(레포에 남은 첫 기록은 2023-07).
 - `models/chair.glb`, `models/deskset.glb`, `models/tex/screen*` 는 새 방에서 쓰지 않는다. 브라우저에 예전 `scene.js` 가 남은 방문자가 있어서 아직 지우지 않았다.
 - 예전 배경음 정리: `assets/audio/ambience.wav`, `scripts/gen-ambience.mjs`, README 의 해당 줄은 아직 남아 있다. 브라우저 캐시에 예전 `scene.js` 가 남은 방문자가 예전 파일을 요청하기 때문이다. 2027-01-02 이후에 지운다.
-- Firefox, Safari 와 실제 휴대폰에서는 확인하지 못했다(이 환경에 없다). 배경음 반복 지점, 필터, 조명 반응, 새 방과 컴퓨터 화면 모두 해당한다.
-- `data/profile.web.json` 이 2026-07-06 생성본이라 Intro, About, Work.log 창의 내용이 오래됐다. 원본이 사용자 PC 에만 있어 세션에서는 고칠 수 없다.
+- Firefox, Safari 와 실제 휴대폰에서는 확인하지 못했다(이 환경에 없다. 아이폰에서 소리가 나는 것만 사용자가 확인했다). 배경음 반복 지점, 필터, 조명 반응, 새 방과 컴퓨터 화면 모두 해당한다.
 - 원격 브랜치 `claude/portfolio-sfx` 는 내용이 master 에 모두 들어갔으니 지워도 된다(세션에서는 삭제가 거부됐다).
 
 ## 다음 할 일
@@ -69,10 +71,10 @@
    - 첫 실행 뒤 로그와 새 책을 확인하고, 자동으로 들어간 LIVE 주소를 실제로 열어 그 프로젝트가 맞는지 본다(LLC 가 다른 사이트로 연결된 채 라이브에 나간 적이 있다).
 2. 소리와 조명 값을 조절할 때는 `js/scene.js` 에서 고친다. 효과음 `SFX_VOL`, 배경음 `AMBIENCE_VOL`, 모니터 화면에서의 배경음 `AMBIENCE_FAR_VOL`·`AMBIENCE_FAR_HZ`, 조명 반응은 렌더 루프의 0.35·0.5·0.12. 방의 색과 빛은 `TONE`, 화면 모양별 카메라와 가구 자리는 `LAYOUT`.
 3. 2027-01-02 이후 예전 배경음 파일과 README 의 해당 줄을 지운다.
-4. 프로필 데이터 갱신은 PC 의 resume-engine 에서 `npm run sync` 로 한다.
+4. 프로필 데이터 갱신은 PC 의 resume-engine 에서 먼저 `git pull` 을 한 뒤 `npm run sync` 로 한다. pull 없이 돌리면 창 문장이 예전 것으로 돌아간다. PC 에 남은 `tools/data/portfolio.content.json` 은 이제 쓰지 않는다.
 
 ## 주의사항
-- `data/profile.web.json` 은 resume-engine 이 만든다. 여기서 직접 고치지 않는다. `data/shelf.json` 은 이 저장소에서 손으로 쓰고, 책장 자동 갱신이 빈 값과 새 책만 채운다.
+- `data/profile.web.json` 은 resume-engine 이 만든다. 여기서 직접 고치지 않는다. 데이터를 못 받을 때만 보이는 문장 네 개가 `js/desktop.js` 의 `FALLBACK_MODEL` 에 따로 있으니, 창 문장을 바꾸면 같이 고친다. `data/shelf.json` 은 이 저장소에서 손으로 쓰고, 책장 자동 갱신이 빈 값과 새 책만 채운다.
 - `js/shelf-merge.js` 의 규칙
   - `auto: true` 인 책(자동으로 생긴 책)은 레포의 이름, 설명, Website, 언어를 그대로 따라간다. 손으로 다듬은 책은 `auto` 를 빼서 덮어쓰지 않게 한다.
   - 마지막 묶음은 18권까지다(`ROW_MAX`. 세로 화면 선반 한 줄에 들어가는 권수다). 넘치면 나머지 새 레포는 꽂히지 않는다. 지금 10권이다.
@@ -133,6 +135,7 @@
 - `js/scene.js`: 씬(`TONE`, `LAYOUT`), 컴퓨터 화면 자리(`alignCRT`)와 사진(`dressCRT`), 대기 화면(`drawIdle`), 효과음 불러오기(`loadSfx`)와 재생(`playSfx`, `playClick`, `window.__click`), 배경음(`initAudio`, `fadeAmbience`, `ambienceTarget`, `AMBIENCE_*`), 조명 반응(`ambienceBeat`, 렌더 루프의 `pulse`)
 - `css/desktop.css`, `assets/os/`: 컴퓨터 화면의 모양과 사진
 - `css/room.css`: 색, 글꼴, 첫 화면, 버튼, 책 페이지
+- `data/profile.web.json`: 창 문장과 회사에서 한 일(resume-engine 이 만든 파일)
 - `js/desktop.js`: OS 화면. 창 내용은 `bodyHtml`, 책장 목록은 `setBooks`, `addProjects`, `addStack`. 아이콘·작업 표시줄·창 닫기·언어 전환에서 `window.__click` 호출
 - `js/shelf-merge.js`: 레포 목록을 책장 데이터에 합치는 규칙. 사이트와 예약 작업이 함께 쓴다
 - `js/shelf.js`, `data/shelf.json`: 책장. 책 소리는 `openBook` 과 `update` 에서 `ctx.playSfx` 호출, 책 페이지 내용과 `UPDATED` 줄은 `fill`
