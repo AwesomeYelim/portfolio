@@ -7,10 +7,9 @@
 (function () {
   "use strict";
 
-  // Same two-step lookup as desktop.js: the relative path works locally, the
-  // CDN copy is what the live site (js/ + data/ served from jsDelivr) can reach.
+  // desktop.js 와 같이, 이 스크립트가 온 주소에서 먼저 받는다. 라이브에서는 커밋 주소라서 @master 에 남은 예전 파일이 안 섞인다
   const DATA_URLS = [
-    "data/shelf.json",
+    new URL("../data/shelf.json", document.currentScript.src).href,
     "https://cdn.jsdelivr.net/gh/AwesomeYelim/portfolio@master/data/shelf.json",
   ];
   async function loadData() {

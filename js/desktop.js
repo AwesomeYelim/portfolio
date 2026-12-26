@@ -135,12 +135,10 @@
   }
   publishIdentity(MODEL.identity);
 
-  // Data sources, tried in order. The relative path works when the site serves
-  // the repo as-is (local / GitHub Pages); on namo.site only js/ is served from
-  // the jsDelivr CDN, so the relative fetch 404s and we fall through to the CDN
-  // copy — without it the page silently renders the lean FALLBACK_MODEL.
+  // 이 스크립트가 온 주소에서 먼저 받는다. 라이브에서는 커밋 주소라서 @master 에 남은 예전 파일이 안 섞인다.
+  // 둘 다 못 받으면 위의 FALLBACK_MODEL 만 나온다
   const DATA_URLS = [
-    "data/profile.web.json",
+    new URL("../data/profile.web.json", document.currentScript.src).href,
     "https://cdn.jsdelivr.net/gh/AwesomeYelim/portfolio@master/data/profile.web.json",
   ];
 

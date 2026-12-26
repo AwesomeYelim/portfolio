@@ -26,8 +26,8 @@
 - 컴퓨터 화면의 Projects 창과 Stack 창은 책장과 같은 목록을 쓴다. `js/shelf.js` 가 공개 레포까지 합친 목록을 `Desktop.setBooks` 로 넘기므로, 새 공개 레포는 책장과 창에 함께 나온다. 예전에는 7월에 적힌 6개만 나왔다. 2026-12-26 에 라이브에 올려 28개가 모두 나오는 것을 확인했다.
   - Projects 창: `data/profile.web.json` 에 적힌 7개를 '대표 프로젝트'로 맨 위에 두고 나머지는 해마다 묶어 카드로 보여 준다. 카드를 누르면 줄인 설명이 펼쳐진다. 목록을 못 받으면 이 7개만 나온다.
   - Stack 창: 두 권 이상에서 쓴 기술 중 위에 없는 것을 `PROJECTS` 줄로 더한다.
-- 2026-12-26 에 컴퓨터 창 6개와 책 29권의 문장을 사용자 말투로 새로 썼다(한국어와 영어, 사용자 지시와 확인). 창은 라이브에서 PC 와 휴대폰 크기로, 책은 같은 파일로 두 언어 모두 넘치지 않는 것을 확인했다.
-  - 말투 기준: 합니다체, 짧은 문장, 왜 만들었는지를 먼저, 안 됐던 것도 그대로 적는다. 줄표, 가운뎃점으로 길게 이은 나열, '한글 (English)' 병기, '구조화·확장성·관점' 같은 추상어는 쓰지 않는다. 책의 특징 줄은 짧은 명사형으로 쓴다.
+- 2026-12-26 에 컴퓨터 창 6개와 책 29권의 문장을 새로 썼다(한국어와 영어, 사용자 확인). AI 가 쓴 것 같다는 의견으로 사용자 말투에 맞췄다가, 너무 편하다는 의견으로 같은 날 격식 있는 문장으로 다시 바꿨다. 창은 라이브에서 PC 와 휴대폰 크기로, 책은 같은 파일로 두 언어 모두 넘치지 않는 것을 확인했다.
+  - 말투 기준: 격식 있는 합니다체, 짧은 문장, 왜 만들었는지를 먼저 적는다. 구어체(귀찮은, 그냥, 제일, 해 봤습니다)와 줄임말(번장, 중나, 걸, 뒀습니다)은 쓰지 않는다. 홍보 문구처럼 쓰지도 않는다: 줄표, 가운뎃점으로 길게 이은 나열, '한글 (English)' 병기, '구조화·확장성·관점' 같은 추상어는 쓰지 않는다. 책의 특징 줄은 짧은 명사형으로 쓴다.
   - 창 문장의 원본은 resume-engine 의 `tools/data/portfolio.text.json` 이고, `tools/generate-portfolio.mjs` 가 `data/profile.web.json` 을 만든다. 책 문장은 `data/shelf.json` 에서 고친다.
   - RACCOON-QUIZ 책은 `auto` 를 빼서 손으로 쓴 문장이 덮어써지지 않는다. 앞으로 저절로 생기는 책은 레포의 About 설명을 그대로 쓰므로, 말투를 맞추려면 문장을 고치고 `auto` 를 뺀다.
 - 책장은 사이트를 열 때마다 GitHub 공개 레포 목록을 바로 읽어 맞춘다(`js/shelf.js` 가 `js/shelf-merge.js` 의 `mergeRepos` 를 부른다). 새 공개 레포는 다음에 열 때 마지막 칸에 책으로 꽂히고, 기존 책은 마지막 push 달과 빈 LIVE, 빈 요약이 채워진다.
@@ -105,7 +105,8 @@
 - 새 로더가 라이브에 나간 뒤로는 새로고침만 해도 최신 js 를 받는다. 예외는 GitHub API 가 답하지 않거나 한 IP 의 시간당 호출 한도를 넘은 경우로, 그때는 `@master` 주소로 돌아가 브라우저에 남은 예전 파일이 보일 수 있다.
 - 로더의 동작
   - `https://api.github.com/repos/AwesomeYelim/portfolio/commits/master`(Accept: `application/vnd.github.sha`)로 최신 커밋을 알아내 `@<커밋>` 주소에서 `js/desktop.js`, `js/scene.js` 를 받는다. scene.js 가 자기 주소를 기준으로 `js/shelf.js`, `js/sfx.js`, 소리 파일을 받으므로 코드와 소리는 한 커밋의 것으로 맞춰진다.
-  - 2초 안에 알아내지 못하거나 응답이 40자리 16진수가 아니면 `@master` 에서 받는다. 모델, 텍스처, data json 은 계속 `@master` 다.
+  - 2초 안에 알아내지 못하거나 응답이 40자리 16진수가 아니면 `@master` 에서 받는다. 모델과 텍스처는 계속 `@master` 다.
+  - `data/` 의 json 은 2026-12-26 부터 js 와 같은 주소(커밋 주소)에서 먼저 받고, 안 되면 `@master` 로 간다(`js/shelf.js`, `js/desktop.js` 의 `DATA_URLS`). 퍼지가 성공으로 끝나도 jsDelivr 가 `@master` 로 예전 파일을 다시 받아 와 10분 넘게 내준 일이 있어서 바꿨다. 올린 뒤에는 라이브 화면의 글까지 본다.
 - 로더(`site/loader.js`)는 SiteBuilder 의 Site JS 에 들어가는 코드다. 저장소에서 고치면 push 때 자동 제출되고 승인을 거쳐야 라이브에 나간다. SiteBuilder 편집기의 코드 보기(탭: Page HTML / Page CSS / Site CSS / Site JS)에서 직접 고치면 저장소와 어긋난다.
 - SiteBuilder 승인이 필요한 것은 CSS, 페이지 HTML, 로더뿐이다. 책장 데이터, js, 소리, 모델은 승인 없이 반영된다. SiteBuilder 의 'MCP 서버' 페이지에 'AI 도구의 변경 사항을 자동으로 적용' 스위치가 있지만 SiteBuilder 는 운영 사이트에서 꺼 두기를 권한다.
 - SiteBuilder MCP 도구는 `update_site_css {css}`, `update_page_html {pageId, html}`, `update_site_js {js}` 를 쓴다. `scripts/deploy.mjs` 의 `mcp()` 는 도구가 `isError` 로 답하면 실패로 처리한다(CSS, HTML 제출에도 적용).
