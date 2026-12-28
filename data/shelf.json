@@ -1034,29 +1034,6 @@
             "type": "video",
             "src": "https://cdn.jsdelivr.net/gh/AwesomeYelim/portfolio@master/assets/preview/faithscore.mp4"
           }
-        },
-        {
-          "id": "reels",
-          "title": "REELS",
-          "year": 2026,
-          "period": "2026.12",
-          "era": "ui",
-          "stack": [
-            "HTML"
-          ],
-          "summary": {
-            "ko": "인스타 릴스 게시용 임시 영상 자리 (게시 후 비움)",
-            "en": "인스타 릴스 게시용 임시 영상 자리 (게시 후 비움)"
-          },
-          "points": {
-            "ko": [],
-            "en": []
-          },
-          "links": {
-            "code": "https://github.com/AwesomeYelim/reels"
-          },
-          "updated": "2026.12",
-          "auto": true
         }
       ]
     }
