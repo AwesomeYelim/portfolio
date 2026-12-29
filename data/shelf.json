@@ -418,9 +418,9 @@
             ]
           },
           "links": {
-            "live": "https://hongyelim.vercel.app",
-            "code": "https://github.com/AwesomeYelim/hongyelim"
+            "live": "https://hongyelim.vercel.app"
           },
+          "repo": "hongyelim",
           "updated": "2026.12"
         },
         {

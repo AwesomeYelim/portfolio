@@ -41,6 +41,7 @@
 - 비공개 레포도 고른 것만 책으로 낼 수 있다. 예약 작업이 `SHELF_TOKEN`(Actions secret, 읽기 전용 토큰)으로 비공개 레포를 읽고, About 의 Topics 에 `portfolio` 가 달린 것만 책으로 만든다. LIVE 는 Website 주소를 쓰고 CODE 링크는 넣지 않는다. 토큰이 없거나 만료되면 공개 레포만 반영한다.
   - 가짜 GitHub 응답으로 확인했다: 새 책, 설명과 주소 변경, 토큰 없음, 만료된 토큰, 표시하지 않은 비공개 레포가 파일과 로그에 안 나오는 것. 실제 토큰으로는 아직 돌려 보지 못했다.
 - 비공개 프로젝트 QUESTBOARD 를 사용자 승인을 받아 책으로 넣었다. 본인만 접속하는 서버라 LIVE 와 CODE 링크 없이 시연 영상(`assets/preview/questboard.mp4`)과 설명만 둔다.
+- 블로그 레포(hongyelim)는 비공개로 돌리기로 했다(2026-12-29 사용자 결정). 책에서 CODE 링크를 빼고 `repo` 만 남겼다.
 - 레포는 비공개지만 사이트가 공개된 FAITHSCORE 와 NATIVITY 를 사용자 지시로 책에 넣었다. LIVE 와 미리보기 영상이 있고 CODE 링크는 없다. 설명은 사이트에서 볼 수 있는 내용과 쓴 기술만 적었다.
   - 예약 작업이 비공개 책의 사이트(페이지와 거기서 부르는 js, css)를 읽어 지난번과 다르면 `updated` 를 이번 달로 바꾼다(`followSites`). 지난번 상태는 Actions 캐시(`.sites.json`)에 두고, 캐시가 없는 첫 실행은 상태만 적는다. 로컬에서 가짜 사이트로 바뀜, 그대로, 접속 실패를 확인했다. LIVE 가 없는 QUESTBOARD 는 따라가지 않는다.
   - 설명이 비어 있던 BIBLICAL VERSES, LYRICSPLAYER, AI MARKETER 의 요약과 특징을 레포 내용에 맞게 채웠다.
