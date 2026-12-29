@@ -25,7 +25,8 @@
   - 음악을 처음 켠 직후에는 반응이 1초에 걸쳐 열린다. 예전에는 켠 뒤 약 3초 동안 조명이 최대 밝기에 붙어 있었다.
 - 컴퓨터 화면의 Projects 창과 Stack 창은 책장과 같은 목록을 쓴다. `js/shelf.js` 가 공개 레포까지 합친 목록을 `Desktop.setBooks` 로 넘기므로, 새 공개 레포는 책장과 창에 함께 나온다. 예전에는 7월에 적힌 6개만 나왔다. 2026-12-26 에 라이브에 올려 28개가 모두 나오는 것을 확인했다.
   - Projects 창: `data/profile.web.json` 에 적힌 7개를 '대표 프로젝트'로 맨 위에 두고 나머지는 해마다 묶어 카드로 보여 준다. 카드를 누르면 줄인 설명이 펼쳐진다. 목록을 못 받으면 이 7개만 나온다.
-  - Stack 창: 두 권 이상에서 쓴 기술 중 위에 없는 것을 `PROJECTS` 줄로 더한다.
+  - Stack 창: 두 권 이상에서 쓴 기술 중 위에 없는 것을 `PROJECTS` 줄로 더한다. 2026-12-29 에 사용자 승인을 받아 JavaScript, Three.js, Cloudflare 를 목록에 넣었고 라이브에서 확인했다.
+- GitHub 프로필 README(`AwesomeYelim/AwesomeYelim`)를 2026-12-29 에 새로 만들었다. 하루에 한 번 이 레포의 `data/profile.web.json` 에서 Stack 창의 기술 목록을 읽어 README 를 맞춘다. 자세한 내용은 그 레포의 `.claude/HANDOFF.md` 에 있다.
 - 2026-12-26 에 컴퓨터 창 6개와 책 29권의 문장을 새로 썼다(한국어와 영어, 사용자 확인). AI 가 쓴 것 같다는 의견으로 사용자 말투에 맞췄다가, 너무 편하다는 의견으로 같은 날 격식 있는 문장으로 다시 바꿨다. 창은 라이브에서 PC 와 휴대폰 크기로, 책은 같은 파일로 두 언어 모두 넘치지 않는 것을 확인했다.
   - 말투 기준: 격식 있는 합니다체, 짧은 문장, 왜 만들었는지를 먼저 적는다. 구어체(귀찮은, 그냥, 제일, 해 봤습니다)와 줄임말(번장, 중나, 걸, 뒀습니다)은 쓰지 않는다. 홍보 문구처럼 쓰지도 않는다: 줄표, 가운뎃점으로 길게 이은 나열, '한글 (English)' 병기, '구조화·확장성·관점' 같은 추상어는 쓰지 않는다. 책의 특징 줄은 짧은 명사형으로 쓴다.
   - 창 문장의 원본은 resume-engine 의 `tools/data/portfolio.text.json` 이고, `tools/generate-portfolio.mjs` 가 `data/profile.web.json` 을 만든다. 책 문장은 `data/shelf.json` 에서 고친다.
@@ -74,7 +75,7 @@
 4. 프로필 데이터 갱신은 PC 의 resume-engine 에서 먼저 `git pull` 을 한 뒤 `npm run sync` 로 한다. pull 없이 돌리면 창 문장이 예전 것으로 돌아간다. PC 에 남은 `tools/data/portfolio.content.json` 은 이제 쓰지 않는다.
 
 ## 주의사항
-- `data/profile.web.json` 은 resume-engine 이 만든다. 여기서 직접 고치지 않는다. 데이터를 못 받을 때만 보이는 문장 네 개가 `js/desktop.js` 의 `FALLBACK_MODEL` 에 따로 있으니, 창 문장을 바꾸면 같이 고친다. `data/shelf.json` 은 이 저장소에서 손으로 쓰고, 책장 자동 갱신이 빈 값과 새 책만 채운다.
+- `data/profile.web.json` 은 resume-engine 이 만든다. 여기서 직접 고치지 않는다. Stack 창의 묶음 이름(Backend, Security · Infra, Data, Frontend)을 바꾸면 프로필 레포의 `tools/readme.mjs` 도 같이 고친다. 데이터를 못 받을 때만 보이는 문장 네 개가 `js/desktop.js` 의 `FALLBACK_MODEL` 에 따로 있으니, 창 문장을 바꾸면 같이 고친다. `data/shelf.json` 은 이 저장소에서 손으로 쓰고, 책장 자동 갱신이 빈 값과 새 책만 채운다.
 - `js/shelf-merge.js` 의 규칙
   - `auto: true` 인 책(자동으로 생긴 책)은 레포의 이름, 설명, Website, 언어를 그대로 따라간다. 손으로 다듬은 책은 `auto` 를 빼서 덮어쓰지 않게 한다.
   - 마지막 묶음은 18권까지다(`ROW_MAX`. 세로 화면 선반 한 줄에 들어가는 권수다). 넘치면 나머지 새 레포는 꽂히지 않는다. 지금 10권이다.
